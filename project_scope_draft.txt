@@ -1,0 +1,5 @@
+The scope for our group project for CSC 154 includes project selection, software requirements specification (SRS), and high-level design. Developing a prototype or working software is out of scope for this project. This project will be a mobile app only. 
+
+The mobile app's user-facing features include a way for users to enter data about their cat, the option to receive personalized recommendations about their cat's care based on the data entered, and a calendar with reminders about cat care. Events are only added to the calendar if the user chooses to add them and may be removed from the calendar by the user at any time. The user may add suggested events or add their own custom events to the calendar. Events may be one-time or recurring on a fixed-frequency basis. 
+
+The app's back-end features include accessing a database to produce recommendations for cat care based on user-entered data about the cat. The mobile app does not integrate with any other applications on the user's device. A saved version of the database can be used offline but the mobile device must be connected to the internet to download updated data for the database.
