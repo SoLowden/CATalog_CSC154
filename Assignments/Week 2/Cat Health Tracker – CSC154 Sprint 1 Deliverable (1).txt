@@ -1,0 +1,29 @@
+Joanna Scott
+Cat Health Tracker: Sprint 1 Deliverable Report
+Course: CSC154 – Software Engineering Date: 09/24/2026
+1. Sprint 1 Goals (Foundation & Planning)
+Sprint 1 focused entirely on research, project scoping, and infrastructure setup. No application source code was written.
+* Complete all required CSC154 planning deliverables.
+* Conduct problem space, user need, and competitor research.
+* Define project scope, feasibility, and system architecture.
+* Initialize GitHub repository and Jira product backlog.
+2. Research & Feasibility Findings
+* The Problem: 53 million U.S. households own cats, but struggle to track subtle health changes (like weight) critical to detecting common chronic feline diseases.
+* Competitor Gap: Existing apps (PetDesk, Pawprint, 11pets) are either generic, require vet clinic participation, or lack essential features like weight trend visualization.
+* Feasibility: High. The project requires zero budget (utilizing free tiers) and uses mature frameworks accessible to a solo student developer within a 9-week timeframe.
+* Selected Tech Stack: React Native (Frontend), Node.js/Express (Backend API), and Firebase Firestore/Auth (Database & Authentication).
+3. Sprint 1 User Stories (Completed Setup Tasks)
+* As a developer, I need to research existing pet health apps to validate the market gap. (Completed)
+* As a developer, I need to define the MVP scope so that the project is achievable in three sprints. (Completed)
+* As a developer, I need to initialize a GitHub repository with main/dev branches to manage version control. (Completed)
+* As a developer, I need to populate a Trello board with prioritized user stories to guide Sprints 2 and 3. (Completed)
+4. Defined MVP Scope (To Be Built in Future Sprints)
+* Core Features: Cat profile management, daily health check-ins, medication/vaccination push notifications, weight trend charts, and vet visit logging.
+* Architecture: Cross-platform mobile app (iOS/Android) with offline capability and real-time cloud synchronization.
+5. Sprint 1 Review & Retrospective
+Sprint Goal: Complete all planning documentation and establish project infrastructure by October 4, 2026. Outcome: Met. All foundational requirements are complete and ready for handoff into the development phase.
+* Completed Artifacts:
+o Sprint 1 Deliverable Package (Research, Justification, Overview).
+o Jira board populated with evaluated user stories.
+o GitHub repository initialized with branching strategy and README.
+
