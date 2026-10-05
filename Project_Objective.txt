@@ -1,5 +1,0 @@
-* Problem it solves: Our app will help cat owners with getting information on how to take care of their cat, tips for caring for their cat, and a calendar to remind them of anything related to the care of their cat.
-
-* Target users/stakeholders: The target users would be cat owners looking to better take care of their cats. Stakeholders include our team who is developing the software application, any pet care companies that would benefit from an influx of clients looking to purchase goods or services for their cats based on the app's recommendations, the mobile app marketplace(s) where the app will be downloadable/for sale, the provider of the database software we will use, and the sources from which we will buy/obtain the data used to make cat care recommendations.
-
-*Outcome/benefit: Cat owners will have easer time taking care of their cats, as well as getting info on how to take care of their cats.
