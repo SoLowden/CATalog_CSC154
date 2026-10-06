@@ -1,0 +1,33 @@
+CSC154 Group Project 
+Sprint 2 Planning Deliverable 
+
+Project Name:
+Team Number:
+Project Manager:
+Team Members:
+Sprint 2 Dates:
+
+
+
+-------------------------------------------------------------------------------------------------------------------
+•	Sprint 2 Goal
+Describe the goal of Sprint 2:
+______________________________________________________________
+
+•	Product Backlog (Updated Version)
+Insert a screenshot of your group’s updated prioritized Product Backlog from Jira or Trello below, or paste a table listing your group’s updated backlog items.
+[Insert screenshot or backlog table here]
+
+
+
+
+•	Sprint 2 Backlog
+List the tasks for Sprint 2 selected from the Product Backlog.
+[Insert Sprint 2 backlog screenshot or task list here]
+
+
+
+•	Project Board Setup
+Insert a screenshot of your Jira or Trello board showing Sprint 2 columns (e.g., To Do, In Progress, Done).
+[Insert board screenshot here]
+

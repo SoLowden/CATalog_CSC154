@@ -1,0 +1,176 @@
+[Project Logo (optional)]
+
+
+
+
+[Project Title]
+
+Software Requirements Specification
+Version 1
+
+Team Number:
+Project Manager:
+Team Members:
+
+
+
+
+
+
+
+
+
+Revisions
+Version	Primary
+Author(s)	Description of Version	Date Completed
+1.0		Initial version	
+			
+ 
+
+Review History
+Reviewer	Version Reviewed	Date
+		
+		
+ 
+
+
+
+
+
+
+
+
+
+
+
+Table of Contents (Version 1)
+
+1.	Introduction
+1.1.	Project Objectives 
+1.2.	Project Scope
+1.3.	Project Overview 
+2.	Project Description
+2.1.	Project Features / Functions
+2.2.	User Stories
+2.3.	Use Cases
+2.4.	Project Assumptions and Dependencies
+2.5.	Project Collaboration and Documentation 
+2.6.	Project Management
+3.	Requirements Specification
+3.1.	Business Requirements
+3.2.	User Requirements
+3.3.	Functional Requirements
+3.4.	Non-Functional Requirements
+3.5.	Implementation (Performance) Requirements (Optional)
+
+
+
+
+
+
+
+
+
+
+
+
+
+1.	Introduction
+1.1.	Project Objectives 
+< Define the primary goals of the software being developed. State what problems it solves and what outcomes it aims to achieve for users or stakeholders.>
+
+
+1.2.	Project Scope
+< Describe what is included and excluded from the project. Clearly define system boundaries to prevent scope creep. >
+
+
+1.3.	Project Overview 
+< Summarize the project’s purpose, major Sprints, and expected deliverables. Outline the planned schedule, resources, and success criteria.>
+
+
+2.	Project Description
+2.1.	Project Features / Functions
+< List and describe at least three key features the system will provide. 
+Example:
+•	User registration and authentication ……
+•	Task creation and tracking ……
+•	Reporting dashboard for performance metrics ……>
+
+
+2.2.	User Stories
+< Describe requirements from the user’s perspective using concise statements. Include at least three examples. 
+Format Example:
+2.2.1 As a registered user, I want to reset my password so that I can recover access to my account.>
+
+
+2.3.	Use Case
+< Describe how users interact with the system to achieve specific goals. You may use a diagram or text-based specification for each. Include at least three use cases. 
+Example Use Case Specification:
+Use Case ID	UC1
+Use Case Name	User Login
+Actor(s)	Registered User
+Precondition	User has an active account
+Main Flow	1. User enters credentials. 
+2. System verifies credentials. 
+3. User gains access.
+Alternate Flow	Invalid credentials prompt an error message.
+Postcondition	User is authenticated and redirected to dashboard.
+>
+
+
+
+2.4.	Project Assumptions and Dependencies
+< List factors assumed to be true and external elements the project depends on (e.g., APIs, third-party services, tools, or data availability). 
+Example: “Assumes all team members have access to Trello and GitHub for collaboration.”>
+
+
+2.5.	Project Collaboration and Documentation 
+< Specify which collaboration tools your team will use (e.g., Teams, Trello, Jira, GitHub, Google Drive) and how these tools support communication and document sharing.>
+
+
+2.6.	Project Management 
+< Identify which Agile/Scrum or other project management methods will be used. Explain how the team will plan sprints, assign tasks, and track progress. >
+
+
+
+3.	Requirements Specification
+3.1.	Business Requirements
+< List at least three high-level business goals your system must meet. Assign each a MoSCoW priority (Must, Should, Could, Won’t).>
+
+ID	Description	MOSCOW
+BR1	e.g., The application must enable users to interact with the company through an online portal.	M
+BR2		
+BR3		
+
+3.2.	User Requirements
+< Describe what the end users expect to achieve.>
+
+ID	Description	MOSCOW
+UR1	e.g., Users must be able to register and log in securely.	M
+UR2		
+UR3		
+
+3.3.	Functional Requirements
+< List the technical capabilities and system behaviors required to fulfill user needs.>
+
+ID	Description	MOSCOW
+FR1	e.g., The system must authenticate users through a secure login module.	M
+FR2		
+FR3		
+
+3.4.	Non-Functional Requirements
+< Specify performance, usability, reliability, and security expectations.>
+
+ID	Description	MOSCOW
+NFR1	e.g., The application must be available 99% of the time during business hours.	M
+NFR2		
+
+3.5.	Implementation (Performance) Requirements (Optional)
+< Document any technical or environmental requirements.>
+
+ID	Description	MOSCOW
+IR1	e.g., The development environment must use Visual Studio Code and GitHub.	M
+IR2		
+IR3		
+
+	
