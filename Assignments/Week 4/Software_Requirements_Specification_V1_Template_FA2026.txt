@@ -22,13 +22,13 @@ Team Members:
 
 Revisions
 Version	Primary
-Author(s)	Description of Version	Date Completed
+Author(s)	Description of Version	Date Completed 
 1.0		Initial version	
 			
  
 
 Review History
-Reviewer	Version Reviewed	Date
+Reviewer  	Version Reviewed  	Date     
 		
 		
  
@@ -155,15 +155,20 @@ UR3
 
 ID	Description	MOSCOW
 FR1	e.g., The system must authenticate users through a secure login module.	M
-FR2		
-FR3		
+FR2    	The system must allow users to create an account and log in securely.	M	
+FR3	The system must allow users to create, view, edit, and delete a profile for each of their cats (name, age, breed, weight).	M
+FR4	The system must allow users to record and view a cat's health information, such as vaccinations, medications, and vet visits.	M
+FR5	The system must send reminders to users for upcoming vet appointments, vaccinations, and feedings.				S	
 
 3.4.	Non-Functional Requirements
 < Specify performance, usability, reliability, and security expectations.>
 
 ID	Description	MOSCOW
 NFR1	e.g., The application must be available 99% of the time during business hours.	M
-NFR2		
+NFR2	Security: User passwords must be stored in encrypted (hashed) form, and a user's cat data must be visible only to that user.	M 
+NFR3	Usability: A new user must be able to add their first cat profile within 5 minutes without instructions.			M
+NFR4	Compatibility: The application should work on current versions of common web browsers (Safari, Edge, Firefox).			S 
+	
 
 3.5.	Implementation (Performance) Requirements (Optional)
 < Document any technical or environmental requirements.>
