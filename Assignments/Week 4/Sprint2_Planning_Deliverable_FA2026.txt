@@ -1,18 +1,19 @@
 CSC154 Group Project 
 Sprint 2 Planning Deliverable 
 
-Project Name:
-Team Number:
-Project Manager:
-Team Members:
-Sprint 2 Dates:
+Project Name: CATalog
+Team Number: 4
+Project Manager: Sophia Lowden
+Team Members: Dani Joseph, Mariah Wilkins, Ash Lucas Lima Cowne, Itza Arrassaenz, Joanna Scott
+Sprint 2 Dates: 10/05/2026 – 10/18/2026
 
 
 
 -------------------------------------------------------------------------------------------------------------------
 •	Sprint 2 Goal
 Describe the goal of Sprint 2:
-______________________________________________________________
+
+Gather, prioritize and document CATalog’s requirements by completing the final Software Requirements Specification (SRS) Version 1 by 10/18/2026.
 
 •	Product Backlog (Updated Version)
 Insert a screenshot of your group’s updated prioritized Product Backlog from Jira or Trello below, or paste a table listing your group’s updated backlog items.
