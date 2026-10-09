@@ -149,9 +149,11 @@ Example: “Assumes all team members have access to Trello and GitHub for collab
 < List at least three high-level business goals your system must meet. Assign each a MoSCoW priority (Must, Should, Could, Won’t).>
 
 ID	Description	MOSCOW
-BR1	e.g., The application must enable users to interact with the company through an online portal.	M
-BR2		
-BR3		
+BR1	The system must give cat owners one place to manage their cats' care	M
+BR2	The system must provide personalized cat care recommendations based on information the user enters about their cat	M	
+BR3	The system must provide a calendar with reminders for cat care, including grooming, feeding and vet appointments	M
+BR4	The system should give cat owners quicker answers to common cat care questions than searching the internet for them	S	
+BR5	The system will not support mobile operating systems other than iOS at this time	W	
 
 3.2.	User Requirements
 < Describe what the end users expect to achieve.>
