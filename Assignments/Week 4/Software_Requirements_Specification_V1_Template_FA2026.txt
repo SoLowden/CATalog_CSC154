@@ -159,9 +159,14 @@ BR5	The system will not support mobile operating systems other than iOS at this 
 < Describe what the end users expect to achieve.>
 
 ID	Description	MOSCOW
-UR1	e.g., Users must be able to register and log in securely.	M
-UR2		
-UR3		
+UR1	Users must be able to create an account and sign in securely	M
+UR2	Users must be able to enter, view, and update information about each of their cats (ie: name, age, weight, breed, etc)	M	
+UR3	Users must be able to receive personalized care recommendations for their cats based on the information they've submitted	M	
+UR4	Users must be able to view a calendar containing their cat care events, with reminders	M
+UR5	Users must be able to add events to that calendar, indicate whether they are one-time or recurring events, and remove them at any time	M	
+UR6	Users should be able to receive notifications/reminders for upcoming care events, such as vet appointments or vaccinations	S	
+UR7	Users should be able to search for cat care information and save details that they want to refer back to	S	
+
 
 3.3.	Functional Requirements
 < List the technical capabilities and system behaviors required to fulfill user needs.>
