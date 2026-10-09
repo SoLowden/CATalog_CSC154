@@ -95,12 +95,20 @@ Example:
 •	User registration and authentication ……
 •	Task creation and tracking ……
 •	Reporting dashboard for performance metrics ……>
+	2.1.1. A calendar that can be imputed into for reminders on users cat(s) appointments.
+	2.1.2. Users can insert the information of their cat for and receive personalized recommendations on how to take care of and tips for their cats health.
+	2.1.3. An offline database for users to be reminded of appointments on their calendars and saved info on the database. But users must be connected to the internet to get new information from the online database.
+ 
 
 
 2.2.	User Stories
 < Describe requirements from the user’s perspective using concise statements. Include at least three examples. 
 Format Example:
 2.2.1 As a registered user, I want to reset my password so that I can recover access to my account.>
+
+	2.2.1. As a new user is there a way to more easily make it so that I can tell my two casts appointments on the calendar?
+	2.2.2. Registered some time ago, is there a way to change what device my 2 factor authentication goes to?
+	2.2.3. Is there an easy way for the app to tell my cat breed if I don’t know it other than typing any info I know or getting recommended to a vet.
 
 
 2.3.	Use Case
@@ -117,6 +125,9 @@ Alternate Flow	Invalid credentials prompt an error message.
 Postcondition	User is authenticated and redirected to dashboard.
 >
 
+	2.3.1. The user is prompted for email, username, or other added method to specify a user account to ask for password. Then if the user has not logged in for a certain amount of time or on a new device two factored authentication would be required.
+	2.3.2 The user interface will have a calendar feature that opens to that month with events and reminders on each day that can be clicked on for specifics like time and details on the event/reminder. The user can also switch to a day, month, or year view to edit, add, or delete events.
+	2.3.3. On the search function the user can add details on their cat or look up cat details that they are wondering. On the side of the detailed information the user had the option to save said details. The user can also use the search function for recommendations of how to care for their cat, such grooming, medicine or vaccines, and vet appointments.
 
 
 2.4.	Project Assumptions and Dependencies
