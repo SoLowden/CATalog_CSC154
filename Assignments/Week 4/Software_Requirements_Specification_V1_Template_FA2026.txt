@@ -219,7 +219,7 @@ ID	Description	MOSCOW
 BR1	The system must give cat owners one place to manage their cats' care	M
 BR2	The system must provide personalized cat care recommendations based on information the user enters about their cat	M	
 BR3	The system must provide a calendar with reminders for cat care, including grooming, feeding and vet appointments	M
-BR4	The system should give cat owners quicker answers to common cat care questions than searching the internet for them	S	
+BR4	The system should give cat owners quicker and more accurate answers to common cat care questions as they relate to their specific cat than searching the internet for them	S	
 BR5	The system will not support mobile operating systems other than iOS at this time	W	
 
 3.2.	User Requirements
@@ -230,9 +230,9 @@ UR1	Users must be able to create an account and sign in securely	M
 UR2	Users must be able to enter, view, and update information about each of their cats (ie: name, age, weight, breed, etc)	M	
 UR3	Users must be able to receive personalized care recommendations for their cats based on the information they've submitted	M	
 UR4	Users must be able to view a calendar containing their cat care events, with reminders	M
-UR5	Users must be able to add events to that calendar, indicate whether they are one-time or recurring events, and remove them at any time	M	
-UR6	Users should be able to receive notifications/reminders for upcoming care events, such as vet appointments or vaccinations	S	
-UR7	Users should be able to search for cat care information and save details that they want to refer back to	S	
+UR5	Users must be able to add events to that calendar, indicate whether they are one-time or recurring events, and remove them at any time	M
+UR6	Users should have the option to add suggested events based on care recommendations or their own custom events to the calendar. S
+UR7	Users should be able to receive notifications/reminders for upcoming care events, such as vet appointments or vaccinations	S	
 
 
 3.3.	Functional Requirements
