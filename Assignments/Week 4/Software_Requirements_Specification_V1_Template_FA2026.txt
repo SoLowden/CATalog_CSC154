@@ -218,17 +218,28 @@ Postcondition	User is authenticated and redirected to dashboard.
 
 
 2.4.	Project Assumptions and Dependencies
-< List factors assumed to be true and external elements the project depends on (e.g., APIs, third-party services, tools, or data availability). 
-Example: “Assumes all team members have access to Trello and GitHub for collaboration.”>
+
+Assumptions:
+
+Assumes all team members are able to utilize GitHub, Microsoft Teams, and use Jira to collaborate and complete the project tasks. It is assumed that the cat-care tracker is able to accurately provide the user with information based on their cat's needs (grooming, feeding, veterinary appointments, etc.). It is also assumed that the cat-care tracker is saving each user's personal profiles that they can go back and edit any-time without worrying about potential data corruption (user does not have to be connected to internet). User's can view historical data and manage any events/reminders concerning their cat.
+
+Dependencies:
+
+The user must provide relevant information in order to receive personalized recommendations based on the cat.
+
+This is dependent on the team's effective communication and ability to meet deadlines within the agreed-upon time and submit each project deliverable/template provided in this course. Feedback on each reviewer's task will be given much thought and allow the team to correct any potential mistakes and/or errors.
 
 
 2.5.	Project Collaboration and Documentation 
 < Specify which collaboration tools your team will use (e.g., Teams, Trello, Jira, GitHub, Google Drive) and how these tools support communication and document sharing.>
 
+The collaboration tools being used for this project are JIRA, GitHub, and Teams. Teams is the main method of communication between team members. Meetings are hosted on this application and every member is able to stay up-to-date while also resolving any issues/questions. JIRA is a task-tracking tool that aids in organizing each task that needs to be completed for project sprints. The different categories (To-Do, In Progress, In Review, and Done) make it easier to see what tasks are remaining and also assists the Project Manager by viewing who may be falling behind. GitHub is the document-sharing tool that groups every template/deliverable for the team. Every member can pull the history of each document to see what has been edited and they can add their changes without erasing others' work.
+
 
 2.6.	Project Management 
 < Identify which Agile/Scrum or other project management methods will be used. Explain how the team will plan sprints, assign tasks, and track progress. >
 
+Our team is following the Agile Scrum methodology. We are splitting the project into four three-week-long sprints. The sprints and the specified tasks are being organized on the JIRA tool for all of us to view. The project manager assigns the group work evenly and adds assistive notes for every task. The progress is tracked through the To-Do, In Progress, In-Review, and Done sections.
 
 
 3.	Requirements Specification
