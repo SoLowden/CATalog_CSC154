@@ -78,11 +78,11 @@ Table of Contents (Version 1)
 1.1.	Project Objectives 
 < Define the primary goals of the software being developed. State what problems it solves and what outcomes it aims to achieve for users or stakeholders.>
  
-CATalog is a cat care management system designed to help cat owners organize and manage all aspects of their cats' care in a single application. The system addresses the challenge of cat owners having to rely on handwritten notes, multiple applications, and frequent internet searches to keep track of important care information such as feeding schedules, grooming needs, vaccinations, medications, and veterinary appointments.
+CATalog is a cat care management system designed to help cat owners organize and manage all aspects of caring for their cat(s) in a single application. The system addresses the challenge of cat owners having to rely on handwritten notes, multiple applications, generic reminder applications, and frequent internet searches to keep track of important care information such as feeding schedules, grooming needs, vaccinations, medications, and veterinary appointments.
 
 The primary goal of CATalog is to provide personalized cat care recommendations based on information entered by the user about their cat. The system will also include a calendar and reminder feature to help users monitor and manage recurring and one-time care events.
 
-The intended users of the system are cat owners who wish to maintain accurate and accessible records for their pets while receiving guidance on proper cat care practices. Stakeholders include the development team, providers of cat care goods and services, mobile application marketplaces, database software providers, and cat care data sources.
+The intended users of the system are cat owners who wish to maintain accurate and accessible records and reminders pertaining to their cat(s)' care while receiving guidance on proper cat care practices. Stakeholders include the development team, providers of cat care goods and services, mobile application marketplaces, database software providers, and cat care data sources.
 
 1.2.	Project Scope
 < Describe what is included and excluded from the project. Clearly define system boundaries to prevent scope creep. >
@@ -99,9 +99,10 @@ CSC 154 project scope:
 CATalog application scope: 
 * A user interface that allows the user to enter information about their cat(s) including age, breed, weight, and health information
 * User ability to create and manage cat profiles
-* App provides users with personalized cat care recommendations, including suggested events
+* App provides users with personalized cat care recommendations, including suggested events.
 * Users can view and manage an in-app calendar containing cat care events and reminders.
-* Users can create, edit, and delete one-time or recurring care events.
+* Users can create, edit, mark as done, and delete one-time or recurring care events.
+* Users can view historical data on events, including whether or not they were marked done, going back to the first time they used the app.
 * Events can be created based on suggested events from the app or users may enter their own custom events.
 * A back-end database stored in the cloud that will store the cat profile information and support recommendation generation.
 * App can be used and recommendations generated using a downloaded version of the database while offline.
@@ -120,7 +121,7 @@ Out of scope for CATalog application:
 1.3.	Project Overview 
 < Summarize the project’s purpose, major Sprints, and expected deliverables. Outline the planned schedule, resources, and success criteria.>
 
-CATalog is an iOS-based cat care management application intended to help cat owners organize care activities, maintain records, and receive customized recommendations for their pets. The system combines pet information management, personalized guidance, and calendar-based scheduling into a single platform designed to improve the overall cat ownership experience.
+CATalog is an iOS-based cat care management application intended to help cat owners organize care activities, maintain records of their cat(s)' care, and receive customized recommendations for their cat(s). The system combines pet information management, personalized guidance, and calendar-based scheduling into a single platform designed to improve the overall cat ownership experience.
 
 The project is organized into four major sprints:
 
@@ -128,25 +129,25 @@ Sprint 1: Project Selection and Setup
 
 September 14, 2026 – October 4, 2026
 
-Activities include team formation, tool configuration, project selection, backlog creation, communication planning, and submission of project overview documents.
+Activities include team formation, tool configuration, project selection, backlog creation, project planning, and creation of a final project overview document.
 
 Sprint 2: Requirements Specification
 
 October 5, 2026 – October 18, 2026
 
-Activities include requirements gathering, analysis of user stories, development of functional and non-functional requirements, creation of the Software Requirements Specification (SRS) Version 1, and identification of data validation requirements.
+Activities include requirements gathering, analysis of user stories, development of functional and non-functional requirements, and creation of the Software Requirements Specification (SRS) Version 1 document.
 
 Sprint 3: High-Level Design
 
 October 19, 2026 – November 1, 2026
 
-Activities include development of system architecture diagrams, class diagrams, database structure definitions, process flows, data handling rules, and Software Requirements Specification (SRS) Version 2 documentation.
+Activities include development of system architecture diagrams, class diagrams, database structure definitions, process flows, data handling rules, and creation of the Software Requirements Specification (SRS) Version 2 document.
 
 Sprint 4: Presentation and Evaluation
 
 November 2, 2026 – November 29, 2026
 
-Activities include finalizing presentation materials, conducting project demonstrations, organizing project artifacts, completing retrospectives, and submitting final evaluations.
+Activities include finalizing presentation materials, conducting project demonstrations, organizing project artifacts, and project evaluation.
 
 Expected Deliverables
 
@@ -159,8 +160,7 @@ Sprint Retrospective Documents
 Project Overview Documents (Draft and Final)
 Software Requirements Specification (SRS) Version 1
 Software Requirements Specification (SRS) Version 2
-High-Level Design Documentation
-Final Presentation Materials
+Final High-Level Design Presentation Materials
 Self and Peer Evaluations
 
 Success Criteria
@@ -171,7 +171,7 @@ All required course deliverables are completed and submitted on time.
 The SRS accurately captures business, user, functional, and non-functional requirements.
 The high-level design clearly represents the intended system architecture and functionality.
 Sprint activities are completed according to the project schedule.
-Team members effectively collaborate using Agile Scrum practices and project management tools.
+Team members effectively collaborate using Agile Scrum practices and agreed upon project management tools.
 The resulting documentation provides a complete and well-defined blueprint for future implementation of the CATalog application.
 
 
