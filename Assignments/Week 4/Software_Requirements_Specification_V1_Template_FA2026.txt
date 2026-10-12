@@ -87,14 +87,34 @@ The intended users of the system are cat owners who wish to maintain accurate an
 1.2.	Project Scope
 < Describe what is included and excluded from the project. Clearly define system boundaries to prevent scope creep. >
 
-The scope of the CATalog project includes the planning, requirement analysis, and high-level design of a mobile cat care management system. The project focuses on defining the software requirements and needed to support cat care tracking and recommendation features. 
+The scope of the CATalog project for CSC 154 includes the planning, requirements analysis, high-level design, and a presentation of an iOS application that provides a cat care management system. The CSC 154 project focuses on defining the software design needed to support the app's cat care tracking and recommendation features. 
 
-In Scope: 
+CSC 154 project scope: 
 
+* Choose a project idea.
 * Development of Software Requirement Specification (SRS) documents. 
-* Create a system design documentation and diagrams.
-* Project management activities including sprint planning, reviews, retrospectives, and status reporting. 
-* A user interface that allows the user to create and manage cat profiles, Enter information about their cats; including age, breed, weight, and health information. Users will also be able to receive personalized cat care recommendations, view and manage a calendar containing cat care events and reminders. They will be able to create, edit, and delete one-time or recuring care events. There will be a back end data base that will store the cat profile information and support recommendation generation, in addition to the information being able to be accessed offline. When internet is connected it will have support for obtaining updated care information and database updates. 
+* Create system design documentation.
+* Project management activities including sprint planning, reviews, retrospectives, and weekly status reporting.
+
+CATalog application scope: 
+* A user interface that allows the user to enter information about their cat(s) including age, breed, weight, and health information
+* User ability to create and manage cat profiles
+* App provides users with personalized cat care recommendations, including suggested events
+* Users can view and manage an in-app calendar containing cat care events and reminders.
+* Users can create, edit, and delete one-time or recurring care events.
+* Events can be created based on suggested events from the app or users may enter their own custom events.
+* A back-end database stored in the cloud that will store the cat profile information and support recommendation generation.
+* App can be used and recommendations generated using a downloaded version of the database while offline.
+* When the app is connected to the Internet, the latest version of the database in the cloud is used, and the app will update the downloaded version of the database to the latest version of the database.
+
+Out of scope for CSC 154 project:
+* Writing code for the application.
+* Deploying the application to any app store/app distribution system.
+
+Out of scope for CATalog application:
+* The app will not make references to or recommend specific businesses. For example, the app may recommend a cat go for an annual vet appointment, but it will not recommend taking it to Banfield Pet Hospital specifically.
+* The app will not be supported on mobile operating systems other than iOS.
+* When an updated version of the database is downloaded, recommendations and events created based on the previous version of the database are not updated based on the new database's information.
 
 
 1.3.	Project Overview 
