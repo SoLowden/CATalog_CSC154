@@ -99,7 +99,7 @@ CSC 154 project scope:
 CATalog application scope: 
 * A user interface that allows the user to enter information about their cat(s) including age, breed, weight, and health information
 * User ability to create and manage cat profiles
-* App provides users with personalized cat care recommendations, including suggested events.
+* App provides users with personalized cat care recommendations in text form as well as suggested cat care events.
 * Users can view and manage an in-app calendar containing cat care events and reminders.
 * Users can create, edit, mark as done, and delete one-time or recurring care events.
 * Users can view historical data on events, including whether or not they were marked done, going back to the first time they used the app.
@@ -107,6 +107,7 @@ CATalog application scope:
 * A back-end database stored in the cloud that will store the cat profile information and support recommendation generation.
 * App can be used and recommendations generated using a downloaded version of the database while offline.
 * When the app is connected to the Internet, the latest version of the database in the cloud is used, and the app will update the downloaded version of the database to the latest version of the database.
+* User can log in securely to the app
 
 Out of scope for CSC 154 project:
 * Writing code for the application.
@@ -241,22 +242,21 @@ Postcondition       Calendar displays updated events and reminders.
 
 
 Use Case ID         UC3
-Use Case Name       Search Cat Information
+Use Case Name       Enter Cat Information and Receive Recommendation
 Actor(s)            Registered User
 Precondition        User is logged in
-Main Flow           1. User opens the search function.
-                    2. User enters cat details or a cat-related query.
-                    3. System displays detailed information.
-                    4. User saves the details.
-Alternate Flow      User searches for care recommendations (grooming,
-                    medicine, vaccines, or vet appointments) and system
-                    displays results.
-Postcondition       Saved cat details are stored in the user's account.
+Main Flow           1. User opens the recommendation page
+		    2. User chooses "add a new cat to my profile"                 
+		    3. User enters cat details.
+                    4. System adds cat to user's profile and displays initial recommendations and recommended events.
+                    5. User has the option to save each recommendation and add each recommended event to the calendar.
+Alternate Flow      User updates information for an existing cat (e.g., weight) and system provides new recommendations and recommended events. 
+Postcondition       Saved cat details, recommendations, and events are associated with the user's account and stored on the app.
+
+
 
 
 2.4.	Project Assumptions and Dependencies
-
-Assumptions:
 
 The project assumes all team members are able to utilize GitHub, Microsoft Teams, and Jira to collaborate and complete the project tasks. It is assumed that the cat-care tracker database contains the information necessary to accurately provide the user with information based about their cat's care (including grooming, feeding, veterinary appointments, etc.) based on factors like its breed, age, weight, etc. It is also assumed that the cat-care tracker is saving each user's data to a secure storage location where it will be protected from unauthorized access or data corruption. It is assumed the user will have an internet connection the first time they use the app so it can download the database for offline use. The user must provide relevant information about their cat (e.g., weight, breed, age, etc.) in order to receive personalized recommendations based on the cat.
 
@@ -280,7 +280,7 @@ Our team is following the Agile Scrum methodology. We are splitting the project 
 < List at least three high-level business goals your system must meet. Assign each a MoSCoW priority (Must, Should, Could, Won’t).>
 
 ID	Description	MOSCOW
-BR1	The system must give cat owners one place to manage their cats' care	M
+BR1	The system must give cat owners one place to manage their cat(s)' care	M
 BR2	The system must provide personalized cat care recommendations based on information the user enters about their cat	M	
 BR3	The system must provide a calendar with reminders for cat care, including grooming, feeding and vet appointments	M
 BR4	The system should give cat owners quicker and more accurate answers to common cat care questions as they relate to their specific cat than searching the internet for them	S	
@@ -291,10 +291,10 @@ BR5	The system will not support mobile operating systems other than iOS at this 
 
 ID	Description	MOSCOW
 UR1	Users must be able to create an account and sign in securely	M
-UR2	Users must be able to enter, view, and update information about each of their cats (ie: name, age, weight, breed, etc)	M	
+UR2	Users must be able to enter, view, and update information about each of their cats (i.e., name, age, weight, breed, etc)	M	
 UR3	Users must be able to receive personalized care recommendations for their cats based on the information they've submitted	M	
-UR4	Users must be able to view a calendar containing their cat care events, with reminders	M
-UR5	Users must be able to add events to that calendar, indicate whether they are one-time or recurring events, and remove them at any time	M
+UR4	Users must be able to view a calendar containing their cat care events	M
+UR5	Users must be able to add events to the calendar, indicate whether they are one-time or recurring events, and remove them at any time	M
 UR6	Users should have the option to add suggested events based on care recommendations or their own custom events to the calendar. S
 UR7	Users should be able to receive notifications/reminders for upcoming care events, such as vet appointments or vaccinations	S	
 
@@ -307,9 +307,9 @@ FR1	The system must have access to an online database of cat care information wh
 FR2    	The system must have a way for users to create an account and log in securely.	M	
 FR3	The system must allow users to create, view, edit, and delete a profile for each of their cats (name, age, breed, weight).	M
 FR4	The system must allow users to record and view a cat's health information, such as vaccinations, medications, and vet visits.	M
-FR5	The system should send reminders to users for upcoming cat care events.				S	
-FR6	The system must download the latest version of the online cat care database for offline use whenever connected to the Internet and a new database version is available.
-FR7 	The system must allow users to add custom or recommended events to the calendar.
+FR5	The system should send reminders to users for upcoming cat care events when the user turns on this feature.				S	
+FR6	The system must download the latest version of the online cat care database for offline use whenever connected to the Internet and a new database version is available. M
+FR7 	The system must allow users to add custom or recommended events to the calendar. M
 
 3.4.	Non-Functional Requirements
 < Specify performance, usability, reliability, and security expectations.>
@@ -321,7 +321,7 @@ NFR3	Usability: A new user must be able to add their first cat profile within 5 
 NFR4	Compatibility: The application must work on the latest version of iOS. M
 NFR5	Performance: The application should have a latency of no more than 5 seconds to load initially upon opening the app. S
 NFR6	Reliability: The offline database must be available 99.99% of the time when the user is using the app while not connected to the Internet. M
-NFR7 	Performance: Downloads of new versions of the database should only download updated parts of the database and add these changes to the offline database, resulting in a latency of 2 minutes or less for a new database update download.
+NFR7 	Performance: Downloads of new versions of the database should only download updated parts of the database and add these changes to the offline database, resulting in a latency of 2 minutes or less for a new database update download. S
 NFR8	Reliability: If the app does not have enough time to complete the download of a new version of the database, it must hold on to but not use for recommendations yet the part of the database it has downloaded so far and complete the download once connected to the Internet again. M
 	
 
