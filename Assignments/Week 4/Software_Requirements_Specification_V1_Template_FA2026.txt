@@ -212,9 +212,46 @@ Alternate Flow	Invalid credentials prompt an error message.
 Postcondition	User is authenticated and redirected to dashboard.
 >
 
-	2.3.1. The user is prompted for email, username, or other added method to specify a user account to ask for password. Then if the user has not logged in for a certain amount of time or on a new device two factored authentication would be required.
-	2.3.2 The user interface will have a calendar feature that opens to that month with events and reminders on each day that can be clicked on for specifics like time and details on the event/reminder. The user can also switch to a day, month, or year view to edit, add, or delete events.
-	2.3.3. On the search function the user can add details on their cat or look up cat details that they are wondering. On the side of the detailed information the user had the option to save said details. The user can also use the search function for recommendations of how to care for their cat, such grooming, medicine or vaccines, and vet appointments.
+Use Case ID         UC1
+Use Case Name       User Login
+Actor(s)            Registered User
+Precondition        User has an active account
+Main Flow           1. User enters email, username, or other identifier.
+                    2. System prompts for password.
+                    3. User enters password.
+                    4. System verifies credentials.
+                    5. User gains access.
+Alternate Flow      New device or extended time since last login prompts
+                    two-factor authentication.
+Postcondition       User is authenticated and gains access to their account.
+
+
+Use Case ID         UC2
+Use Case Name       Manage Calendar
+Actor(s)            Registered User
+Precondition        User is logged in
+Main Flow           1. User opens the calendar.
+                    2. System displays the current month with events and
+                       reminders.
+                    3. User selects an event or reminder.
+                    4. System displays the time and details.
+Alternate Flow      User switches to day, month, or year view to add, edit,
+                    or delete events.
+Postcondition       Calendar displays updated events and reminders.
+
+
+Use Case ID         UC3
+Use Case Name       Search Cat Information
+Actor(s)            Registered User
+Precondition        User is logged in
+Main Flow           1. User opens the search function.
+                    2. User enters cat details or a cat-related query.
+                    3. System displays detailed information.
+                    4. User saves the details.
+Alternate Flow      User searches for care recommendations (grooming,
+                    medicine, vaccines, or vet appointments) and system
+                    displays results.
+Postcondition       Saved cat details are stored in the user's account.
 
 
 2.4.	Project Assumptions and Dependencies
