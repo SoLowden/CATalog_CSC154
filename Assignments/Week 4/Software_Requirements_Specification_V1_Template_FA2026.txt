@@ -182,9 +182,10 @@ Example:
 •	User registration and authentication ……
 •	Task creation and tracking ……
 •	Reporting dashboard for performance metrics ……>
-	2.1.1. A calendar that can be imputed into for reminders on users cat(s) appointments.
-	2.1.2. Users can insert the information of their cat for and receive personalized recommendations on how to take care of and tips for their cats health.
-	2.1.3. An offline database for users to be reminded of appointments on their calendars and saved info on the database. But users must be connected to the internet to get new information from the online database.
+	2.1.1. A calendar which displays the user's cat care events.
+	2.1.2. Users can insert the information of their cat for and receive personalized recommendations on how to take care of their cat.
+	2.1.3. Users can receive reminders to their phone for events on their calendar.
+	2.1.4. An offline database is used when the user is not online so that users can be reminded of calendar events and receive recommendations from the app. However, users must be connected to the internet for the app to download updated information from the online database.
  
 
 
@@ -193,10 +194,9 @@ Example:
 Format Example:
 2.2.1 As a registered user, I want to reset my password so that I can recover access to my account.>
 
-	2.2.1. As a new user is there a way to more easily make it so that I can tell my two casts appointments on the calendar?
-	2.2.2. Registered some time ago, is there a way to change what device my 2 factor authentication goes to?
-	2.2.3. Is there an easy way for the app to tell my cat breed if I don’t know it other than typing any info I know or getting recommended to a vet.
-
+	2.2.1. As a new user, I want to easily enter information about multiple cats I own so that I can receive personalized cat care recommendations and add recommended events to my calendar.
+	2.2.2. As a returning user, I want to be able to view my cats(s)' events in the app's calendar so that I can get overview of what is upcoming for my cat's care.
+	2.2.3. As a cat owner, I want to receive reminders about my cat(s)' events in the form of notifications on my phone so that I do not have to check the app to know what cat care events are upcoming soon for my cat(s).
 
 2.3.	Use Case
 < Describe how users interact with the system to achieve specific goals. You may use a diagram or text-based specification for each. Include at least three use cases. 
@@ -221,25 +221,21 @@ Postcondition	User is authenticated and redirected to dashboard.
 
 Assumptions:
 
-Assumes all team members are able to utilize GitHub, Microsoft Teams, and use Jira to collaborate and complete the project tasks. It is assumed that the cat-care tracker is able to accurately provide the user with information based on their cat's needs (grooming, feeding, veterinary appointments, etc.). It is also assumed that the cat-care tracker is saving each user's personal profiles that they can go back and edit any-time without worrying about potential data corruption (user does not have to be connected to internet). User's can view historical data and manage any events/reminders concerning their cat.
+The project assumes all team members are able to utilize GitHub, Microsoft Teams, and Jira to collaborate and complete the project tasks. It is assumed that the cat-care tracker database contains the information necessary to accurately provide the user with information based about their cat's care (including grooming, feeding, veterinary appointments, etc.) based on factors like its breed, age, weight, etc. It is also assumed that the cat-care tracker is saving each user's data to a secure storage location where it will be protected from unauthorized access or data corruption. It is assumed the user will have an internet connection the first time they use the app so it can download the database for offline use. The user must provide relevant information about their cat (e.g., weight, breed, age, etc.) in order to receive personalized recommendations based on the cat.
 
-Dependencies:
-
-The user must provide relevant information in order to receive personalized recommendations based on the cat.
-
-This is dependent on the team's effective communication and ability to meet deadlines within the agreed-upon time and submit each project deliverable/template provided in this course. Feedback on each reviewer's task will be given much thought and allow the team to correct any potential mistakes and/or errors.
+The project assumes the team will communicate effectively and submit tasks within the agreed-upon time, as well as submit each project deliverable required for the project to Blackboard by the deadline listed in Blackboard for that deliverable. The project assumes that peer reviews on each task will be conducted thoroughly and thoughtfully and that the peer reviewer and original task completer will have a reasonable amount of time to correct any potential mistakes and/or errors.
 
 
 2.5.	Project Collaboration and Documentation 
 < Specify which collaboration tools your team will use (e.g., Teams, Trello, Jira, GitHub, Google Drive) and how these tools support communication and document sharing.>
 
-The collaboration tools being used for this project are JIRA, GitHub, and Teams. Teams is the main method of communication between team members. Meetings are hosted on this application and every member is able to stay up-to-date while also resolving any issues/questions. JIRA is a task-tracking tool that aids in organizing each task that needs to be completed for project sprints. The different categories (To-Do, In Progress, In Review, and Done) make it easier to see what tasks are remaining and also assists the Project Manager by viewing who may be falling behind. GitHub is the document-sharing tool that groups every template/deliverable for the team. Every member can pull the history of each document to see what has been edited and they can add their changes without erasing others' work.
+The collaboration tools being used for this project are Jira, GitHub, and Microsoft Teams. Teams is the main method of communication between team members. Meetings are hosted on this application and every member is able to stay up-to-date as well as resolve any issues/questions. Jira is a task-tracking tool that aids in organizing the tasks that need to be completed for project sprints. The different categories (To-Do, In Progress, In Review, and Done) make it easy to see what tasks are remaining and what stage of development they are at and also assists the Project Manager by allowing them the ability to view who may be falling behind. GitHub is the document-sharing tool that stores and groups every template/deliverable for the team. Every member can pull the history of each document to see what has been edited and they can add their changes to the file.
 
 
 2.6.	Project Management 
 < Identify which Agile/Scrum or other project management methods will be used. Explain how the team will plan sprints, assign tasks, and track progress. >
 
-Our team is following the Agile Scrum methodology. We are splitting the project into four three-week-long sprints. The sprints and the specified tasks are being organized on the JIRA tool for all of us to view. The project manager assigns the group work evenly and adds assistive notes for every task. The progress is tracked through the To-Do, In Progress, In-Review, and Done sections.
+Our team is following the Agile Scrum methodology. We are splitting the project into four sprints. The sprints and tasks are being organized on the JiRA tool for all team members to view. The project manager assigns the group work equitably and adds assistive notes for every task. Task progress is tracked through the To-Do, In Progress, In-Review, and Done sections on the Sprint Board.
 
 
 3.	Requirements Specification
@@ -270,27 +266,33 @@ UR7	Users should be able to receive notifications/reminders for upcoming care ev
 < List the technical capabilities and system behaviors required to fulfill user needs.>
 
 ID	Description	MOSCOW
-FR1	e.g., The system must authenticate users through a secure login module.	M
-FR2    	The system must allow users to create an account and log in securely.	M	
+FR1	The system must have access to an online database of cat care information when connected to the Internet. M
+FR2    	The system must have a way for users to create an account and log in securely.	M	
 FR3	The system must allow users to create, view, edit, and delete a profile for each of their cats (name, age, breed, weight).	M
 FR4	The system must allow users to record and view a cat's health information, such as vaccinations, medications, and vet visits.	M
-FR5	The system must send reminders to users for upcoming vet appointments, vaccinations, and feedings.				S	
+FR5	The system should send reminders to users for upcoming cat care events.				S	
+FR6	The system must download the latest version of the online cat care database for offline use whenever connected to the Internet and a new database version is available.
+FR7 	The system must allow users to add custom or recommended events to the calendar.
 
 3.4.	Non-Functional Requirements
 < Specify performance, usability, reliability, and security expectations.>
 
 ID	Description	MOSCOW
-NFR1	e.g., The application must be available 99% of the time during business hours.	M
-NFR2	Security: User passwords must be stored in encrypted (hashed) form, and a user's cat data must be visible only to that user.	M 
-NFR3	Usability: A new user must be able to add their first cat profile within 5 minutes without instructions.			M
-NFR4	Compatibility: The application should work on current versions of common web browsers (Safari, Edge, Firefox).			S 
+NFR1	Security: User passwords must be stored in encrypted (hashed) form. M
+NFR2	Security: A user's cat data must be visible only to that user.	M 
+NFR3	Usability: A new user must be able to add their first cat profile within 5 minutes without detailed or external instructions.	M
+NFR4	Compatibility: The application must work on the latest version of iOS. M
+NFR5	Performance: The application should have a latency of no more than 5 seconds to load initially upon opening the app. S
+NFR6	Reliability: The offline database must be available 99.99% of the time when the user is using the app while not connected to the Internet. M
+NFR7 	Performance: Downloads of new versions of the database should only download updated parts of the database and add these changes to the offline database, resulting in a latency of 2 minutes or less for a new database update download.
+NFR8	Reliability: If the app does not have enough time to complete the download of a new version of the database, it must hold on to but not use for recommendations yet the part of the database it has downloaded so far and complete the download once connected to the Internet again. M
 	
 
 3.5.	Implementation (Performance) Requirements (Optional)
 < Document any technical or environmental requirements.>
 
 ID	Description	MOSCOW
-IR1	e.g., The development environment must use Visual Studio Code and GitHub.	M
+IR1	The app must be designed to run on iOS.	M
 IR2		
 IR3		
 
