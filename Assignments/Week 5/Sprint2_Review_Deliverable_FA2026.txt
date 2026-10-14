@@ -1,0 +1,42 @@
+CSC154 Group Project 
+Sprint 2 Review Deliverable 
+
+Project Name: CATalog
+Team Number: 4
+Project Manager: Sophia Lowden
+Team Members: Ash Lucas Lima Cowne, Itza Arrassaenz, Joanna Scott, Mariah Wilkins, Dani Joseph
+Sprint 2 Dates: 10/5-10/18
+
+
+
+-------------------------------------------------------------------------------------------------------------------
+•	Sprint 2 Goal Review
+Restate the Sprint 2 goal and indicate whether it was achieved:
+Sprint Goal
+
+_________________________________________________________________________
+
+Goal Status (Completed / Partially Completed / Not Completed):
+
+_________________________________________________________________________
+
+Explanation:
+
+_________________________________________________________________________
+
+•	Work Completed in Sprint 2
+List the backlog items and tasks completed during Sprint 2.
+| Backlog Item | Task Description | Status | Team Member |
+
+
+
+
+•	Work Not Completed (if applicable)
+Describe any planned tasks that were not completed and explain why.
+
+
+
+
+•	Project Board Update
+Insert a screenshot of the project board showing Sprint 2 tasks moved to Done.
+[Insert board screenshot here]
