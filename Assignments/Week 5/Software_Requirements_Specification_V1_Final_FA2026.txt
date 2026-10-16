@@ -209,7 +209,6 @@ Alternate Flows     A1. Two-factor authentication required (first login after ac
                     A2. Invalid credentials: the system displays an error message and the user re-
                         enters their username and password.
                     A3. User does not have an account: the user selects "New here? Create account"
-                        and continues with UC4.
 Postcondition       User is authenticated and has access to their account.
  
  
@@ -276,7 +275,7 @@ Main Flow           1. User selects "New here? Create account".
                     2. User enters a username, password, email address, and phone number, and
                        selects a 2FA method (phone number or email).
                     3. System validates the information and creates the account.
-                    4. System returns the user to the login screen to log in (UC1).
+                    4. System returns the user to the login screen to log in.
 Alternate Flows     A1. Invalid or unavailable information (for example, a username that is already
                         in use): the system displays an error message and the user corrects the
                         information.
@@ -314,27 +313,13 @@ Main Flow           1. User opens the calendar and selects an event.
                        (for example, "3pm feeding for [cat's name]").
 Alternate Flows     A1. Series of events: the user turns on notifications for an entire recurring
                         series, and the setting applies to every event in the series.
-                    A2. All events: the user turns on notifications for all events using a single
-                        lead time.
-                    A3. Turn off notifications: the user turns off notifications for an event, a
+                    A2. Turn off notifications: the user turns off notifications for an event, a
                         series, or all events, and the system stops sending them.
 Postcondition       Notification settings are saved and the user receives reminders for the selected
                     events.
  
  
 Use Case ID         UC7
-Use Case Name       View Event History
-Actor(s)            Registered User
-Precondition        User is logged in.
-Main Flow           1. User chooses to view past events.
-                    2. System displays the user's past events and whether each was marked done,
-                       going back to the first time the user used the app.
-Alternate Flows     A1. No past events: the system displays a message that there are no past events
-                        to show.
-Postcondition       User has viewed their past events; no data is changed.
- 
- 
-Use Case ID         UC8
 Use Case Name       Use App Offline and Update Database
 Actor(s)            Registered User
 Precondition        The app has downloaded the cat care database at least once.
@@ -346,8 +331,6 @@ Main Flow           1. User opens the app without an Internet connection.
                        reminders for events the user has set.
 Alternate Flows     A1. Connected to the Internet: the system checks for a newer version of the
                         database, downloads the updates, and updates the downloaded copy.
-                        Recommendations and events created from the previous version are not
-                        changed.
                     A2. Interrupted download: if the download cannot be completed, the system keeps
                         the part it has downloaded but does not use it for recommendations, and
                         completes the download when the Internet is available again.
