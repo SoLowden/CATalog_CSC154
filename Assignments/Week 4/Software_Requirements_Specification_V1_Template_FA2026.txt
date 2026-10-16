@@ -277,7 +277,6 @@ Our team is following the Agile Scrum methodology. We are splitting the project 
 
 3.	Requirements Specification
 3.1.	Business Requirements
-< List at least three high-level business goals your system must meet. Assign each a MoSCoW priority (Must, Should, Could, Won’t).>
 
 ID	Description	MOSCOW
 BR1	The system must give cat owners one place to manage their cat(s)' care	M
@@ -287,7 +286,6 @@ BR4	The system should give cat owners quicker and more accurate answers to commo
 BR5	The system will not support mobile operating systems other than iOS at this time	W	
 
 3.2.	User Requirements
-< Describe what the end users expect to achieve.>
 
 ID	Description	MOSCOW
 UR1	Users must be able to create an account and sign in securely	M
