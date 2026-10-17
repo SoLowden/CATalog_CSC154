@@ -11,19 +11,16 @@ Sprint 2 Dates: 10/5-10/18
 
 -------------------------------------------------------------------------------------------------------------------
 •	Sprint 2 Goal Review
-Restate the Sprint 2 goal and indicate whether it was achieved:
-Sprint Goal
 
+Sprint Goal
 The Sprint 2 goal was to continue developing the CATalog project by completing Sprint 2 planning activities, producing the initial Software Requirements Specification (SRS) Version 1 Draft, improving team collaboration processes, and establishing a more effective workflow for document management and peer review. This included documenting project requirements and descriptions, preparing Sprint 2 deliverables, refining team processes in GitHub and Jira, and ensuring all required course deliverables were completed and submitted on time.
 
 Goal Status (Completed / Partially Completed / Not Completed):
 
 Achieved.
-
 The team successfully completed the Sprint 2 Planning Deliverable, Software Requirements Specification (SRS) V1 Draft, Sprint 1 Retrospective Deliverable, and Weekly Progress Status Report. Team members collaborated to complete assigned sections of the SRS, planning documents, and retrospective materials. The team also identified and implemented a solution for document version control issues by transitioning to .txt files for collaborative editing before transferring content into Word templates for final submission. Additional process improvements included clarifying peer review procedures, reinforcing GitHub and Jira usage guidelines, establishing peer review assignments, and improving communication regarding deadlines and task responsibilities. Overall, the objectives defined for Sprint 2 were met, and the team is positioned to begin the next sprint with clearer processes and a more complete project foundation.
 
 •	Work Completed in Sprint 2
-List the backlog items and tasks completed during Sprint 2.
 | Backlog Item | Task Description | Status | Team Member |
 
 |Add week 5 project guidelines and rubrics files to GitHub | Add week 5 supplemental files like project guidelines and rubrics files to ProjectGuidelinesTeacherHandouts>Sprint 2 in GitHub | Done | Sophia Lowden |
@@ -77,11 +74,8 @@ List the backlog items and tasks completed during Sprint 2.
 
 
 •	Work Not Completed (if applicable)
-Describe any planned tasks that were not completed and explain why.
-
 
 
 
 •	Project Board Update
-Insert a screenshot of the project board showing Sprint 2 tasks moved to Done.
 [Insert board screenshot here]
