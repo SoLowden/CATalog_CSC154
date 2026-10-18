@@ -71,6 +71,13 @@ The team successfully completed the Sprint 2 Planning Deliverable, Software Requ
 
 | Project description section SRS V1 - part 2 | Fill out sections 2.4-2.6 in Software_Requirements_Specification_V1_Template_FA2026.docx | Done | Itza Arrassaenz |
 
+| Revise SRS V1 Requirements Specification Section - Part 2 | Revise sections 3.3-3.5 in SRS V1 Final Version in GitHub Assignments>Week 5 | Done | Joanna Scott |
+
+| Sprint 2 Goal Review | In Sprint2_Review_Deliverable_FA2026.txt, fill out the Goal Review section, deleting the instructional text and restating the Sprint 2 goal | Status | Team Member |
+
+| Revise SRS V1 Project Description Section - Part 1 | Revise sections 2.1-2.3 in SRS V1 Final Version  | Done | Mariah Wilkins |
+
+| Revise SRS V1 according to teacher feedback | Fix and/or correct any items of the SRSV1 that the teacher gave feedback on  | Done | Mariah Wilkins |
 
 
 •	Work Not Completed (if applicable)
