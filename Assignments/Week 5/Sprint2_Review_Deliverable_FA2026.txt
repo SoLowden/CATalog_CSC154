@@ -1,0 +1,88 @@
+CSC154 Group Project 
+Sprint 2 Review Deliverable 
+
+Project Name: CATalog
+Team Number: 4
+Project Manager: Sophia Lowden
+Team Members: Ash Lucas Lima Cowne, Itza Arrassaenz, Joanna Scott, Mariah Wilkins, Dani Joseph
+Sprint 2 Dates: 10/5-10/18
+
+
+
+-------------------------------------------------------------------------------------------------------------------
+•	Sprint 2 Goal Review
+
+Sprint Goal
+The Sprint 2 goal was to continue developing the CATalog project by completing Sprint 2 planning activities, producing the initial Software Requirements Specification (SRS) Version 1 Draft, improving team collaboration processes, and establishing a more effective workflow for document management and peer review. This included documenting project requirements and descriptions, preparing Sprint 2 deliverables, refining team processes in GitHub and Jira, and ensuring all required course deliverables were completed and submitted on time.
+
+Goal Status (Completed / Partially Completed / Not Completed):
+
+Achieved.
+The team successfully completed the Sprint 2 Planning Deliverable, Software Requirements Specification (SRS) V1 Draft, Sprint 1 Retrospective Deliverable, and Weekly Progress Status Report. Team members collaborated to complete assigned sections of the SRS, planning documents, and retrospective materials. The team also identified and implemented a solution for document version control issues by transitioning to .txt files for collaborative editing before transferring content into Word templates for final submission. Additional process improvements included clarifying peer review procedures, reinforcing GitHub and Jira usage guidelines, establishing peer review assignments, and improving communication regarding deadlines and task responsibilities. Overall, the objectives defined for Sprint 2 were met, and the team is positioned to begin the next sprint with clearer processes and a more complete project foundation.
+
+•	Work Completed in Sprint 2
+| Backlog Item | Task Description | Status | Team Member |
+
+|Add week 5 project guidelines and rubrics files to GitHub | Add week 5 supplemental files like project guidelines and rubrics files to ProjectGuidelinesTeacherHandouts>Sprint 2 in GitHub | Done | Sophia Lowden |
+
+| Add week 5 deliverables templates to GitHub | transfer the week 5 deliverable files to the shared GitHub repository | Done | Sophia Lowden |
+
+| Weekly progress status report | Fill out and submit to Blackboard the Week 4 weekly progress status report | Done | Sophia Lowden |
+
+| Submit Software Requirements Specification V1 Draft | Submit SRSV1 Draft file to Blackboard | Done | Sophia Lowden |
+
+| Submit Sprint 1 Retrospective Deliverable | Submit the Sprint 1 Retrospective Deliverable to Blackboard | Done | Sophia Lowden |
+
+| Submit Sprint 2 Planning Deliverable | Turn in the Sprint 2 Planning Deliverable file to Blackboard | Done | Sophia Lowden |
+
+| Team collaboration and communication | In the “team collaboration and communication” section of Sprint1_Retrospective_Deliverable_FA2026.docx, Evaluate team communication, participation, and collaboration effectiveness. | Done | Sophia Lowden |
+
+| Overall Team Satisfaction | In the “Overall Team Satisfaction” section of Sprint1_Retrospective_Deliverable_FA2026.docx, Rate the sprint (1–5) and explain the rating. | Done | Sophia Lowden |
+
+| Lessons learned | In the “lessons learned” section of Sprint1_Retrospective_Deliverable_FA2026.docx, Describe key takeaways from this sprint. | Done | Sophia Lowden |
+
+| Requirements Specification section SRS V1 - Part 1 | Fill out sections 3.1-3.2 in Software_Requirements_Specification_V1_Template_FA2026.docx | Done | Mariah Wilkins |
+
+| Sprint 2 goal | Write sprint 2 goal in the Sprint 2 Goal area of Sprint2_Planning_Deliverable_FA2026.docx | Done | Mariah Wilkins |
+
+| What did not go well | In the “What did not go well” section of Sprint1_Retrospective_Deliverable_FA2026.docx,  Identify challenges, issues, or obstacles encountered. | Done | Sophia Lowden |
+
+| What went well | In the “What Went Well” section of Sprint1_Retrospective_Deliverable_FA2026.docx, List the successes and positive aspects of the sprint. | Done | Sophia Lowden |
+
+| Sprint summary | In the Sprint Summary section of Sprint1_Retrospective_Deliverable_FA2026.docx, Briefly summarize what was completed during Sprint 1, including major deliverables and outcomes. | Done | Sophia Lowden |
+
+| Add week 4 templates to GitHub | Add week 4 deliverables templates to appropriate folder in GitHub | Done | Sophia Lowden |
+
+| Fill in basic information week 4 deliverable files | Fill in basic information like project name, group number, dates in week 4 deliverable files | Done | Joanna Scott |
+
+| Introduction section SRS V1 | Fill out sections 1.1-1.3 in Software_Requirements_Specification_V1_Template_FA2026.docx | Done | Joanna Scott |
+
+| Product backlog screenshot | In the Product Backlog section of Sprint2_Planning_Deliverable_FA2026.docx, Insert a screenshot of your group’s updated prioritized Product Backlog from Jira or Trello below, or paste a table listing your group’s updated backlog items. | Done | Sophia Lowden |
+
+| Project board setup screenshot | In the Project Board Setup section of Sprint2_Planning_Deliverable_FA2026.docx, Insert a screenshot of your Jira or Trello board showing Sprint 2 columns (e.g., To Do, In Progress, Done)  | Done | Dani Joseph |
+
+| Tools and Process Evaluation | In the “Tools and Process Evaluation” section of Sprint1_Retrospective_Deliverable_FA2026.docx, Evaluate the effectiveness of tools (e.g., Trello, Jira, GitHub) and Scrum processes. | Done | Dani Joseph |
+
+| Project description section SRS V1 - part 1 | Fill out sections 2.1-2.3 in Software_Requirements_Specification_V1_Template_FA2026.docx | Done | Ash Lucas Lima Cowne |
+
+| Requirements Specification section SRS V1 - Part 2 | Fill out sections 3.3-3.4 (3.5 is optional but you can fill it out too if you think of anything that goes in there) in Software_Requirements_Specification_V1_Template_FA2026.docx | Done | Dani Jospeh |
+
+| Sprint 2 Backlog | In the Sprint 2 backlog section of Sprint2_Planning_Deliverable_FA2026.docx, insert a screenshot or task list of the tasks for sprint 2 selected from the product backlog | Done | Itza Arrassaenz |
+
+| Project description section SRS V1 - part 2 | Fill out sections 2.4-2.6 in Software_Requirements_Specification_V1_Template_FA2026.docx | Done | Itza Arrassaenz |
+
+| Revise SRS V1 Requirements Specification Section - Part 2 | Revise sections 3.3-3.5 in SRS V1 Final Version in GitHub Assignments>Week 5 | Done | Joanna Scott |
+
+| Sprint 2 Goal Review | In Sprint2_Review_Deliverable_FA2026.txt, fill out the Goal Review section, deleting the instructional text and restating the Sprint 2 goal | Status | Team Member |
+
+| Revise SRS V1 Project Description Section - Part 1 | Revise sections 2.1-2.3 in SRS V1 Final Version  | Done | Mariah Wilkins |
+
+| Revise SRS V1 according to teacher feedback | Fix and/or correct any items of the SRSV1 that the teacher gave feedback on  | Done | Mariah Wilkins |
+
+
+•	Work Not Completed (if applicable)
+
+
+
+•	Project Board Update
+[Insert board screenshot here]
