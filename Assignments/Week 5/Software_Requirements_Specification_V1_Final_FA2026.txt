@@ -24,6 +24,7 @@ Version	Primary
 Author(s)	Description of Version	Date Completed
 1.0	Entire team	Initial draft version	10/13/2026
 1.1	Sophia Lowden, Mariah Wilkins	Revised draft version	10/13/2026
+1.2 	Entire team	SRS V1 Final	10/18/2026
  
 
 Review History
@@ -86,12 +87,6 @@ The intended users of the system are cat owners who wish to maintain accurate an
 1.2.	Project Scope
 The scope of the CATalog project for CSC 154 includes the planning, requirements analysis, high-level design, and a presentation of an iOS application that provides a cat care management system. The CSC 154 project focuses on defining the software design needed to support the app's cat care tracking and recommendation features. 
 
-CSC 154 project scope: 
-
-* Choose a project idea.
-* Development of Software Requirement Specification (SRS) documents. 
-* Create system design documentation.
-* Project management activities including sprint planning, reviews, retrospectives, and weekly status reporting.
 
 CATalog application scope: 
 * A user interface that allows the user to enter information about their cat(s) including age, breed, weight, and health information
@@ -106,10 +101,6 @@ CATalog application scope:
 * When the app is connected to the Internet, the latest version of the database in the cloud is used, and the app will update the downloaded version of the database to the latest version of the database.
 * User can log in securely to the app
 
-Out of scope for CSC 154 project:
-* Writing code for the application.
-* Deploying the application to any app store/app distribution system.
-
 Out of scope for CATalog application:
 * The app will not make references to or recommend specific businesses. For example, the app may recommend a cat go for an annual vet appointment, but it will not recommend taking it to Banfield Pet Hospital specifically.
 * The app will not be supported on mobile operating systems other than iOS.
@@ -120,56 +111,68 @@ Out of scope for CATalog application:
 1.3.	Project Overview 
 CATalog is an iOS-based cat care management application intended to help cat owners organize care activities, maintain records of their cat(s)' care, and receive customized recommendations for their cat(s). The system combines pet information management, personalized guidance, and calendar-based scheduling into a single platform designed to improve the overall cat ownership experience.
 
+
 The project is organized into four major sprints:
 
 Sprint 1: Project Selection and Setup
-
 September 14, 2026 – October 4, 2026
 
-Activities include team formation, tool configuration, project selection, backlog creation, project planning, and creation of a final project overview document.
+1. Team formation
+2. Project management methodology selection
+3. Choosing and configuration of project management tools
+4. Brainstorming and selecting a project idea
+5. Backlog creation
+6. Project planning
+7. Creation of final project overview document
 
 Sprint 2: Requirements Specification
-
 October 5, 2026 – October 18, 2026
 
-Activities include requirements gathering, analysis of user stories, development of functional and non-functional requirements, and creation of the Software Requirements Specification (SRS) Version 1 document.
+1. Requirements gathering
+2. Analysis of user stories
+3. Development of functional and non-functional requirements
+4. Creation of Software Requirements Specification (SRS) Version 1 document
 
 Sprint 3: High-Level Design
-
 October 19, 2026 – November 1, 2026
 
-Activities include development of system architecture diagrams, class diagrams, database structure definitions, process flows, data handling rules, and creation of the Software Requirements Specification (SRS) Version 2 document.
+1. Development of system architecture diagrams
+2. Development of class diagrams
+3. Defining database structure
+4. Defining process flows
+5. Defining data handling rules 
+6. Creation of the Software Requirements Specification (SRS) Version 2 document
 
 Sprint 4: Presentation and Evaluation
-
 November 2, 2026 – November 29, 2026
 
-Activities include finalizing presentation materials, conducting project demonstrations, organizing project artifacts, and project evaluation.
+1. Development and finalization of project presentation materials 
+2. Conducting project demonstration(s)
+3. Organizing project artifacts
+4. Project evaluation.
 
-Expected Deliverables
 
 Project deliverables include:
 
-Weekly Progress Status Reports
-Sprint Planning Documents
-Sprint Review Documents
-Sprint Retrospective Documents
-Project Overview Documents (Draft and Final)
-Software Requirements Specification (SRS) Version 1
-Software Requirements Specification (SRS) Version 2
-Final High-Level Design Presentation Materials
-Self and Peer Evaluations
+1. Weekly Progress Status Reports
+2. Sprint Planning Documents
+3. Sprint Review Documents
+4. Sprint Retrospective Documents
+5. Project Overview Documents (Draft and Final)
+6. Software Requirements Specification (SRS) Version 1
+7. Software Requirements Specification (SRS) Version 2
+8. Final High-Level Design Presentation Materials
+9. Self and Peer Evaluations
 
-Success Criteria
 
 The project will be considered successful if:
 
-All required course deliverables are completed and submitted on time.
-The SRS accurately captures business, user, functional, and non-functional requirements.
-The high-level design clearly represents the intended system architecture and functionality.
-Sprint activities are completed according to the project schedule.
-Team members effectively collaborate using Agile Scrum practices and agreed upon project management tools.
-The resulting documentation provides a complete and well-defined blueprint for future implementation of the CATalog application.
+1. All required course deliverables are completed and submitted on time.
+2. The SRS accurately captures business, user, functional, and non-functional requirements.
+3. The high-level design clearly represents the intended system architecture and functionality.
+4. Sprint activities are completed according to the project schedule.
+5. Team members effectively collaborate using Agile Scrum practices and agreed upon project management tools.
+6. The resulting documentation provides a complete and well-defined blueprint for future implementation of the CATalog application.
 
 
 2.	Project Description
