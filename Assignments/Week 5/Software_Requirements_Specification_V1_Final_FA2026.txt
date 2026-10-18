@@ -76,7 +76,7 @@ Table of Contents (Version 1)
 
 1.	Introduction
 1.1.	Project Objectives 
-CATalog is a cat care management system designed to help cat owners organize and manage all aspects of caring for their cat(s) in a single application. The system addresses the challenge of cat owners having to rely on handwritten notes, multiple applications, generic reminder applications, and frequent internet searches to keep track of important care information such as feeding schedules, grooming needs, vaccinations, medications, and veterinary appointments.
+CATalog is a cat care management system designed to help cat owners organize and manage all aspects of caring for their cat(s) in a single application. The system addresses the challenge of cat owners having to rely on handwritten notes, multiple applications, generic reminder applications, and frequent internet searches to keep track of important care information such as feeding schedules, grooming needs, vaccinations, medications, and veterinary appointments.  
 
 The primary goal of CATalog is to provide personalized cat care recommendations based on information entered by the user about their cat. The system will also include a calendar and reminder feature to help users monitor and manage recurring and one-time care events.
 
@@ -84,8 +84,7 @@ The intended users of the system are cat owners who wish to maintain accurate an
 
 
 1.2.	Project Scope
-The scope of the CATalog project for CSC 154 includes the planning, requirements analysis, high-level design, and a presentation of an iOS application that provides a cat care management system. The CSC 154 project focuses on defining the software design needed to support the app's cat care tracking and recommendation features. 
-
+The scope of the CATalog project for CSC 154 includes the planning, requirements analysis, high-level design, a final presentation and a project management documentation for CATalog, an iOS cat care management application that provides a cat care management system. The project focuses on defining the software design needed to support the app's cat care tracking and recommendation features. 
 CSC 154 project scope: 
 
 * Choose a project idea.
@@ -107,11 +106,12 @@ CATalog application scope:
 * User can log in securely to the app
 
 Out of scope for CSC 154 project:
-* Writing code for the application.
+* Writing code or developing a prototype or working software for the application. 
+* Testing the application. 
 * Deploying the application to any app store/app distribution system.
 
 Out of scope for CATalog application:
-* The app will not make references to or recommend specific businesses. For example, the app may recommend a cat go for an annual vet appointment, but it will not recommend taking it to Banfield Pet Hospital specifically.
+* The app will not make references to or recommend specific businesses. For example, the app may recommend a cat go for an annual vet appointment, but it will not recommend taking it to Banfield Pet Hospital specifically. 
 * The app will not be supported on mobile operating systems other than iOS.
 * When an updated version of the database is downloaded, recommendations and events created based on the previous version of the database are not updated based on the new database's information.
 
