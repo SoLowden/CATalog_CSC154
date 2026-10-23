@@ -140,21 +140,35 @@ Example: “Assumes all team members have access to Trello and GitHub for collab
 
 
 3.	Requirements Specification
-3.1.	Business Requirements
-< List at least three high-level business goals your system must meet. Assign each a MoSCoW priority (Must, Should, Could, Won’t).>
 
+3.1.	Business Requirements
 ID	Description	MOSCOW
-BR1	e.g., The application must enable users to interact with the company through an online portal.	M
-BR2		
-BR3		
+BR1	The system must provide cat owners a centralized platform to manage all aspects of their cats' care.	                                                                     M
+BR2	The system must provide personalized cat care recommendations based on information entered for each cat.	                                                             M
+BR3	The system must provide a calendar for cat care activities, including but not limited to feeding, grooming, vaccinations, medications, and veterinary appointments.	     M
+BR4	The system should provide reminders for upcoming cat care activities.  		S
+BR5     The system must allow cat owners to use the app and receive recommendations while offline.    M
+BR6     The system must provide cat owners with a history of their cats' care activities, including whether each was completed, going back to their first use of the app.    M
+BR7     The system must protect user accounts and cat information from unauthorized access.    M
+BR8     The system should provide cat owners with faster and more relevant answers to cat care questions by tailoring recommendations to their specific cat.    S
+BR9     The system will not recommend specific businesses or brands.    W
+BR10    The system will not support mobile operating systems other than iOS.    W
+
+
 
 3.2.	User Requirements
-< Describe what the end users expect to achieve.>
-
 ID	Description	MOSCOW
-UR1	e.g., Users must be able to register and log in securely.	M
-UR2		
-UR3		
+UR1	Users must be able to create an account and sign in securely.		M
+UR2	Users must be able to create, view, update, and delete profiles for their cats, including information such as name, age, breed, weight, and health information.		M
+UR3	Users must be able to receive personalized cat care recommendations based on the information provided for each cat.		M
+UR4	Users must be able to view a calendar containing their cat care events and reminders.		M                                                                  
+UR5     Users must be able to add events to the calendar, indicate whether they are one-time or recurring events, edit them, mark them as done, and remove them at any time.    M
+UR6     Users should be able to receive notifications on their phone for upcoming care events, such as veterinary appointments or vaccinations, and choose which events send notifications and how long before each event the notifications are sent.    S
+UR7     Users should have the option to add events suggested by the app when receiving care recommendations to the calendar.    S
+UR8     Users must be able to select one of their cats and choose a concern or question from a list to receive recommendations related to it.    M
+UR9     Users must be able to use the app and receive recommendations while offline.    M
+UR10    Users must be able to view their past events and whether each was marked done.   M
+	
 
 3.3.	Functional Requirements
 < List the technical capabilities and system behaviors required to fulfill user needs.>
