@@ -267,12 +267,24 @@ UR10    Users must be able to view their past events and whether each was marked
 	
 
 3.3.	Functional Requirements
-< List the technical capabilities and system behaviors required to fulfill user needs.>
-
 ID	Description	MOSCOW
-FR1	e.g., The system must authenticate users through a secure login module.	M
-FR2		
-FR3		
+FR1	The system must have access to an online database of cat care information when connected to the Internet.	M
+FR2	The system must allow a new user to create an account by providing a username, password, email address, and phone number, and by selecting a two-factor authentication (2FA) method (phone number or email).	M
+FR3	The system must allow a registered user to log in securely with their username and password.	M
+FR4	The system must require two-factor authentication (2FA) using the user’s chosen method (phone number or email) on the user’s first login after creating an account, on a new device, and when the user has not completed 2FA in the last 30 days, and must deny access if the verification code entered is incorrect.	M
+FR5	The system must allow users to create, view, edit, and delete a profile for each of their cats (name, age, breed, weight).	S
+FR6	The system must allow users to record and view a cat's health information, such as vaccinations, medications, and vet visits.	M
+FR7	The system should send reminders to users for upcoming cat care events when the user turns on this feature.	S
+FR8	The system should send reminders to users for upcoming cat care events when the user turns on this feature.	M
+FR9	The system must allow users to add events to their calendar, either by accepting the events the app suggests or by entering their own custom events. 	M
+FR10	The system must allow users to make each event a one-time event or a recurring event. 	M	
+FR11	The system must allow users to edit an event. 	M	
+FR12	The system must allow users to mark an event as done. 	M
+FR13	The system must allow users to delete an event.	M
+FR14	The system must generate personalized recommendations for a cat by comparing the cat’s information to the cat information in the database, then filling in the matching guidance. Recommendations must not name specific businesses.	M
+FR15	The system must refresh a cat’s recommendations and suggested events whenever the user updates that cat’s information. 	M
+FR16	The system must show related recommendations for a selected cat when the user picks a concern or a question from a pre-generated list. 	M
+FR17	The system must keep track of a user’s past events, including whether each one was marked done, and let the user look back at them as far back as the first time they used the app. 	M
 
 3.4.	Non-Functional Requirements
 < Specify performance, usability, reliability, and security expectations.>
