@@ -288,31 +288,66 @@ Example of a Top-Level Class Requirement:
 
 
 4.7.	Data Flow and States (Required)
-<Design and describe how data moves through the system and how entities transition between different states. Use a free Data Flow Diagram (DFD) tool to visualize these interactions.
-Example of a Data Flow and States Requirement:
-•	Requirement ID: DF1
-•	Description: User Feedback Flow
-•	Requirement: The system shall allow users to submit feedback through an online form, store it in the database, and notify administrators automatically.>
-4.7.1.	Specification 1
+4.7.1.	Specification 1: 
+Requirement ID: DF1
+Description: Cat profile and personalized recommendations data flow.
+Requirement: Signed in users can create and update cat profiles for their cats. The data would be stored in a database connected to the user's account, as well as generate cat care recommendations for each cat profile from the apps database.
 
-
-4.7.2. Specification 2
+4.7.2. Specification 2:
+Requirement ID: DF2
+Description: Calendar events and reminders.
+Requirement: The signed in user has a calendar that the user can add events to which gets updated and saved in a database for the calendar connected to the user account. The user can enable notifications which would check the calendar database and send reminders at set times by the user till the day of the event in the database.
 
 
 4.7.3. Data Flow Diagram (DFD)
 
+ 						+----------------+
+                         | Signed-in User |
+                         +----------------+
+                          |         	  |
+              Cat Profile |          	  | Calendar Event
+                    Data  |          	  | Data
+                          v               v
+                +-------------+       +-------------+
+                | Create /    |       | Add /      |
+                | Update Cat  |       | Update     |
+                | Profile     |       | Event      |
+                +-------------+       +-------------+
+                     	|                  	  |
+                        v               	  v
+                +-------------+        +-------------+
+                | Cat Profile |         | Calendar    |
+                | Database    |         | Database    |
+                +-------------+        +-------------+
+                    	  |              	    |
+                     	  v                	    v
+                  +-------------+    	+-------------+
++-------------+   | Generate    |       | Notification|
+| App Care    |>  | Cat Care    |    	| System      |
+| Database    |   | Recommend   |        +-------------+
++-------------+   +-------------+                  |
+                       |                           |
+                       v                           v
+            		     +----------------+
+            		     | Signed-in User |
+             		    +----------------+
+               			   Recommendations
+                		   and Reminders
+
+
 
 
 4.8.	Reports (Required)
-<Outline the reporting capabilities of the system. Select at least one report type that the application will generate.
-Example of a Report Requirement:
-•	Requirement ID: REPORT1
-•	Description: Sales Performance Report
-•	Requirement: The system shall generate a daily sales report summarizing total transactions, revenue, and top-performing products.>
-4.8.1.	Specification 1
+4.8.1.	Specification 1:
+Requirement ID: Report1
+Description: Cat history report.
+Requirement: The system generates the history of the cat from the info on its profile, from age, name, events and their dates, and health.
 
+4.8.2. Specification 2:
+Requirement ID: Report2
+Description: Cat recommendation reports.
+Requirement: Gives the current and past recommendations on the cat in the selected profile, as well as the change in the recommendations and most recommend.
 
-4.8.2. Specification 2
 
 
 
