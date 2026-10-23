@@ -335,11 +335,7 @@ Example of a Hardware Requirement:
 
 
 4.3.	User Experience (Required)
-<Describe at least two user experience requirements explaining how users will interact with the system and what overall experience they should have. Use a free User Interface (UI) design tool (e.g., Figma, Draw.io, Lucidchart) to create wireframes for each user interface screen.
-Example of a User Experience Requirement:
-•	Requirement ID: UX1
-•	Description: User Login Interface
-•	Requirement: The system shall provide a simple and responsive login screen that allows users to securely authenticate within three steps.>
+
 4.3.1.	Specification 1
 Requirement ID: UX1
 Description: Create Account and Login screens.
@@ -373,15 +369,21 @@ The wireframes below show the app’s screens (from app_mockup.png).
 
 
 4.4.	Architecture (Required)
-<Describe the overall structure and organization of the software system. Define how major components interact, what technologies will be used, and any key constraints or design considerations.
-Example of an Architecture Requirement:
-•	Requirement ID: ARCH1
-•	Description: Client–Server Architecture
-•	Requirement: The system shall follow a client–server architecture where the frontend communicates with the backend through secure RESTful APIs.>
-4.4.1.	Specification 1
 
+4.4.1.	Specification 1
+Requirement ID: ARCH1
+Description: Front end and back end structure.
+Requirement: The system shall have an iOS front end (Main Screen/Recommendations, Calendar, Login, Profiles, Create Account, and Notifications screens) and a back end (an offline database on the user’s device, a cloud database, and the iOS Notifications API).
 
 4.4.2. Specification 2
+Requirement ID: ARCH2
+Description: Cloud database and offline database.
+Requirement: The cloud database shall store the recommendation data and the user’s encrypted account and cat profile information. The app shall keep a downloaded copy (the offline database) so users can get recommendations offline. When connected to the Internet, the app shall use the latest cloud database and update the offline copy. An Internet connection is needed for the first download and for updates.
+
+4.4.3. Specification 3
+Requirement ID: ARCH3
+Description: iOS Notifications API.
+Requirement: The app shall send event reminders through the iOS Notifications API so they appear on the phone’s lock screen at the time the user chose.
 
 
 
