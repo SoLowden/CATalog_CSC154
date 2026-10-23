@@ -462,10 +462,26 @@ Requirement: Gives the current and past recommendations on the cat in the select
 
 
 4.9.	Internal Interfaces (Optional)
-< Specify how different internal modules or components of the application will interact and exchange data.>
+Requirement ID: INT1
+Description: Cat profile to recommendation module.
+Requirement: The recommendation module shall read the selected cat’s profile data (name, age, breed, weight, and health information) from the Cat Profile Database and match it against the App Care Database to generate personalized care recommendations for that cat.
+Requirement ID: INT2
+Description: Recommendation module to calendar module.
+Requirement: When a user chooses to add a suggested care event from a recommendation, the recommendation module shall pass the event details to the calendar module, which shall save the event to the Calendar Database connected to that user’s account.
+Requirement ID: INT3
+Description: Calendar module to notification module.
+Requirement: The notification module shall read upcoming events and the user’s notification settings (whether reminders are enabled and how long before an event a reminder is sent) from the Calendar Database and send reminders at the times the user selected.
 
 4.10.	External Interfaces (Optional)
-< Specify how the application will interact with other applications and resources.>
+Requirement ID: EXT1
+Description: Apple iOS notification system.
+Requirement: The system shall deliver event reminders through the iOS notification system and shall depend on the user having allowed notifications for the app in their device settings.
+Requirement ID: EXT2
+Description: Authentication service.
+Requirement: The system shall use an authentication service to verify user credentials and to support two-factor authentication through the email or phone verification option the user selects.
+Requirement ID: EXT3
+Description: Cloud hosting.
+Requirement: The system shall store user account, cat profile, and calendar data in secure cloud hosting, and shall download the user’s data to the device after the first online session so the app can be used offline.
 
 
 4.11.	Other Outputs (Optional)
