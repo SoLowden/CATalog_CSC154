@@ -1,16 +1,20 @@
-[Project Logo (optional)]
+   /\_/\\
+  ( o.o ) 
+   > ^ < 
+┌───────┐ 
+└───────┘
 
 
 
 
-[Project Title]
+CATalog
 
 Software Requirements Specification
 Version 2
 
-Team Number:
-Project Manager:
-Team Members:
+Team Number: 4
+Project Manager: Sophia Lowden
+Team Members: Dani Joseph, Mariah Wilkins, Joanna Scott, Itza Arrassaenz, Ash Lucas Lima Cowne
 
 
 
