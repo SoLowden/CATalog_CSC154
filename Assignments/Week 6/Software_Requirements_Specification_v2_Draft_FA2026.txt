@@ -85,16 +85,107 @@ Table of Contents (Version 2)
 
 1.	Introduction
 1.1.	Project Objectives 
-< Define the primary goals of the software being developed. State what problems it solves and what outcomes it aims to achieve for users or stakeholders.>
+CATalog is a cat care management system designed to help cat owners organize 
+and manage all aspects of caring for their cat(s) in a single application. The system 
+addresses the challenge of cat owners having to rely on handwritten notes, 
+multiple applications, generic reminder applications, and frequent internet 
+searches to keep track of important care information such as feeding schedules, 
+grooming needs, vaccinations, medications, and veterinary appointments. 
+ 
+The primary goal of CATalog is to provide personalized cat care recommendations 
+based on information entered by the user about their cat. The system will also 
+include a calendar and reminder feature to help users monitor and manage 
+recurring and one-time care events. 
+ 
+The intended users of the system are cat owners who wish to maintain accurate 
+and accessible records and reminders pertaining to their cat(s)' care while 
+receiving guidance on proper cat care practices. Stakeholders include the 
+development team, providers of cat care goods and services, mobile application 
+marketplaces, database software providers, and cat care data sources. 
 
 
 1.2.	Project Scope
-< Describe what is included and excluded from the project. Clearly define system boundaries to prevent scope creep. >
+The scope of the CATalog project for CSC 154 includes the planning, requirements 
+analysis, high-level design, and a presentation of an iOS application that provides a 
+cat care management system. The CSC 154 project focuses on defining the 
+software design needed to support the app's cat care tracking and 
+recommendation features. 
+
+CATalog application scope:  
+* A user interface that allows the user to enter information about their cat(s) 
+including age, breed, weight, and health information 
+* User ability to create and manage cat profiles 
+* App provides users with personalized cat care recommendations in text form as 
+well as suggested cat care events. 
+* Users can view and manage an in-app calendar containing cat care events and 
+reminders. 
+* Users can create, edit, mark as done, and delete one-time or recurring care 
+events. 
+* Users can view historical data on events, including whether or not they were 
+marked done, going back to the first time they used the app. 
+* Events can be created based on suggested events from the app or users may 
+enter their own custom events. 
+* A back-end database stored in the cloud that will store the cat profile information 
+and support recommendation generation. 
+* App can be used and recommendations generated using a downloaded version of 
+the database while offline. 
+* When the app is connected to the Internet, the latest version of the database in 
+the cloud is used, and the app will update the downloaded version of the database 
+to the latest version of the database. 
+* User can log in securely to the app 
+
+Out of scope for CATalog application: 
+* The app will not make references to or recommend specific businesses. For 
+example, the app may recommend a cat go for an annual vet appointment, but it 
+will not recommend taking it to Banfield Pet Hospital specifically. 
+* The app will not be supported on mobile operating systems other than iOS. 
+* When an updated version of the database is downloaded, recommendations and 
+events created based on the previous version of the database are not updated 
+based on the new database's information. 
 
 
 1.3.	Project Overview 
-< Summarize the project’s purpose, major Sprints, and expected deliverables. Outline the planned schedule, resources, and success criteria.>
+CATalog is an iOS-based cat care management application intended to help cat 
+owners organize care activities, maintain records of their cat(s)' care, and receive 
+customized recommendations for their cat(s). The system combines pet 
+information management, personalized guidance, and calendar-based scheduling 
+into a single platform designed to improve the overall cat ownership experience. 
 
+The project is organized into four major sprints:  
+ 
+(copy spreadsheet from V1, under "Activities" section, put those as bulletpoints instead)
+
+Resources 
+The project is carried out by a six-member team (a project manager and five team 
+members) using Microsoft Teams for communication, Jira for sprint planning and task 
+tracking, GitHub for document storage and version control, and Blackboard for submitting 
+deliverables. See Sections 2.5 and 2.6 for details. 
+ 
+Expected Deliverables 
+Project deliverables include: 
+ 
+- Weekly Progress Status Reports 
+- Sprint Planning Documents 
+- Sprint Review Documents 
+- Sprint Retrospective Documents 
+- Project Overview Documents (Draft and Final) 
+- Software Requirements Specification (SRS) Version 1 
+- Software Requirements Specification (SRS) Version 2 
+- Final High-Level Design Presentation Materials 
+- Self and Peer Evaluations 
+ 
+Success Criteria 
+The project will be considered successful if: 
+- All required course deliverables are completed and submitted on time. 
+- The SRS accurately captures business, user, functional, and non-functional 
+requirements. 
+- The high-level design clearly represents the intended system architecture and 
+functionality. 
+- Sprint activities are completed according to the project schedule. 
+- Team members effectively collaborate using Agile Scrum practices and agreed 
+upon project management tools. 
+- The resulting documentation provides a complete and well-defined blueprint for 
+future implementation of the CATalog application. 
 
 2.	Project Description
 2.1.	Project Features / Functions
