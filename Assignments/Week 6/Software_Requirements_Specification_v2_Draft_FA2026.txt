@@ -287,11 +287,14 @@ FR16	The system must show related recommendations for a selected cat when the us
 FR17	The system must keep track of a user’s past events, including whether each one was marked done, and let the user look back at them as far back as the first time they used the app. 	M
 
 3.4.	Non-Functional Requirements
-< Specify performance, usability, reliability, and security expectations.>
-
-ID	Description	MOSCOW
-NFR1	e.g., The application must be available 99% of the time during business hours.	M
-NFR2		
+NFR1	Security: User passwords must be securely hashed (one-way) rather than stored in plain text or using reversible encryption	M
+NFR2	Security: A user's cat data must be visible only to that user.	M
+NFR3	Usability: A new user must be able to add their first cat profile within 5 minutes without detailed or external instructions.	M
+NFR4	Compatibility: The application must work on the latest version of iOS.	M
+NFR5	Performance: The application should have a latency of no more than 5 seconds to load initially upon opening the app.	S
+NFR6	Reliability: The offline database must be available 99.99% of the time when the user is using the app while not connected to the Internet, measured as the percentage of offline app launches in which the downloaded database loads successfully.	M
+NFR7	Performance: Downloads of new versions of the database should only download the updated parts (rather than a whole new copy), resulting in a download time of 2 minutes or less for an update of up to 50 MB over a Wi-Fi connection of at least 10 Mbps.	S
+NFR8	Reliability: If the app does not have enough time to complete the download of a new version of the database, it must hold on to but not use for recommendations yet the part of the database update it has downloaded so far and complete the download once connected to the Internet again.	M		
 
 3.5.	Implementation (Performance) Requirements (Optional)
 < Document any technical or environmental requirements.>
