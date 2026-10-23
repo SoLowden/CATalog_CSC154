@@ -98,34 +98,188 @@ Table of Contents (Version 2)
 
 2.	Project Description
 2.1.	Project Features / Functions
-< List and describe at least three key features the system will provide. 
-Example:
-•	User registration and authentication ……
-•	Task creation and tracking ……
-•	Reporting dashboard for performance metrics ……>
+* Cat Care Calendar. An in-app calendar that shows all of the user's cat care events and reminders in one place. Users can add, edit, mark as done, and delete one-time or recurring events. Events can come from the app's suggestions, or users can enter their own custom events.
+* Cat Information and Personalized Recommendations. Users enter information about their cat(s) (like age, breed, weight, and health information) and get personalized care recommendations, along with suggested care events. They can also pick a cat and choose from a list of concerns or questions to get recommendations on that topic. Recommendations are built from predetermined formats, with the fields filled in using the cat's information and the care database.  Recommendations stay general, for example, "taking a cat to an annual vet checkup" and avoid naming specific businesses. 
+* Event Reminders. Users can turn on reminders for a single event, a series of recurring events, or all events, and choose how long before the event they want to be notified. Reminders show up as iOS notifications on the user's phone (including the lock screen) and list the event, the cat's name, and the event time. 
+* Cloud Database and Offline Use. Data used to create recommendations is stored in a cloud database. In addition to data used to create recommendations based on a cat's profile information, the database also includes encrypted tables containing the user's account information and cat profile information entered by the user. The app keeps a downloaded copy of the database so users can still request and receive care recommendations when they are offline. Whenever, the app is connected to the Internet, it uses the latest cloud database and updates the downloaded copy. An Internet connection is needed for the first download of the database and for any later updates. Recommendations and events that were created from an older database version are not updated when a new version is downloaded. 
+* Account Creation and Secure Login. Users create an account with a username, a password, and a two-factor authentication (2FA) method (either phone number or email), then log in with their username and password. The username, password, and 2-factor authentication are stored in an encrypted table in the app's database. The app then asks for 2FA on the first login after creating an account, on a new device, and if the user hasn't completed 2FA in the last 30 days.
+* Cat Profile Management. Users can see a list of their cats, add a cat, select a cat's profile, update a cat's information, and delete a cat. Once a cat's information is updated, its recommendations are refreshed and the user is taken to the recommendations screen.
+* Event History. Users can look back at past events in the calendar and see whether each one was marked done, going back to the first time they used the app.
+
 
 
 
 2.2.	User Stories
-< Describe requirements from the user’s perspective using concise statements. Include at least three examples. 
-Format Example:
-2.2.1 As a registered user, I want to reset my password so that I can recover access to my account.>
+2.2.1 As a new user, I want to easily enter information about multiple cats I own so that I can receive personalized cat care recommendations and add recommended events to my calendar.
+* As a returning user, I want to view my cat's events in the app's calendar so that I can get an overview of what is coming up for my cat's care. 
+* As a cat owner, I want to choose which events send reminders to my phone, and how long before each event I'm notified, so that I don't have to open the app to know what's coming up for my cat(s).
+* As a new user, I want to create an account and log in securely so that my personal information pertaining to me and my cat(s) stays protected and only I can see it. 
+* As a cat owner, I want to update my cat's information (like weight) and get refreshed recommendations so that the advice I'm following stays accurate as my cat changes.
+* As a cat owner, I want to add and delete cat profiles so that the app always reflects the cat(s) I currently own.
+* As a cat owner, I want to create, edit, and delete my own one-time or recurring events, as well as choose to add events the app suggests, so that my calendar matches my cat's actual care routine. 
+* As a cat owner, I want to mark events as done and look back at past events so that I have a record of my cat's care and can see what I've missed.
+* As a cat owner, I want to use the app without an Internet connection so that I can still get recommendations and event reminders when I'm offline, no matter where I am.
+
 
 
 2.3.	Use Case
-< Describe how users interact with the system to achieve specific goals. You may use a diagram or text-based specification for each. Include at least three use cases. 
-Example Use Case Specification:
-Use Case ID	UC1
-Use Case Name	User Login
-Actor(s)	Registered User
-Precondition	User has an active account
-Main Flow	1. User enters credentials. 
-2. System verifies credentials. 
-3. User gains access.
-Alternate Flow	Invalid credentials prompt an error message.
-Postcondition	User is authenticated and redirected to dashboard.
->
+Use Case ID         UC1
+Use Case Name       User Login
+Actor(s)            Registered User
+Precondition        User has an active account and the app is open to the login screen.
+Main Flow           1. User enters their username and password.
+                    2. System verifies the credentials.
+                    3. System grants the user access to their account.
+Alternate Flows     A1. Two-factor authentication required (first login after account creation, a
+                        new device, or no 2FA performed in the last 30 days): after step 2, the system sends a
+                        verification code by the user's chosen 2FA method (phone number or email).
+                        The user enters the code, and if it is correct the flow continues at step 3.
+                        If it is incorrect, access is denied.
+                    A2. Invalid credentials: the system displays an error message and the user re-
+                        enters their username and password.
+                    A3. User does not have an account: the user selects "New here? Create account"
+Postcondition       User is authenticated and has access to their account.
+ 
+ 
+Use Case ID         UC2
+Use Case Name       View Event Details in Calendar
+Actor(s)            Registered User
+Precondition        User is logged in.
+Main Flow           1. User opens the calendar.
+                    2. System displays the current month with the user's cat care events and
+                       reminders.
+                    3. User selects an event to view its details (such as time, location, and
+                       whether it is one-time or recurring).
+                    4. User clicks x button to exit out of event details.
+Alternate Flows     A1. Edit the event details: After step 3, user selects details of the event
+		    and changes them (e.g., changes event date and time). Flow then returns to step 4.
+		    A2. Mark event as done: After step 3, the user can click "mark as done" in the event details to mark the event as done. The user can click "mark as done" again to undo the change and mark the event as not done. Flow returns to step 4.
+		    A3. Change calendar view: at any point after step 2 the user switches the month in the calendar they are viewing.
+Postcondition	    The calendar displays the events and clicking on any event to view its details will show updated details if they were updated.
 
+
+Use Case ID	    UC3
+Use Case Name	    Add Custom Calendar Event
+Actor(s)	    Registered User
+Precondition	    User is logged in.
+Main Flow	    1. User opens the calendar.
+		    2. System displays the current month with the user's cat care events and
+                       reminders.
+		    3. User clicks the + (plus) button on the calendar page.
+		    4. User enters event details including event name, description, date, time, location, and whether the event is one-time or recurring (and if it is recurring, its frequency).
+		    5. User saves the event.
+Alternate Flows     A1. Missing or invalid event details: If the user does not enter all required information in step 4, the system displays an
+                        error message identifying the problem, and the user corrects the details before attempting to save the event again.
+Postcondition	    The new custom event is added to the calendar.
+
+ 
+Use Case ID         UC4
+Use Case Name       Enter Cat Information and Receive Recommendations
+Actor(s)            Registered User
+Precondition        User is logged in.
+Main Flow           1. User opens the Profiles screen and selects "add cat".
+                    2. User enters the cat's information (such as name, age, breed, weight, and
+                       health information).
+                    3. System adds the cat to the user's profile list.
+                    4. System generates personalized text recommendations and suggested events for
+                       the cat from the cat's information and displays them on the recommendations
+                       screen.
+                    5. For each suggested event, the user chooses whether to add it to the calendar
+                       (Yes or No).
+Alternate Flows     A1. Update an existing cat: the user selects a cat on the Profiles screen,
+                        chooses "update cat info", and changes the information (for example,
+                        weight). The system saves the change and displays new recommendations
+                        and suggested events for that cat based on the updated information.
+                    A2. Recommendations for a concern or question: the user selects an existing cat
+                        and chooses a concern or question from a list. The system displays
+                        recommendations for that cat related to the selection.
+                    A3. Missing information: if cat information needed for personalized recommendations
+                        is missing, the system prompts the user to provide it before generating
+                        recommendations.
+Postcondition       Cat information is saved to the user's account, and any suggested events the
+                    user elected to add to the calendar are added to the calendar.
+ 
+
+Use Case ID         UC5
+Use Case Name       Create Account
+Actor(s)            New User
+Precondition        User does not have an account, the app is open to the login screen, and the
+                    device is connected to the Internet.
+Main Flow           1. User selects "New here? Create account".
+                    2. User enters a username, password, email address, and phone number, and
+                       selects a 2FA method (phone number or email).
+                    3. System validates the information, creates the account, and uploads account information to the encrypted table in the cloud database.
+                    4. System returns the user to the login screen to log in.
+Alternate Flows     A1. Invalid or unavailable information (for example, a username that is already
+                        in use): the system displays an error message and the user corrects the
+                        information.
+Postcondition       User has an account and can log in.
+
+Use Case ID         UC6
+Use Case Name       Manage Cat Profiles
+Actor(s)            Registered User
+Precondition        User is logged in.
+Main Flow           1. User opens the Profiles screen.
+		    2. System displays the list of the user's cats.
+		    3. User selects a profile management option (Add Cat, Update Cat 				Information, or Remove Cat).
+		    4. User completes the selected action.
+		    5. System saves the changes and updates the list of cat profiles.          
+
+Alternate Flows     A1. After step 3, the user selects "Add Cat" and continues with UC4 			beginning at step 2.
+                    A2. Update a cat: After step 3, the user selects an existing cat and 			chooses "Update Cat Information." The flow continues with UC4 				Alternate Flow A1.
+                    A3. Remove a cat: After step 3, the user selects an existing cat and 			chooses "Remove Cat." The system asks the user to confirm the 				deletion. If confirmed, the system deletes the cat profile and 				updates the list.
+		    A4. No cat selected: The "Update Cat Information" and "Remove Cat" 				options remain disabled until a cat profile is selected.
+                        
+Postcondition       The Profiles screen reflects the user's additions, updates, or 				deletions to cat profiles.
+ 
+Use Case ID         UC7
+Use Case Name       Manage Event Reminders
+Actor(s)            Registered User
+Precondition        User is logged in. 
+Main Flow           1. User opens the calendar and selects an event.
+                    2. User turns on notifications for the event.
+                    3. User specifies how long before the event the notification should 			be sent.
+                    4. System saves the setting.
+                    5. At the specified time before the event, the system sends an iOS 				notification to the user's phone listing the event name, the 				cat's name, and the event time.
+                       (for example, "3pm feeding for [cat's name]").
+Alternate Flows     A1. Series of events: the user turns on notifications for an entire recurring
+                        series, and the setting applies to every event in the series.
+                    A2. Turn off notifications: the user turns off notifications for an event, a
+                        series, or all events, and the system stops sending them.
+Postcondition       Notification settings are saved and the user receives reminders for the selected
+                    events.
+ 
+ 
+Use Case ID         UC8
+Use Case Name       Use App Offline and Update Database
+Actor(s)            Registered User
+Precondition        The app has downloaded the cloud database at least once.
+Main Flow           1. User opens the app without an Internet connection.
+                    2. System uses the downloaded database.
+                    3. User uses the app's features, such as requesting recommendations 			and viewing
+                       calendar events.
+                    4. System generates recommendations from the downloaded database and sends reminders for events the user has set.
+
+Alternate Flows     A1. Connected to the Internet: the system checks for a newer version 			of the database, downloads the updates, and updates the 				downloaded database.
+                    A2. Interrupted download: if the download cannot be completed, the 				system keeps the part of the updates it has downloaded but does 			not use it for recommendations, and completes the download when 			the Internet is available again.
+Postcondition       
+		The user can use the app offline, and the downloaded database is updated
+		whenever the app is online and a new version of the database is 			available.
+
+Use Case ID         UC9
+Use Case Name       View event history
+Actor(s)            Registered User
+Precondition        User is logged in
+Main Flow           1. User opens the calendar
+                    2. System displays the user's past events for the current month with 			a small checkmark or X icon indicating whether each was marked 				done.
+Alternate Flows 
+
+		    A1. View events from previous or future months: User can scroll up 				to previous months or down to future months and see the events 				in those months with icons indicating whether they have been 				completed.
+
+		    A2. No past events: If no past events exist for the selected month, 			the system displays a message indicating that no event history 				is available for that month while continuing to display the 				calendar.
+Postcondition
+
+			User has viewed their past events. No data is changed.
 
 
 2.4.	Project Assumptions and Dependencies
