@@ -297,12 +297,11 @@ NFR7	Performance: Downloads of new versions of the database should only download
 NFR8	Reliability: If the app does not have enough time to complete the download of a new version of the database, it must hold on to but not use for recommendations yet the part of the database update it has downloaded so far and complete the download once connected to the Internet again.	M		
 
 3.5.	Implementation (Performance) Requirements (Optional)
-< Document any technical or environmental requirements.>
 
 ID	Description	MOSCOW
-IR1	e.g., The development environment must use Visual Studio Code and GitHub.	M
-IR2		
-IR3		
+IR1	The app must be designed to run on iOS.		M
+IR2	The system must use a cloud-hosted database to store user account information, cat profile information, and the data used to generate recommendations.		M	
+IR3	The project team must use GitHub for document storage and version control, Jira for sprint planning and task tracking, and Microsoft Teams for team communications. 	M
 
 	
 4.	High-level Design
