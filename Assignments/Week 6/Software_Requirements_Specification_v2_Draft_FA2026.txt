@@ -1,0 +1,505 @@
+   /\_/\\
+  ( o.o ) 
+   > ^ < 
+┌───────┐ 
+└───────┘
+
+
+
+
+CATalog
+
+Software Requirements Specification
+Version 2
+
+Team Number: 4
+Project Manager: Sophia Lowden
+Team Members: Dani Joseph, Mariah Wilkins, Joanna Scott, Itza Arrassaenz, Ash Lucas Lima Cowne
+
+
+
+
+
+
+
+
+Revisions
+Version	Primary
+Author(s)	Description of Version	Date Completed
+1.0		Initial version	
+			
+ 
+
+Review History
+Reviewer	Version Reviewed	Date
+		
+		
+ 
+
+
+
+
+
+
+
+
+
+
+
+
+Table of Contents (Version 2)
+1.	Introduction
+1.1.	Project Objectives 
+1.2.	Project Scope
+1.3.	Project Overview 
+2.	Project Description
+2.1.	Project Features / Functions
+2.2.	User Stories
+2.3.	Use Cases
+2.4.	Project Assumptions and Dependencies
+2.5.	Project Collaboration and Documentation 
+2.6.	Project Management
+3.	Requirements Specification
+3.1.	Business Requirements
+3.2.	User Requirements
+3.3.	Functional Requirements
+3.4.	Non-Functional Requirements
+3.5.	Implementation (Performance) Requirements (Optional)
+4.	High-level Design
+4.1.	Security (Required)
+4.2.	Hardware (Required)
+4.3.	User Experience (Required)
+4.4.	Architecture (Required)
+4.5.	Database (Required)
+4.6.	Top-level Classes (Required)
+4.7.	Data Flow and States (Required)
+4.8.	Reports (Required)
+4.9.	Internal Interfaces (Optional)
+4.10.	External Interfaces (Optional)
+4.11.	Other Outputs (Optional)
+4.12.	Configuration Data (Optional)
+4.13.	Training (Optional)
+5.	Appendixes (Optional)
+
+
+
+1.	Introduction
+1.1.	Project Objectives 
+CATalog is a cat care management system designed to help cat owners organize 
+and manage all aspects of caring for their cat(s) in a single application. The system 
+addresses the challenge of cat owners having to rely on handwritten notes, 
+multiple applications, generic reminder applications, and frequent internet 
+searches to keep track of important care information such as feeding schedules, 
+grooming needs, vaccinations, medications, and veterinary appointments. 
+ 
+The primary goal of CATalog is to provide personalized cat care recommendations 
+based on information entered by the user about their cat. The system will also 
+include a calendar and reminder feature to help users monitor and manage 
+recurring and one-time care events. 
+ 
+The intended users of the system are cat owners who wish to maintain accurate 
+and accessible records and reminders pertaining to their cat(s)' care while 
+receiving guidance on proper cat care practices. Stakeholders include the 
+development team, providers of cat care goods and services, mobile application 
+marketplaces, database software providers, and cat care data sources. 
+
+
+1.2.	Project Scope
+The scope of the CATalog project for CSC 154 includes the planning, requirements 
+analysis, high-level design, and a presentation of an iOS application that provides a 
+cat care management system. The CSC 154 project focuses on defining the 
+software design needed to support the app's cat care tracking and 
+recommendation features. 
+
+CATalog application scope:  
+* A user interface that allows the user to enter information about their cat(s) 
+including age, breed, weight, and health information 
+* User ability to create and manage cat profiles 
+* App provides users with personalized cat care recommendations in text form as 
+well as suggested cat care events. 
+* Users can view and manage an in-app calendar containing cat care events and 
+reminders. 
+* Users can create, edit, mark as done, and delete one-time or recurring care 
+events. 
+* Users can view historical data on events, including whether or not they were 
+marked done, going back to the first time they used the app. 
+* Events can be created based on suggested events from the app or users may 
+enter their own custom events. 
+* A back-end database stored in the cloud that will store the cat profile information 
+and support recommendation generation. 
+* App can be used and recommendations generated using a downloaded version of 
+the database while offline. 
+* When the app is connected to the Internet, the latest version of the database in 
+the cloud is used, and the app will update the downloaded version of the database 
+to the latest version of the database. 
+* User can log in securely to the app 
+
+Out of scope for CATalog application: 
+* The app will not make references to or recommend specific businesses. For 
+example, the app may recommend a cat go for an annual vet appointment, but it 
+will not recommend taking it to Banfield Pet Hospital specifically. 
+* The app will not be supported on mobile operating systems other than iOS. 
+* When an updated version of the database is downloaded, recommendations and 
+events created based on the previous version of the database are not updated 
+based on the new database's information. 
+
+
+1.3.	Project Overview 
+CATalog is an iOS-based cat care management application intended to help cat 
+owners organize care activities, maintain records of their cat(s)' care, and receive 
+customized recommendations for their cat(s). The system combines pet 
+information management, personalized guidance, and calendar-based scheduling 
+into a single platform designed to improve the overall cat ownership experience. 
+
+The project is organized into four major sprints:  
+ 
+(copy spreadsheet from V1, under "Activities" section, put those as bulletpoints instead)
+
+Resources 
+The project is carried out by a six-member team (a project manager and five team 
+members) using Microsoft Teams for communication, Jira for sprint planning and task 
+tracking, GitHub for document storage and version control, and Blackboard for submitting 
+deliverables. See Sections 2.5 and 2.6 for details. 
+ 
+Expected Deliverables 
+Project deliverables include: 
+ 
+- Weekly Progress Status Reports 
+- Sprint Planning Documents 
+- Sprint Review Documents 
+- Sprint Retrospective Documents 
+- Project Overview Documents (Draft and Final) 
+- Software Requirements Specification (SRS) Version 1 
+- Software Requirements Specification (SRS) Version 2 
+- Final High-Level Design Presentation Materials 
+- Self and Peer Evaluations 
+ 
+Success Criteria 
+The project will be considered successful if: 
+- All required course deliverables are completed and submitted on time. 
+- The SRS accurately captures business, user, functional, and non-functional 
+requirements. 
+- The high-level design clearly represents the intended system architecture and 
+functionality. 
+- Sprint activities are completed according to the project schedule. 
+- Team members effectively collaborate using Agile Scrum practices and agreed 
+upon project management tools. 
+- The resulting documentation provides a complete and well-defined blueprint for 
+future implementation of the CATalog application. 
+
+2.	Project Description
+2.1.	Project Features / Functions
+< List and describe at least three key features the system will provide. 
+Example:
+•	User registration and authentication ……
+•	Task creation and tracking ……
+•	Reporting dashboard for performance metrics ……>
+
+
+
+2.2.	User Stories
+< Describe requirements from the user’s perspective using concise statements. Include at least three examples. 
+Format Example:
+2.2.1 As a registered user, I want to reset my password so that I can recover access to my account.>
+
+
+2.3.	Use Case
+< Describe how users interact with the system to achieve specific goals. You may use a diagram or text-based specification for each. Include at least three use cases. 
+Example Use Case Specification:
+Use Case ID	UC1
+Use Case Name	User Login
+Actor(s)	Registered User
+Precondition	User has an active account
+Main Flow	1. User enters credentials. 
+2. System verifies credentials. 
+3. User gains access.
+Alternate Flow	Invalid credentials prompt an error message.
+Postcondition	User is authenticated and redirected to dashboard.
+>
+
+
+
+2.4.	Project Assumptions and Dependencies
+The project assumes all team members are able to utilize GitHub, Microsoft Teams, and Jira to collaborate and complete the project tasks. It’s assumed that the cat-care tracker database contains the information necessary to accurately provide the user with information based about their cat's care (including grooming, feeding, veterinary appointments, etc.) based on factors like its breed, age, weight, etc. It’s also  assumed that the cat-care tracker is saving each user's data to a secure storage location where it will be protected from unauthorized access or data corruption. And it’s assumed the user will have an internet connection the first time they use the app to upload user account information to the database and download the database for offline use. 
+
+The project assumes the team will communicate effectively and submit tasks within the agreed-upon timeline, as well as submit each project deliverable required for the project to Blackboard by the deadline listed in Blackboard for that deliverable. The project assumes that peer reviews on each task will be conducted thoroughly and thoughtfully and that the peer reviewer and original task completer will have a reasonable amount of time to correct any potential mistakes and/or errors.
+
+The information provided by the cat-care tracker depends on accurate details being given about the user's cat (e.g., weight, breed, and age). The Cat-Care Tracker depends on Apple's iOS notification system to be functioning properly in order to send the user reminders (for feeding, grooming, veterinary appointments, etc.) within a certain window of time before they occur. The notifications depend on the operating system permissions and whether notifications are being restricted by specific settings on the device. The application depends on the authentication technology that saves the login information for each user and gives them their personalized profile on their cat's needs when they use their specific credentials. It also depends on cloud hosting to ensure the user's profile is stored securely and can be accessed, with or without internet. Another dependency for the application is its source of reliable and accurate information that it gives the user. The information needs to be relevant to modern-day knowledge and gather suggestions based on the cat's health attributes.
+
+2.5.	Project Collaboration and Documentation 
+The collaboration tools being used for this project are Jira, GitHub, and Microsoft Teams. Teams is the main method of communication between team members. The team has a Teams channel for the project. Meetings are hosted on this application and every member is able to stay up-to-date as well as resolve any issues/questions through the Teams channel or through direct messages to team members or the project manager. Jira is a task-tracking tool that aids in organizing the tasks that need to be completed for project sprints. The different categories (To-Do, In Progress, In Review, and Done) make it easy to see what tasks are remaining and what stage of development they are at and assists the Project Manager by allowing them the ability to view who may be falling behind. GitHub is the document-sharing tool that stores and groups every template/deliverable for the team. Members can add their changes to the file(s) and every member can view the history of commits to see what has been edited in which document(s).
+
+2.6.	Project Management 
+Our team is following the Agile Scrum methodology, splitting the project into four sprints. The sprints and tasks are being organized on the Jira tool for all team members to view. The project manager assigns the group work equitably and adds assistive notes for every task. Task progress is tracked through the To-Do, In Progress, In-Review, and Done sections on the Sprint Board. Each task must be reviewed by the peer reviewing team member assigned to the team member that completed that task before being moved to the Done column in Jira. Peer review pairs of team members are assigned by the project manager and posted publicly in the group Teams channel at the beginning of the week using a random pair generator website. Aside from Blackboard submission tasks and the weekly progress status report, task completion, including peer review, is expected to be finished by 11:59PM on Friday so that the project manager has time to do the following for each deliverables: review content created, revise if necessary, paste into the corresponding Word document templates, and submit those to Blackboard.
+
+The team holds a weekly meeting every Tuesday at 6:30pm to discuss work for the week as well as an extra meeting for each Sprint Retrospective. A Sprint Review is completed asynchronously for each sprint, and a Sprint Retrospective is completed for each sprint during the Sprint Retrospective meeting which is in addition to the weekly meeting and scheduled based on member availability that 
+
+
+3.	Requirements Specification
+
+3.1.	Business Requirements
+ID	Description	MOSCOW
+BR1	The system must provide cat owners a centralized platform to manage all aspects of their cats' care.	                                                                     M
+BR2	The system must provide personalized cat care recommendations based on information entered for each cat.	                                                             M
+BR3	The system must provide a calendar for cat care activities, including but not limited to feeding, grooming, vaccinations, medications, and veterinary appointments.	     M
+BR4	The system should provide reminders for upcoming cat care activities.  		S
+BR5     The system must allow cat owners to use the app and receive recommendations while offline.    M
+BR6     The system must provide cat owners with a history of their cats' care activities, including whether each was completed, going back to their first use of the app.    M
+BR7     The system must protect user accounts and cat information from unauthorized access.    M
+BR8     The system should provide cat owners with faster and more relevant answers to cat care questions by tailoring recommendations to their specific cat.    S
+BR9     The system will not recommend specific businesses or brands.    W
+BR10    The system will not support mobile operating systems other than iOS.    W
+
+
+
+3.2.	User Requirements
+ID	Description	MOSCOW
+UR1	Users must be able to create an account and sign in securely.		M
+UR2	Users must be able to create, view, update, and delete profiles for their cats, including information such as name, age, breed, weight, and health information.		M
+UR3	Users must be able to receive personalized cat care recommendations based on the information provided for each cat.		M
+UR4	Users must be able to view a calendar containing their cat care events and reminders.		M                                                                  
+UR5     Users must be able to add events to the calendar, indicate whether they are one-time or recurring events, edit them, mark them as done, and remove them at any time.    M
+UR6     Users should be able to receive notifications on their phone for upcoming care events, such as veterinary appointments or vaccinations, and choose which events send notifications and how long before each event the notifications are sent.    S
+UR7     Users should have the option to add events suggested by the app when receiving care recommendations to the calendar.    S
+UR8     Users must be able to select one of their cats and choose a concern or question from a list to receive recommendations related to it.    M
+UR9     Users must be able to use the app and receive recommendations while offline.    M
+UR10    Users must be able to view their past events and whether each was marked done.   M
+	
+
+3.3.	Functional Requirements
+ID	Description	MOSCOW
+FR1	The system must have access to an online database of cat care information when connected to the Internet.	M
+FR2	The system must allow a new user to create an account by providing a username, password, email address, and phone number, and by selecting a two-factor authentication (2FA) method (phone number or email).	M
+FR3	The system must allow a registered user to log in securely with their username and password.	M
+FR4	The system must require two-factor authentication (2FA) using the user’s chosen method (phone number or email) on the user’s first login after creating an account, on a new device, and when the user has not completed 2FA in the last 30 days, and must deny access if the verification code entered is incorrect.	M
+FR5	The system must allow users to create, view, edit, and delete a profile for each of their cats (name, age, breed, weight).	S
+FR6	The system must allow users to record and view a cat's health information, such as vaccinations, medications, and vet visits.	M
+FR7	The system should send reminders to users for upcoming cat care events when the user turns on this feature.	S
+FR8	The system should send reminders to users for upcoming cat care events when the user turns on this feature.	M
+FR9	The system must allow users to add events to their calendar, either by accepting the events the app suggests or by entering their own custom events. 	M
+FR10	The system must allow users to make each event a one-time event or a recurring event. 	M	
+FR11	The system must allow users to edit an event. 	M	
+FR12	The system must allow users to mark an event as done. 	M
+FR13	The system must allow users to delete an event.	M
+FR14	The system must generate personalized recommendations for a cat by comparing the cat’s information to the cat information in the database, then filling in the matching guidance. Recommendations must not name specific businesses.	M
+FR15	The system must refresh a cat’s recommendations and suggested events whenever the user updates that cat’s information. 	M
+FR16	The system must show related recommendations for a selected cat when the user picks a concern or a question from a pre-generated list. 	M
+FR17	The system must keep track of a user’s past events, including whether each one was marked done, and let the user look back at them as far back as the first time they used the app. 	M
+
+3.4.	Non-Functional Requirements
+NFR1	Security: User passwords must be securely hashed (one-way) rather than stored in plain text or using reversible encryption	M
+NFR2	Security: A user's cat data must be visible only to that user.	M
+NFR3	Usability: A new user must be able to add their first cat profile within 5 minutes without detailed or external instructions.	M
+NFR4	Compatibility: The application must work on the latest version of iOS.	M
+NFR5	Performance: The application should have a latency of no more than 5 seconds to load initially upon opening the app.	S
+NFR6	Reliability: The offline database must be available 99.99% of the time when the user is using the app while not connected to the Internet, measured as the percentage of offline app launches in which the downloaded database loads successfully.	M
+NFR7	Performance: Downloads of new versions of the database should only download the updated parts (rather than a whole new copy), resulting in a download time of 2 minutes or less for an update of up to 50 MB over a Wi-Fi connection of at least 10 Mbps.	S
+NFR8	Reliability: If the app does not have enough time to complete the download of a new version of the database, it must hold on to but not use for recommendations yet the part of the database update it has downloaded so far and complete the download once connected to the Internet again.	M		
+
+3.5.	Implementation (Performance) Requirements (Optional)
+< Document any technical or environmental requirements.>
+
+ID	Description	MOSCOW
+IR1	e.g., The development environment must use Visual Studio Code and GitHub.	M
+IR2		
+IR3		
+
+	
+4.	High-level Design
+< This section defines the system’s overall design and structure. Each subsection specifies required and optional design elements that describe how the software will function, interact, and perform.>
+4.1.	Security (Required)
+<Specify at least two security requirements describing how the system will protect sensitive data, maintain user privacy, and prevent unauthorized access.
+Use clear, measurable language for each requirement.
+Example of a Security Requirement:
+•	Requirement ID: SEC1
+•	Description: User Authentication
+•	Requirement: The system shall implement secure user authentication using industry-standard encryption protocols to protect login credentials.>
+4.1.1.	Specification 1
+
+4.1.2. Specification 2
+
+
+4.2.	Hardware (Required)
+<Specify at least three physical components or infrastructure elements needed to deploy and operate the software application effectively.
+Example of a Hardware Requirement:
+•	Requirement ID: HW1
+•	Description: Server Processor
+•	Requirement: The system shall be hosted on a server with a minimum quad-core CPU and 16 GB RAM to ensure efficient performance.>
+4.2.1.	Specification 1
+
+
+4.2.2. Specification 2
+
+
+4.2.3. Specification 3
+
+
+
+4.3.	User Experience (Required)
+<Describe at least two user experience requirements explaining how users will interact with the system and what overall experience they should have. Use a free User Interface (UI) design tool (e.g., Figma, Draw.io, Lucidchart) to create wireframes for each user interface screen.
+Example of a User Experience Requirement:
+•	Requirement ID: UX1
+•	Description: User Login Interface
+•	Requirement: The system shall provide a simple and responsive login screen that allows users to securely authenticate within three steps.>
+4.3.1.	Specification 1
+
+
+4.3.2. Specification 2
+
+
+4.3.3. User Interface Wireframes
+
+
+
+4.4.	Architecture (Required)
+<Describe the overall structure and organization of the software system. Define how major components interact, what technologies will be used, and any key constraints or design considerations.
+Example of an Architecture Requirement:
+•	Requirement ID: ARCH1
+•	Description: Client–Server Architecture
+•	Requirement: The system shall follow a client–server architecture where the frontend communicates with the backend through secure RESTful APIs.>
+4.4.1.	Specification 1
+
+
+4.4.2. Specification 2
+
+
+
+4.5.	Database (Required)
+<Specify at least one Database Management System (DBMS) that will store and manage project data. Use a free database design tool (e.g., Draw.io, Lucidchart, or dbdiagram.io) to create an Entity Relationship Diagram (ERD) showing entities, attributes, and relationships.
+Example of a Database Requirement:
+•	Requirement ID: DB1
+•	Description: Registration Database
+•	Requirement: The system shall use MySQL to store user registration data, including usernames, email addresses, and access roles.>
+4.5.1.	Specification 1
+
+
+4.5.2. Specification 2
+
+
+4.5.3. Entity Relationship Diagram (ERD)
+
+
+
+
+
+4.6.	Top-level Classes (Required)
+<Design the major top-level classes and their components, which represent the main building blocks of the system. Use a free Class Diagram tool (e.g., Lucidchart, Visual Paradigm Online) to draw a Class Diagram illustrating class names, attributes, operations, and relationships.
+Example of a Top-Level Class Requirement:
+•	Requirement ID: CLASS1
+•	Description: User Class
+•	Requirement: The User class shall include attributes for username, password, email, and role, with methods for authentication and profile management.>
+4.6.1.	Specification 1
+
+
+4.6.2. Specification 2
+
+
+4.6.3. Class Diagram
+
+
+
+4.7.	Data Flow and States (Required)
+4.7.1.	Specification 1: 
+Requirement ID: DF1
+Description: Cat profile and personalized recommendations data flow.
+Requirement: Signed in users can create and update cat profiles for their cats. The data would be stored in a database connected to the user's account, as well as generate cat care recommendations for each cat profile from the apps database.
+
+4.7.2. Specification 2:
+Requirement ID: DF2
+Description: Calendar events and reminders.
+Requirement: The signed in user has a calendar that the user can add events to which gets updated and saved in a database for the calendar connected to the user account. The user can enable notifications which would check the calendar database and send reminders at set times by the user till the day of the event in the database.
+
+
+4.7.3. Data Flow Diagram (DFD)
+
+ 						+----------------+
+                         | Signed-in User |
+                         +----------------+
+                          |         	  |
+              Cat Profile |          	  | Calendar Event
+                    Data  |          	  | Data
+                          v               v
+                +-------------+       +-------------+
+                | Create /    |       | Add /      |
+                | Update Cat  |       | Update     |
+                | Profile     |       | Event      |
+                +-------------+       +-------------+
+                     	|                  	  |
+                        v               	  v
+                +-------------+        +-------------+
+                | Cat Profile |         | Calendar    |
+                | Database    |         | Database    |
+                +-------------+        +-------------+
+                    	  |              	    |
+                     	  v                	    v
+                  +-------------+    	+-------------+
++-------------+   | Generate    |       | Notification|
+| App Care    |>  | Cat Care    |    	| System      |
+| Database    |   | Recommend   |        +-------------+
++-------------+   +-------------+                  |
+                       |                           |
+                       v                           v
+            		     +----------------+
+            		     | Signed-in User |
+             		    +----------------+
+               			   Recommendations
+                		   and Reminders
+
+
+
+
+4.8.	Reports (Required)
+4.8.1.	Specification 1:
+Requirement ID: Report1
+Description: Cat history report.
+Requirement: The system generates the history of the cat from the info on its profile, from age, name, events and their dates, and health.
+
+4.8.2. Specification 2:
+Requirement ID: Report2
+Description: Cat recommendation reports.
+Requirement: Gives the current and past recommendations on the cat in the selected profile, as well as the change in the recommendations and most recommend.
+
+
+
+
+4.9.	Internal Interfaces (Optional)
+< Specify how different internal modules or components of the application will interact and exchange data.>
+
+4.10.	External Interfaces (Optional)
+< Specify how the application will interact with other applications and resources.>
+
+
+4.11.	Other Outputs (Optional)
+The CATalog application generates several outputs to assist users in managing their cats' care:
+
+* Personalized cat care recommendations displayed within the application based on the cat's profile information.
+* Suggested cat care events that users may add to their calendar.
+* Calendar views displaying upcoming and past cat care events.
+* Event history displays showing whether past events were completed.
+* iOS notification reminders containing the event name, cat name, and scheduled event time.
+User profile screens displaying stored cat information and health records.
+
+
+4.12.	Configuration Data (Optional)
+The following information can be configured by users:
+
+* Cat profile information, including name, age, breed, weight, and health information.
+* Account information, including username, password, email address, and phone number.
+* Two-factor authentication (2FA) preference, allowing users to select either email or phone verification.
+* Calendar event information, including event names, descriptions, dates, times, locations, recurrence settings, and completion status.
+* Notification settings, including whether reminders are enabled and how long before an event a notification is sent.
+* User-created custom events and recurring event schedules.
+
+4.13.	Training (Optional)
+The CATalog application is designed to be intuitive and easy to use with minimal training requirements. To support end users, the following training resources will be provided:
+
+* Online user documentation explaining account creation, profile management, event management, reminders, and recommendations.
+* A quick-start guide that walks new users through creating an account and adding their first cat profile.
+* Instructional video tutorials demonstrating common tasks such as creating events, enabling reminders, updating cat information, and    viewing recommendations.
+* In-app guidance and user-friendly interface design to assist users when navigating application features.
+Frequently Asked Questions (FAQ) documentation addressing common user questions and troubleshooting issues.
+
+
+5.	Appendixes (Optional)
+	
+

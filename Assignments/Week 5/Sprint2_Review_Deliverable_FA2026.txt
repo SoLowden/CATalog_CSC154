@@ -12,17 +12,14 @@ Sprint 2 Dates: 10/5-10/18
 -------------------------------------------------------------------------------------------------------------------
 •	Sprint 2 Goal Review
 
-Sprint Goal
-The Sprint 2 goal was to continue developing the CATalog project by completing Sprint 2 planning activities, producing the initial Software Requirements Specification (SRS) Version 1 Draft, improving team collaboration processes, and establishing a more effective workflow for document management and peer review. This included documenting project requirements and descriptions, preparing Sprint 2 deliverables, refining team processes in GitHub and Jira, and ensuring all required course deliverables were completed and submitted on time.
+Sprint Goal:
+The Sprint 2 goal was to continue developing the CATalog project by completing Sprint 2 planning and review activities and producing the Software Requirements Specification (SRS) Version 1 document, as well as to complete the Sprint 1 Retrospective, improve team collaboration processes, and establish a more effective workflow for document management and peer review. This included documenting project requirements, preparing Sprint 2 deliverables, refining team processes in GitHub and Jira, and ensuring all required Sprint 2 deliverables were completed and submitted on time.
 
 Goal Status (Completed / Partially Completed / Not Completed):
-
-Achieved.
-The team successfully completed the Sprint 2 Planning Deliverable, Software Requirements Specification (SRS) V1 Draft, Sprint 1 Retrospective Deliverable, and Weekly Progress Status Report. Team members collaborated to complete assigned sections of the SRS, planning documents, and retrospective materials. The team also identified and implemented a solution for document version control issues by transitioning to .txt files for collaborative editing before transferring content into Word templates for final submission. Additional process improvements included clarifying peer review procedures, reinforcing GitHub and Jira usage guidelines, establishing peer review assignments, and improving communication regarding deadlines and task responsibilities. Overall, the objectives defined for Sprint 2 were met, and the team is positioned to begin the next sprint with clearer processes and a more complete project foundation.
+Completed.
+The team successfully completed the Sprint 2 Planning Deliverable, Software Requirements Specification (SRS) V1 document, Sprint 1 Retrospective Deliverable, Sprint 2 Review Deliverable, and Weekly Progress Status Reports. Team members collaborated to draft and revise assigned sections of the SRS V1, complete sprint planning and review documents, and complete the Sprint 1 retrospective deliverable. The team also identified and implemented a solution for document version control issues by transitioning to .txt files for collaborative editing before transferring content into Word templates for final submission to Blackboard. Additional process improvements included clarifying peer review procedures, reinforcing GitHub and Jira usage guidelines, and improving communication regarding deadlines and task responsibilities. Peer reviewer pairs were assigned using a random process at the beginning of each week by the project manager and posted to the group Teams channel. Overall, the objectives defined for Sprint 2 were met, and the team is positioned to begin the next sprint with better, clearer processes and a more complete project to build on.
 
 •	Work Completed in Sprint 2
-| Backlog Item | Task Description | Status | Team Member |
-
 |Add week 5 project guidelines and rubrics files to GitHub | Add week 5 supplemental files like project guidelines and rubrics files to ProjectGuidelinesTeacherHandouts>Sprint 2 in GitHub | Done | Sophia Lowden |
 
 | Add week 5 deliverables templates to GitHub | transfer the week 5 deliverable files to the shared GitHub repository | Done | Sophia Lowden |
@@ -78,6 +75,18 @@ The team successfully completed the Sprint 2 Planning Deliverable, Software Requ
 | Revise SRS V1 Project Description Section - Part 1 | Revise sections 2.1-2.3 in SRS V1 Final Version  | Done | Mariah Wilkins |
 
 | Revise SRS V1 according to teacher feedback | Fix and/or correct any items of the SRSV1 that the teacher gave feedback on  | Done | Mariah Wilkins |
+
+| Revise SRS V1 Introduction Section | Revise sections 1.1-1.3 in SRS V1 Final Version in GitHub Assignments>Week 5 | Done | Dani Joseph |
+
+| Revise SRS V1 Project Description Section - Part 2 | Revise sections 2.4-2.6 in SRS V1 Final Version | Done | Ash Lucas Lima Cowne |
+
+| Revise SRS V1 Requirements Specification Section - Part 1 | Revise sections 3.1-3.2 in SRS V1 Final Version | Done | Mariah Wilkins |
+
+| Sprint 2 Project Board Update | In the Project Board Update section of Sprint2_Review_Deliverable_FA2026.txt, update the Jira project board to reflect the status of Sprint 2 work | Done | Ash Lucas Lima Cowne |
+
+| Work Completed In Sprint 2 | In the Work Completed in Sprint 2 section of Sprint2_Review_Deliverable_FA2026.txt, list the tasks completed during Sprint 2 with a description, status, and assignee | Done | Itza Arrassaenz |
+
+| Work Not Completed In Sprint 2 | In the Work Not Completed section of Sprint2_Review_Deliverable_FA2026.txt, describe any planned tasks that were not completed and explain why | Done | Sophia Lowden |
 
 
 •	Work Not Completed (if applicable)
