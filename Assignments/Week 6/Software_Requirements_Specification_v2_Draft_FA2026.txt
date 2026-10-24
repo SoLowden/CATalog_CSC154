@@ -542,11 +542,7 @@ Requirement: The app shall send event reminders through the iOS Notifications AP
 
 
 4.5.	Database (Required)
-<Specify at least one Database Management System (DBMS) that will store and manage project data. Use a free database design tool (e.g., Draw.io, Lucidchart, or dbdiagram.io) to create an Entity Relationship Diagram (ERD) showing entities, attributes, and relationships.
-Example of a Database Requirement:
-•	Requirement ID: DB1
-•	Description: Registration Database
-•	Requirement: The system shall use MySQL to store user registration data, including usernames, email addresses, and access roles.>
+
 4.5.1.	Specification 1
 
 Requirement ID: DB1
@@ -635,11 +631,7 @@ Requirement: The CATalog system shall use a database to store cat-care informati
 
 
 4.6.	Top-level Classes (Required)
-<Design the major top-level classes and their components, which represent the main building blocks of the system. Use a free Class Diagram tool (e.g., Lucidchart, Visual Paradigm Online) to draw a Class Diagram illustrating class names, attributes, operations, and relationships.
-Example of a Top-Level Class Requirement:
-•	Requirement ID: CLASS1
-•	Description: User Class
-•	Requirement: The User class shall include attributes for username, password, email, and role, with methods for authentication and profile management.>
+
 4.6.1.	Specification 1
 
 Requirement ID: CLASS 1
