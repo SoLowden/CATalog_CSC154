@@ -665,12 +665,12 @@ Requirement: The system shall store user account, cat profile, and calendar data
 4.11.	Other Outputs (Optional)
 The CATalog application generates several outputs to assist users in managing their cats' care:
 
-* Personalized cat care recommendations displayed within the application based on the cat's profile information.
+* Textual cat care recommendations displayed within the application and generated based on the cat's profile information.
 * Suggested cat care events that users may add to their calendar.
 * Calendar views displaying upcoming and past cat care events.
-* Event history displays showing whether past events were completed.
+* Event history displaying whether past events were marked completed.
 * iOS notification reminders containing the event name, cat name, and scheduled event time.
-User profile screens displaying stored cat information and health records.
+* Cat profile screens displaying stored cat information and health records.
 
 
 4.12.	Configuration Data (Optional)
@@ -678,19 +678,18 @@ The following information can be configured by users:
 
 * Cat profile information, including name, age, breed, weight, and health information.
 * Account information, including username, password, email address, and phone number.
-* Two-factor authentication (2FA) preference, allowing users to select either email or phone verification.
+* Two-factor authentication (2FA) preference, allowing users to select either email or phone as their verification method.
 * Calendar event information, including event names, descriptions, dates, times, locations, recurrence settings, and completion status.
-* Notification settings, including whether reminders are enabled and how long before an event a notification is sent.
-* User-created custom events and recurring event schedules.
+* Notification settings, including whether reminders are enabled for an event, series of events, or all events, and how long before an event a notification is sent.
+* User-created custom calendar events.
 
 4.13.	Training (Optional)
-The CATalog application is designed to be intuitive and easy to use with minimal training requirements. To support end users, the following training resources will be provided:
+The CATalog application is designed to be intuitive and easy to use with minimal training requirements. To support end users, the following training resources will be provided within the app:
 
-* Online user documentation explaining account creation, profile management, event management, reminders, and recommendations.
-* A quick-start guide that walks new users through creating an account and adding their first cat profile.
-* Instructional video tutorials demonstrating common tasks such as creating events, enabling reminders, updating cat information, and    viewing recommendations.
-* In-app guidance and user-friendly interface design to assist users when navigating application features.
-Frequently Asked Questions (FAQ) documentation addressing common user questions and troubleshooting issues.
+* FAQ documentation explaining account creation, profile management, event management, reminders, recommendations, and how to troubleshoot common issues/errors.
+* A tutorial that walks new users through creating an account and adding their first cat profile the first time they open the app.
+* Instructional video tutorials demonstrating common tasks such as creating events, enabling reminders, updating cat information, and viewing recommendations.
+* User-friendly interface design to assist users with easily navigating application features.
 
 
 5.	Appendixes (Optional)
