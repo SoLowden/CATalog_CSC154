@@ -189,34 +189,188 @@ future implementation of the CATalog application.
 
 2.	Project Description
 2.1.	Project Features / Functions
-< List and describe at least three key features the system will provide. 
-Example:
-•	User registration and authentication ……
-•	Task creation and tracking ……
-•	Reporting dashboard for performance metrics ……>
+* Cat Care Calendar. An in-app calendar that shows all of the user's cat care events and reminders in one place. Users can add, edit, mark as done, and delete one-time or recurring events. Events can come from the app's suggestions, or users can enter their own custom events.
+* Cat Information and Personalized Recommendations. Users enter information about their cat(s) (like age, breed, weight, and health information) and get personalized care recommendations, along with suggested care events. They can also pick a cat and choose from a list of concerns or questions to get recommendations on that topic. Recommendations are built from predetermined formats, with the fields filled in using the cat's information and the care database.  Recommendations stay general, for example, "taking a cat to an annual vet checkup" and avoid naming specific businesses. 
+* Event Reminders. Users can turn on reminders for a single event, a series of recurring events, or all events, and choose how long before the event they want to be notified. Reminders show up as iOS notifications on the user's phone (including the lock screen) and list the event, the cat's name, and the event time. 
+* Cloud Database and Offline Use. Data used to create recommendations is stored in a cloud database. In addition to data used to create recommendations based on a cat's profile information, the database also includes encrypted tables containing the user's account information and cat profile information entered by the user. The app keeps a downloaded copy of the database so users can still request and receive care recommendations when they are offline. Whenever, the app is connected to the Internet, it uses the latest cloud database and updates the downloaded copy. An Internet connection is needed for the first download of the database and for any later updates. Recommendations and events that were created from an older database version are not updated when a new version is downloaded. 
+* Account Creation and Secure Login. Users create an account with a username, a password, and a two-factor authentication (2FA) method (either phone number or email), then log in with their username and password. The username, password, and 2-factor authentication are stored in an encrypted table in the app's database. The app then asks for 2FA on the first login after creating an account, on a new device, and if the user hasn't completed 2FA in the last 30 days.
+* Cat Profile Management. Users can see a list of their cats, add a cat, select a cat's profile, update a cat's information, and delete a cat. Once a cat's information is updated, its recommendations are refreshed and the user is taken to the recommendations screen.
+* Event History. Users can look back at past events in the calendar and see whether each one was marked done, going back to the first time they used the app.
+
 
 
 
 2.2.	User Stories
-< Describe requirements from the user’s perspective using concise statements. Include at least three examples. 
-Format Example:
-2.2.1 As a registered user, I want to reset my password so that I can recover access to my account.>
+2.2.1 As a new user, I want to easily enter information about multiple cats I own so that I can receive personalized cat care recommendations and add recommended events to my calendar.
+* As a returning user, I want to view my cat's events in the app's calendar so that I can get an overview of what is coming up for my cat's care. 
+* As a cat owner, I want to choose which events send reminders to my phone, and how long before each event I'm notified, so that I don't have to open the app to know what's coming up for my cat(s).
+* As a new user, I want to create an account and log in securely so that my personal information pertaining to me and my cat(s) stays protected and only I can see it. 
+* As a cat owner, I want to update my cat's information (like weight) and get refreshed recommendations so that the advice I'm following stays accurate as my cat changes.
+* As a cat owner, I want to add and delete cat profiles so that the app always reflects the cat(s) I currently own.
+* As a cat owner, I want to create, edit, and delete my own one-time or recurring events, as well as choose to add events the app suggests, so that my calendar matches my cat's actual care routine. 
+* As a cat owner, I want to mark events as done and look back at past events so that I have a record of my cat's care and can see what I've missed.
+* As a cat owner, I want to use the app without an Internet connection so that I can still get recommendations and event reminders when I'm offline, no matter where I am.
+
 
 
 2.3.	Use Case
-< Describe how users interact with the system to achieve specific goals. You may use a diagram or text-based specification for each. Include at least three use cases. 
-Example Use Case Specification:
-Use Case ID	UC1
-Use Case Name	User Login
-Actor(s)	Registered User
-Precondition	User has an active account
-Main Flow	1. User enters credentials. 
-2. System verifies credentials. 
-3. User gains access.
-Alternate Flow	Invalid credentials prompt an error message.
-Postcondition	User is authenticated and redirected to dashboard.
->
+Use Case ID         UC1
+Use Case Name       User Login
+Actor(s)            Registered User
+Precondition        User has an active account and the app is open to the login screen.
+Main Flow           1. User enters their username and password.
+                    2. System verifies the credentials.
+                    3. System grants the user access to their account.
+Alternate Flows     A1. Two-factor authentication required (first login after account creation, a
+                        new device, or no 2FA performed in the last 30 days): after step 2, the system sends a
+                        verification code by the user's chosen 2FA method (phone number or email).
+                        The user enters the code, and if it is correct the flow continues at step 3.
+                        If it is incorrect, access is denied.
+                    A2. Invalid credentials: the system displays an error message and the user re-
+                        enters their username and password.
+                    A3. User does not have an account: the user selects "New here? Create account"
+Postcondition       User is authenticated and has access to their account.
+ 
+ 
+Use Case ID         UC2
+Use Case Name       View Event Details in Calendar
+Actor(s)            Registered User
+Precondition        User is logged in.
+Main Flow           1. User opens the calendar.
+                    2. System displays the current month with the user's cat care events and
+                       reminders.
+                    3. User selects an event to view its details (such as time, location, and
+                       whether it is one-time or recurring).
+                    4. User clicks x button to exit out of event details.
+Alternate Flows     A1. Edit the event details: After step 3, user selects details of the event
+		    and changes them (e.g., changes event date and time). Flow then returns to step 4.
+		    A2. Mark event as done: After step 3, the user can click "mark as done" in the event details to mark the event as done. The user can click "mark as done" again to undo the change and mark the event as not done. Flow returns to step 4.
+		    A3. Change calendar view: at any point after step 2 the user switches the month in the calendar they are viewing.
+Postcondition	    The calendar displays the events and clicking on any event to view its details will show updated details if they were updated.
 
+
+Use Case ID	    UC3
+Use Case Name	    Add Custom Calendar Event
+Actor(s)	    Registered User
+Precondition	    User is logged in.
+Main Flow	    1. User opens the calendar.
+		    2. System displays the current month with the user's cat care events and
+                       reminders.
+		    3. User clicks the + (plus) button on the calendar page.
+		    4. User enters event details including event name, description, date, time, location, and whether the event is one-time or recurring (and if it is recurring, its frequency).
+		    5. User saves the event.
+Alternate Flows     A1. Missing or invalid event details: If the user does not enter all required information in step 4, the system displays an
+                        error message identifying the problem, and the user corrects the details before attempting to save the event again.
+Postcondition	    The new custom event is added to the calendar.
+
+ 
+Use Case ID         UC4
+Use Case Name       Enter Cat Information and Receive Recommendations
+Actor(s)            Registered User
+Precondition        User is logged in.
+Main Flow           1. User opens the Profiles screen and selects "add cat".
+                    2. User enters the cat's information (such as name, age, breed, weight, and
+                       health information).
+                    3. System adds the cat to the user's profile list.
+                    4. System generates personalized text recommendations and suggested events for
+                       the cat from the cat's information and displays them on the recommendations
+                       screen.
+                    5. For each suggested event, the user chooses whether to add it to the calendar
+                       (Yes or No).
+Alternate Flows     A1. Update an existing cat: the user selects a cat on the Profiles screen,
+                        chooses "update cat info", and changes the information (for example,
+                        weight). The system saves the change and displays new recommendations
+                        and suggested events for that cat based on the updated information.
+                    A2. Recommendations for a concern or question: the user selects an existing cat
+                        and chooses a concern or question from a list. The system displays
+                        recommendations for that cat related to the selection.
+                    A3. Missing information: if cat information needed for personalized recommendations
+                        is missing, the system prompts the user to provide it before generating
+                        recommendations.
+Postcondition       Cat information is saved to the user's account, and any suggested events the
+                    user elected to add to the calendar are added to the calendar.
+ 
+
+Use Case ID         UC5
+Use Case Name       Create Account
+Actor(s)            New User
+Precondition        User does not have an account, the app is open to the login screen, and the
+                    device is connected to the Internet.
+Main Flow           1. User selects "New here? Create account".
+                    2. User enters a username, password, email address, and phone number, and
+                       selects a 2FA method (phone number or email).
+                    3. System validates the information, creates the account, and uploads account information to the encrypted table in the cloud database.
+                    4. System returns the user to the login screen to log in.
+Alternate Flows     A1. Invalid or unavailable information (for example, a username that is already
+                        in use): the system displays an error message and the user corrects the
+                        information.
+Postcondition       User has an account and can log in.
+
+Use Case ID         UC6
+Use Case Name       Manage Cat Profiles
+Actor(s)            Registered User
+Precondition        User is logged in.
+Main Flow           1. User opens the Profiles screen.
+		    2. System displays the list of the user's cats.
+		    3. User selects a profile management option (Add Cat, Update Cat 				Information, or Remove Cat).
+		    4. User completes the selected action.
+		    5. System saves the changes and updates the list of cat profiles.          
+
+Alternate Flows     A1. After step 3, the user selects "Add Cat" and continues with UC4 			beginning at step 2.
+                    A2. Update a cat: After step 3, the user selects an existing cat and 			chooses "Update Cat Information." The flow continues with UC4 				Alternate Flow A1.
+                    A3. Remove a cat: After step 3, the user selects an existing cat and 			chooses "Remove Cat." The system asks the user to confirm the 				deletion. If confirmed, the system deletes the cat profile and 				updates the list.
+		    A4. No cat selected: The "Update Cat Information" and "Remove Cat" 				options remain disabled until a cat profile is selected.
+                        
+Postcondition       The Profiles screen reflects the user's additions, updates, or 				deletions to cat profiles.
+ 
+Use Case ID         UC7
+Use Case Name       Manage Event Reminders
+Actor(s)            Registered User
+Precondition        User is logged in. 
+Main Flow           1. User opens the calendar and selects an event.
+                    2. User turns on notifications for the event.
+                    3. User specifies how long before the event the notification should 			be sent.
+                    4. System saves the setting.
+                    5. At the specified time before the event, the system sends an iOS 				notification to the user's phone listing the event name, the 				cat's name, and the event time.
+                       (for example, "3pm feeding for [cat's name]").
+Alternate Flows     A1. Series of events: the user turns on notifications for an entire recurring
+                        series, and the setting applies to every event in the series.
+                    A2. Turn off notifications: the user turns off notifications for an event, a
+                        series, or all events, and the system stops sending them.
+Postcondition       Notification settings are saved and the user receives reminders for the selected
+                    events.
+ 
+ 
+Use Case ID         UC8
+Use Case Name       Use App Offline and Update Database
+Actor(s)            Registered User
+Precondition        The app has downloaded the cloud database at least once.
+Main Flow           1. User opens the app without an Internet connection.
+                    2. System uses the downloaded database.
+                    3. User uses the app's features, such as requesting recommendations 			and viewing
+                       calendar events.
+                    4. System generates recommendations from the downloaded database and sends reminders for events the user has set.
+
+Alternate Flows     A1. Connected to the Internet: the system checks for a newer version 			of the database, downloads the updates, and updates the 				downloaded database.
+                    A2. Interrupted download: if the download cannot be completed, the 				system keeps the part of the updates it has downloaded but does 			not use it for recommendations, and completes the download when 			the Internet is available again.
+Postcondition       
+		The user can use the app offline, and the downloaded database is updated
+		whenever the app is online and a new version of the database is 			available.
+
+Use Case ID         UC9
+Use Case Name       View event history
+Actor(s)            Registered User
+Precondition        User is logged in
+Main Flow           1. User opens the calendar
+                    2. System displays the user's past events for the current month with 			a small checkmark or X icon indicating whether each was marked 				done.
+Alternate Flows 
+
+		    A1. View events from previous or future months: User can scroll up 				to previous months or down to future months and see the events 				in those months with icons indicating whether they have been 				completed.
+
+		    A2. No past events: If no past events exist for the selected month, 			the system displays a message indicating that no event history 				is available for that month while continuing to display the 				calendar.
+Postcondition
+
+			User has viewed their past events. No data is changed.
 
 
 2.4.	Project Assumptions and Dependencies
@@ -297,12 +451,11 @@ NFR7	Performance: Downloads of new versions of the database should only download
 NFR8	Reliability: If the app does not have enough time to complete the download of a new version of the database, it must hold on to but not use for recommendations yet the part of the database update it has downloaded so far and complete the download once connected to the Internet again.	M		
 
 3.5.	Implementation (Performance) Requirements (Optional)
-< Document any technical or environmental requirements.>
 
 ID	Description	MOSCOW
-IR1	e.g., The development environment must use Visual Studio Code and GitHub.	M
-IR2		
-IR3		
+IR1	The app must be designed to run on iOS.		M
+IR2	The system must use a cloud-hosted database to store user account information, cat profile information, and the data used to generate recommendations.		M	
+IR3	The project team must use GitHub for document storage and version control, Jira for sprint planning and task tracking, and Microsoft Teams for team communications. 	M
 
 	
 4.	High-level Design
@@ -336,65 +489,262 @@ Example of a Hardware Requirement:
 
 
 4.3.	User Experience (Required)
-<Describe at least two user experience requirements explaining how users will interact with the system and what overall experience they should have. Use a free User Interface (UI) design tool (e.g., Figma, Draw.io, Lucidchart) to create wireframes for each user interface screen.
-Example of a User Experience Requirement:
-•	Requirement ID: UX1
-•	Description: User Login Interface
-•	Requirement: The system shall provide a simple and responsive login screen that allows users to securely authenticate within three steps.>
-4.3.1.	Specification 1
 
+4.3.1.	Specification 1
+Requirement ID: UX1
+Description: Create Account and Login screens.
+Requirement: The system shall provide a Create Account screen (username, password, email, phone number, and a 2FA method of phone number or email) and a Login screen (username and password) with a link to create an account. The Login screen shall ask for 2FA on the first login after account creation, on a new device, and when 2FA has not been done in the last 30 days.
 
 4.3.2. Specification 2
+Requirement ID: UX2
+Description: Cat Profiles screen.
+Requirement: The system shall provide a Profiles screen that lists the user’s cats and lets the user select a cat, add a cat, delete a cat, and update a cat’s information. Update cat info shall be greyed out until a cat is selected. After a cat is updated, the user shall be taken to the recommendations screen.
 
+4.3.3. Specification 3
+Requirement ID: UX3
+Description: Main Screen / Recommendations screen.
+Requirement: The system shall provide a Recommendations screen that shows text recommendations and suggested events for a cat, after the user updates the cat or chooses a concern or question from a list. For each suggested event, the system shall ask the user whether to add it to the calendar (yes or no). Recommendations shall be filled in from a predetermined format using the cat’s information (not generated by an LLM) and shall not name specific businesses.
 
-4.3.3. User Interface Wireframes
+4.3.4. Specification 4
+Requirement ID: UX4
+Description: Calendar screen.
+Requirement: The system shall provide a Calendar screen where the user can view events, add suggested events, add, edit, mark as done, and delete events (including time, location, and one-time or recurring with frequency), and view past events with an indicator showing whether each was marked done. The user shall be able to turn on notifications for one event, a series of events, or all events, and choose how long before the event to be notified.
 
+4.3.5. Specification 5
+Requirement ID: UX5
+Description: Event notifications.
+Requirement: The system shall show event reminders as iOS notifications on the phone’s lock screen, listing the event, the cat’s name, and the event time, at the time before the event that the user chose (for example, “3pm feeding for [CAT NAME]”).
+
+4.3.6 User Interface Wireframes
+
+The wireframes below show the app’s screens (from app_mockup.png).
+
+(mockup image attached in word document)
 
 
 4.4.	Architecture (Required)
-<Describe the overall structure and organization of the software system. Define how major components interact, what technologies will be used, and any key constraints or design considerations.
-Example of an Architecture Requirement:
-•	Requirement ID: ARCH1
-•	Description: Client–Server Architecture
-•	Requirement: The system shall follow a client–server architecture where the frontend communicates with the backend through secure RESTful APIs.>
-4.4.1.	Specification 1
 
+4.4.1.	Specification 1
+Requirement ID: ARCH1
+Description: Front end and back end structure.
+Requirement: The system shall have an iOS front end (Main Screen/Recommendations, Calendar, Login, Profiles, Create Account, and Notifications screens) and a back end (an offline database on the user’s device, a cloud database, and the iOS Notifications API).
 
 4.4.2. Specification 2
+Requirement ID: ARCH2
+Description: Cloud database and offline database.
+Requirement: The cloud database shall store the recommendation data and the user’s encrypted account and cat profile information. The app shall keep a downloaded copy (the offline database) so users can get recommendations offline. When connected to the Internet, the app shall use the latest cloud database and update the offline copy. An Internet connection is needed for the first download and for updates.
+
+4.4.3. Specification 3
+Requirement ID: ARCH3
+Description: iOS Notifications API.
+Requirement: The app shall send event reminders through the iOS Notifications API so they appear on the phone’s lock screen at the time the user chose.
 
 
 
 4.5.	Database (Required)
-<Specify at least one Database Management System (DBMS) that will store and manage project data. Use a free database design tool (e.g., Draw.io, Lucidchart, or dbdiagram.io) to create an Entity Relationship Diagram (ERD) showing entities, attributes, and relationships.
-Example of a Database Requirement:
-•	Requirement ID: DB1
-•	Description: Registration Database
-•	Requirement: The system shall use MySQL to store user registration data, including usernames, email addresses, and access roles.>
+
 4.5.1.	Specification 1
+
+Requirement ID: DB1
+
+Description: User Account and Cat Profile
+
+Requirement: The CATalog system shall use the PostgreSQL system to manage and store user account information along with their cat profiles. Every cat profile shall be automatically associated with the owner's account credentials and list the cat's name, age, breed, weight, and health information. The system shall allow users to create a secure account, have the ability to add, update, and delete cat profiles, as well as view them casually. The user shall have a protected account that cannot be accessed by anyone other than themselves. Account passwords shall be stored as salted hashes. The design of the database itself shall support cloud storage in order for users to have access to their cat-care account offline and online.
 
 
 4.5.2. Specification 2
 
+Requirement ID: DB2
+
+Description: Cat Care Information and Event Handling
+
+Requirement: The CATalog system shall use a database to store cat-care information and use it to generate personalized recommendations and suggested care, turning them into events for the user to see. The database being used shall keep track of all events created by the user and log them on the calendar. The database shall also support the storage for recurring events, event completion, and preferred reminders for the events. The history of the events shall list the relevant information to the event like event name, the date, time, and location. The system shall store a local copy of the cat-care database for offline access. A great DBMS like SQLite shall support the functionality of CATalog when offline to store any downloaded cat information. When online and connected to the internet, the system shall check for any updates made offline and p[ush those changes to the file immediately. 
 
 4.5.3. Entity Relationship Diagram (ERD)
 
+ CATalog ERD
+       ===========
 
-
++----------------------+
+|     USER_ACCOUNTS    |
++----------------------+
+| user_id              |
+| username             |
+| password_hash        |
+| email                |
+| phone_number         |
+| two_factor_method    |
+| created_at            |
++----------------------+
+           |
+           |
++----------------------+
+|     CAT_PROFILES     |
++----------------------+
+| cat_id               |
+| user_id              |
+| name                 |
+| breed                |
+| birth_date           |
+| weight               |
+| health_information   |
++----------------------+
+       |          |
+       |          |
++----------------+  +----------------------+
+| RECOMMENDATIONS |  |     CARE_EVENTS      |
++----------------+  +----------------------+
+| recommendation_id| | event_id             |
+| cat_id           | | cat_id               |
+| guidance_id      | | event_name           |
+| recommendation_text| description          |
+| generated_at     | | event_date_time      |
+| database_version | | location             |
++----------------+  | is_recurring         |
+       |             | recurrence_frequency |
+       |             | is_completed         |
+       |             | source_type           |
+       |             | created_at            |
+       |             +----------------------+
+       |                       |
++----------------------+       |
+|    CARE_GUIDANCE     |       |
++----------------------+       |
+| guidance_id          |       |
+| topic                |       |
+| applicable_breed     |       |
+| minimum_age_months   |       |
+| maximum_age_months   |       |
+| recommendation_template|     |
+| suggested_event_details|     |
+| database_version     |       |
++----------------------+       |
+                                |
+                     +----------------------+
+                     |      REMINDERS       |
+                     +----------------------+
+                     | reminder_id          |
+                     | event_id             |
+                     | is_enabled           |
+                     | minutes_before       |
+                     +----------------------+
 
 
 4.6.	Top-level Classes (Required)
-<Design the major top-level classes and their components, which represent the main building blocks of the system. Use a free Class Diagram tool (e.g., Lucidchart, Visual Paradigm Online) to draw a Class Diagram illustrating class names, attributes, operations, and relationships.
-Example of a Top-Level Class Requirement:
-•	Requirement ID: CLASS1
-•	Description: User Class
-•	Requirement: The User class shall include attributes for username, password, email, and role, with methods for authentication and profile management.>
+
 4.6.1.	Specification 1
 
+Requirement ID: CLASS 1
+
+Description: User Account and Cat Profile Management
+
+Requirement: The CATalog system shall contain a UserAccount class to represent the user account information which includes the creation of an account, login, and two-factor authentication. The system shall also include a CatProfile class to store the cat's information (name, age, breed, weight, health information). Every user shall have the cat profile linked to their account. Every user shall have unrestricted access to their account details and their cat's profile attributes that they can manage anytime.
 
 4.6.2. Specification 2
 
+Requirement ID: CLASS 2
+
+Description: Cat-Care Suggestions and Event Handling
+
+Requirement: The CATalog system shall contain classes that represent the cat-care guidance, personalized recommendations, calendar events, and reminders. The system shall create text recommendations and suggested events based on the cat's profile details. The cat-care application system should also support calendar event management with keeping track of the event status and the settings the user prefers with iOS notifications pulling through. The database sync quality shall assist with downloading and keeping account information up-to-date. If the user does not complete an update, the database shall not change the last downloaded version, while also not altering suggestions unless the change has been completed.
+
 
 4.6.3. Class Diagram
+
++---------------------------+
+|        UserAccount        |
++---------------------------+
+| userId                    |
+| username                  |
+| passwordHash              |
+| email                     |
+| phoneNumber               |
+| twoFactorMethod           |
++---------------------------+
+| createAccount()            |
+| login()                   |
+| verifyTwoFactor()         |
+| updateAccount()           |
++---------------------------+
+              |
+              |
+              v
++---------------------------+
+|         CatProfile        |
++---------------------------+
+| catId                     |
+| name                      |
+| age                       |
+| breed                     |
+| weight                    |
+| healthInformation         |
++---------------------------+
+| addCat()                  |
+| updateCat()               |
+| deleteCat()               |
+| viewCat()                 |
++---------------------------+
+              |
+              | used to create
+              v
++---------------------------+       +---------------------------+
+|      Recommendation       |------>|       CareSuggestions        |
++---------------------------+       +---------------------------+
+| recommendationId          |       | suggestionId                |
+| recommendationText        |       | topic                     |
+| dateCreated               |       | applicableBreed           |
+| databaseVersion           |       | ageRequirements           |
++---------------------------+       | recommendationTemplate    |
+| generateRecommendation()  |       +---------------------------+
+| refreshRecommendation()   |       | getGuidance()             |
++---------------------------+       +---------------------------+
+              |
+              | suggests
+              v
++---------------------------+
+|        CalendarEvent      |
++---------------------------+
+| eventId                   |
+| eventName                 |
+| description               |
+| eventDateTime             |
+| isRecurring               |
+| recurrenceFrequency       |
+| isCompleted               |
++---------------------------+
+| addEvent()                |
+| editEvent()               |
+| deleteEvent()             |
+| markAsDone()              |
++---------------------------+
+              |
+              | reminder settings
+              v
++---------------------------+
+|          Reminder         |
++---------------------------+
+| reminderId                |
+| isEnabled                 |
+| minutesBefore             |
++---------------------------+
+| setReminder()             |
+| turnOffReminder()         |
+| sendNotification()        |
++---------------------------+
+
+
++---------------------------+
+|        DatabaseSync       |
++---------------------------+
+| cloudDatabaseVersion      |
+| localDatabaseVersion      |
+| downloadStatus            |
++---------------------------+
+| checkForUpdates()         |
+| downloadUpdate()          |
+| completeSync()            |
+| keepPreviousVersion()     |
++---------------------------+
 
 
 
@@ -463,21 +813,37 @@ Requirement: Gives the current and past recommendations on the cat in the select
 
 
 4.9.	Internal Interfaces (Optional)
-< Specify how different internal modules or components of the application will interact and exchange data.>
+Requirement ID: INT1
+Description: Cat profile to recommendation module.
+Requirement: The recommendation module shall read the selected cat’s profile data (name, age, breed, weight, and health information) from the Cat Profile Database and match it against the App Care Database to generate personalized care recommendations for that cat.
+Requirement ID: INT2
+Description: Recommendation module to calendar module.
+Requirement: When a user chooses to add a suggested care event from a recommendation, the recommendation module shall pass the event details to the calendar module, which shall save the event to the Calendar Database connected to that user’s account.
+Requirement ID: INT3
+Description: Calendar module to notification module.
+Requirement: The notification module shall read upcoming events and the user’s notification settings (whether reminders are enabled and how long before an event a reminder is sent) from the Calendar Database and send reminders at the times the user selected.
 
 4.10.	External Interfaces (Optional)
-< Specify how the application will interact with other applications and resources.>
+Requirement ID: EXT1
+Description: Apple iOS notification system.
+Requirement: The system shall deliver event reminders through the iOS notification system and shall depend on the user having allowed notifications for the app in their device settings.
+Requirement ID: EXT2
+Description: Authentication service.
+Requirement: The system shall use an authentication service to verify user credentials and to support two-factor authentication through the email or phone verification option the user selects.
+Requirement ID: EXT3
+Description: Cloud hosting.
+Requirement: The system shall store user account, cat profile, and calendar data in secure cloud hosting, and shall download the user’s data to the device after the first online session so the app can be used offline.
 
 
 4.11.	Other Outputs (Optional)
 The CATalog application generates several outputs to assist users in managing their cats' care:
 
-* Personalized cat care recommendations displayed within the application based on the cat's profile information.
+* Textual cat care recommendations displayed within the application and generated based on the cat's profile information.
 * Suggested cat care events that users may add to their calendar.
 * Calendar views displaying upcoming and past cat care events.
-* Event history displays showing whether past events were completed.
+* Event history displaying whether past events were marked completed.
 * iOS notification reminders containing the event name, cat name, and scheduled event time.
-User profile screens displaying stored cat information and health records.
+* Cat profile screens displaying stored cat information and health records.
 
 
 4.12.	Configuration Data (Optional)
@@ -485,19 +851,18 @@ The following information can be configured by users:
 
 * Cat profile information, including name, age, breed, weight, and health information.
 * Account information, including username, password, email address, and phone number.
-* Two-factor authentication (2FA) preference, allowing users to select either email or phone verification.
+* Two-factor authentication (2FA) preference, allowing users to select either email or phone as their verification method.
 * Calendar event information, including event names, descriptions, dates, times, locations, recurrence settings, and completion status.
-* Notification settings, including whether reminders are enabled and how long before an event a notification is sent.
-* User-created custom events and recurring event schedules.
+* Notification settings, including whether reminders are enabled for an event, series of events, or all events, and how long before an event a notification is sent.
+* User-created custom calendar events.
 
 4.13.	Training (Optional)
-The CATalog application is designed to be intuitive and easy to use with minimal training requirements. To support end users, the following training resources will be provided:
+The CATalog application is designed to be intuitive and easy to use with minimal training requirements. To support end users, the following training resources will be provided within the app:
 
-* Online user documentation explaining account creation, profile management, event management, reminders, and recommendations.
-* A quick-start guide that walks new users through creating an account and adding their first cat profile.
-* Instructional video tutorials demonstrating common tasks such as creating events, enabling reminders, updating cat information, and    viewing recommendations.
-* In-app guidance and user-friendly interface design to assist users when navigating application features.
-Frequently Asked Questions (FAQ) documentation addressing common user questions and troubleshooting issues.
+* FAQ documentation explaining account creation, profile management, event management, reminders, recommendations, and how to troubleshoot common issues/errors.
+* A tutorial that walks new users through creating an account and adding their first cat profile the first time they open the app.
+* Instructional video tutorials demonstrating common tasks such as creating events, enabling reminders, updating cat information, and viewing recommendations.
+* User-friendly interface design to assist users with easily navigating application features.
 
 
 5.	Appendixes (Optional)
