@@ -542,36 +542,209 @@ Requirement: The app shall send event reminders through the iOS Notifications AP
 
 
 4.5.	Database (Required)
-<Specify at least one Database Management System (DBMS) that will store and manage project data. Use a free database design tool (e.g., Draw.io, Lucidchart, or dbdiagram.io) to create an Entity Relationship Diagram (ERD) showing entities, attributes, and relationships.
-Example of a Database Requirement:
-•	Requirement ID: DB1
-•	Description: Registration Database
-•	Requirement: The system shall use MySQL to store user registration data, including usernames, email addresses, and access roles.>
+
 4.5.1.	Specification 1
+
+Requirement ID: DB1
+
+Description: User Account and Cat Profile
+
+Requirement: The CATalog system shall use the PostgreSQL system to manage and store user account information along with their cat profiles. Every cat profile shall be automatically associated with the owner's account credentials and list the cat's name, age, breed, weight, and health information. The system shall allow users to create a secure account, have the ability to add, update, and delete cat profiles, as well as view them casually. The user shall have a protected account that cannot be accessed by anyone other than themselves. Account passwords shall be stored as salted hashes. The design of the database itself shall support cloud storage in order for users to have access to their cat-care account offline and online.
 
 
 4.5.2. Specification 2
 
+Requirement ID: DB2
+
+Description: Cat Care Information and Event Handling
+
+Requirement: The CATalog system shall use a database to store cat-care information and use it to generate personalized recommendations and suggested care, turning them into events for the user to see. The database being used shall keep track of all events created by the user and log them on the calendar. The database shall also support the storage for recurring events, event completion, and preferred reminders for the events. The history of the events shall list the relevant information to the event like event name, the date, time, and location. The system shall store a local copy of the cat-care database for offline access. A great DBMS like SQLite shall support the functionality of CATalog when offline to store any downloaded cat information. When online and connected to the internet, the system shall check for any updates made offline and p[ush those changes to the file immediately. 
 
 4.5.3. Entity Relationship Diagram (ERD)
 
+ CATalog ERD
+       ===========
 
-
++----------------------+
+|     USER_ACCOUNTS    |
++----------------------+
+| user_id              |
+| username             |
+| password_hash        |
+| email                |
+| phone_number         |
+| two_factor_method    |
+| created_at            |
++----------------------+
+           |
+           |
++----------------------+
+|     CAT_PROFILES     |
++----------------------+
+| cat_id               |
+| user_id              |
+| name                 |
+| breed                |
+| birth_date           |
+| weight               |
+| health_information   |
++----------------------+
+       |          |
+       |          |
++----------------+  +----------------------+
+| RECOMMENDATIONS |  |     CARE_EVENTS      |
++----------------+  +----------------------+
+| recommendation_id| | event_id             |
+| cat_id           | | cat_id               |
+| guidance_id      | | event_name           |
+| recommendation_text| description          |
+| generated_at     | | event_date_time      |
+| database_version | | location             |
++----------------+  | is_recurring         |
+       |             | recurrence_frequency |
+       |             | is_completed         |
+       |             | source_type           |
+       |             | created_at            |
+       |             +----------------------+
+       |                       |
++----------------------+       |
+|    CARE_GUIDANCE     |       |
++----------------------+       |
+| guidance_id          |       |
+| topic                |       |
+| applicable_breed     |       |
+| minimum_age_months   |       |
+| maximum_age_months   |       |
+| recommendation_template|     |
+| suggested_event_details|     |
+| database_version     |       |
++----------------------+       |
+                                |
+                     +----------------------+
+                     |      REMINDERS       |
+                     +----------------------+
+                     | reminder_id          |
+                     | event_id             |
+                     | is_enabled           |
+                     | minutes_before       |
+                     +----------------------+
 
 
 4.6.	Top-level Classes (Required)
-<Design the major top-level classes and their components, which represent the main building blocks of the system. Use a free Class Diagram tool (e.g., Lucidchart, Visual Paradigm Online) to draw a Class Diagram illustrating class names, attributes, operations, and relationships.
-Example of a Top-Level Class Requirement:
-•	Requirement ID: CLASS1
-•	Description: User Class
-•	Requirement: The User class shall include attributes for username, password, email, and role, with methods for authentication and profile management.>
+
 4.6.1.	Specification 1
 
+Requirement ID: CLASS 1
+
+Description: User Account and Cat Profile Management
+
+Requirement: The CATalog system shall contain a UserAccount class to represent the user account information which includes the creation of an account, login, and two-factor authentication. The system shall also include a CatProfile class to store the cat's information (name, age, breed, weight, health information). Every user shall have the cat profile linked to their account. Every user shall have unrestricted access to their account details and their cat's profile attributes that they can manage anytime.
 
 4.6.2. Specification 2
 
+Requirement ID: CLASS 2
+
+Description: Cat-Care Suggestions and Event Handling
+
+Requirement: The CATalog system shall contain classes that represent the cat-care guidance, personalized recommendations, calendar events, and reminders. The system shall create text recommendations and suggested events based on the cat's profile details. The cat-care application system should also support calendar event management with keeping track of the event status and the settings the user prefers with iOS notifications pulling through. The database sync quality shall assist with downloading and keeping account information up-to-date. If the user does not complete an update, the database shall not change the last downloaded version, while also not altering suggestions unless the change has been completed.
+
 
 4.6.3. Class Diagram
+
++---------------------------+
+|        UserAccount        |
++---------------------------+
+| userId                    |
+| username                  |
+| passwordHash              |
+| email                     |
+| phoneNumber               |
+| twoFactorMethod           |
++---------------------------+
+| createAccount()            |
+| login()                   |
+| verifyTwoFactor()         |
+| updateAccount()           |
++---------------------------+
+              |
+              |
+              v
++---------------------------+
+|         CatProfile        |
++---------------------------+
+| catId                     |
+| name                      |
+| age                       |
+| breed                     |
+| weight                    |
+| healthInformation         |
++---------------------------+
+| addCat()                  |
+| updateCat()               |
+| deleteCat()               |
+| viewCat()                 |
++---------------------------+
+              |
+              | used to create
+              v
++---------------------------+       +---------------------------+
+|      Recommendation       |------>|       CareSuggestions        |
++---------------------------+       +---------------------------+
+| recommendationId          |       | suggestionId                |
+| recommendationText        |       | topic                     |
+| dateCreated               |       | applicableBreed           |
+| databaseVersion           |       | ageRequirements           |
++---------------------------+       | recommendationTemplate    |
+| generateRecommendation()  |       +---------------------------+
+| refreshRecommendation()   |       | getGuidance()             |
++---------------------------+       +---------------------------+
+              |
+              | suggests
+              v
++---------------------------+
+|        CalendarEvent      |
++---------------------------+
+| eventId                   |
+| eventName                 |
+| description               |
+| eventDateTime             |
+| isRecurring               |
+| recurrenceFrequency       |
+| isCompleted               |
++---------------------------+
+| addEvent()                |
+| editEvent()               |
+| deleteEvent()             |
+| markAsDone()              |
++---------------------------+
+              |
+              | reminder settings
+              v
++---------------------------+
+|          Reminder         |
++---------------------------+
+| reminderId                |
+| isEnabled                 |
+| minutesBefore             |
++---------------------------+
+| setReminder()             |
+| turnOffReminder()         |
+| sendNotification()        |
++---------------------------+
+
+
++---------------------------+
+|        DatabaseSync       |
++---------------------------+
+| cloudDatabaseVersion      |
+| localDatabaseVersion      |
+| downloadStatus            |
++---------------------------+
+| checkForUpdates()         |
+| downloadUpdate()          |
+| completeSync()            |
+| keepPreviousVersion()     |
++---------------------------+
 
 
 
