@@ -153,7 +153,41 @@ into a single platform designed to improve the overall cat ownership experience.
 
 The project is organized into four major sprints:  
  
-(copy spreadsheet from V1, under "Activities" section, put those as bulletpoints instead)
+Sprint I: Project Selection and Setup
+September 14, 2026 – October 4, 2026
+Activities:
+- Team formation
+- Tool configuration
+- Project selection
+- Backlog creation
+- Project planning
+- Creation of a final project overview document
+
+Sprint II: Requirements Specification
+October 5, 2026 – October 18, 2026
+Activities:
+- Requirements gathering
+- Analysis of user stories
+- Development of functional and non-functional requirements
+- Creation of the Software Requirements Specification (SRS) Version 1 document
+
+Sprint III: High-Level Design
+October 19, 2026 – November 1, 2026
+Activities:
+- Development of system architecture diagrams
+- Development of class diagrams
+- Database structure definitions
+- Process flows
+- Data handling rules
+- Creation of the Software Requirements Specification (SRS) Version 2 document
+
+Sprint IV: Presentation and Evaluation
+November 2, 2026 – November 29, 2026
+Activities:
+- Finalizing presentation materials
+- Conducting project demonstrations
+- Organizing project artifacts
+- Project evaluation
 
 Resources 
 The project is carried out by a six-member team (a project manager and five team 
@@ -186,6 +220,7 @@ functionality.
 upon project management tools. 
 - The resulting documentation provides a complete and well-defined blueprint for 
 future implementation of the CATalog application. 
+
 
 2.	Project Description
 2.1.	Project Features / Functions
@@ -460,33 +495,38 @@ IR3	The project team must use GitHub for document storage and version control, J
 	
 4.	High-level Design
 < This section defines the system’s overall design and structure. Each subsection specifies required and optional design elements that describe how the software will function, interact, and perform.>
+
 4.1.	Security (Required)
-<Specify at least two security requirements describing how the system will protect sensitive data, maintain user privacy, and prevent unauthorized access.
-Use clear, measurable language for each requirement.
-Example of a Security Requirement:
-•	Requirement ID: SEC1
-•	Description: User Authentication
-•	Requirement: The system shall implement secure user authentication using industry-standard encryption protocols to protect login credentials.>
+
 4.1.1.	Specification 1
+Requirement ID: SEC1
+Description: User authentication and two-factor authentication.
+Requirement: The system shall require each user to log in with the username and password they created on the Create Account screen. When creating an account, the user shall select a 2FA method (phone number or email). The system shall prompt for 2FA on the first login after account creation, on a new device, and when the user has not completed 2FA in the last 30 days. The system shall deny access if the verification code entered is incorrect. Passwords shall be stored only in hashed form, never in plain text.
 
 4.1.2. Specification 2
+Requirement ID: SEC2
+Description: Protection of account and cat profile data.
+Requirement: The system shall protect user account information and cat profile information in the cloud database, including while it is sent to or from the cloud database, using industry-standard encryption. A user's data shall be visible only to that user after they have logged in.
 
 
 4.2.	Hardware (Required)
-<Specify at least three physical components or infrastructure elements needed to deploy and operate the software application effectively.
-Example of a Hardware Requirement:
-•	Requirement ID: HW1
-•	Description: Server Processor
-•	Requirement: The system shall be hosted on a server with a minimum quad-core CPU and 16 GB RAM to ensure efficient performance.>
-4.2.1.	Specification 1
+	Requirement: The system shall be hosted on a server with a minimum quad-core CPU and 16 GB RAM to ensure efficient performance.>
 
+4.2.1.	Specification 1
+Requirement ID: HW1
+Description: User device.
+Requirement: The system shall run on an iOS phone using the latest version of iOS. The phone shall be able to show iOS notifications on its lock screen for event reminders, and shall have enough storage for the app and the downloaded (offline) database so that recommendations and reminders can be used without an Internet connection.
 
 4.2.2. Specification 2
-
+Requirement ID: HW2
+Description: Cloud database server.
+Description: Cloud database server.
+Requirement: The system shall use a cloud-hosted server to store the cloud database, which holds the cat profile information and the data used to generate recommendations, and to provide the latest version of the database for the app to download.
 
 4.2.3. Specification 3
-
-
+Requirement ID: HW3
+Description: Network connectivity.
+Requirement: The user's device shall be able to connect to the Internet to download the database for the first time and to download database updates. To meet the 2-minute update download target in NFR7, a Wi-Fi connection of at least 10 Mbps is needed for an update of up to 50 MB. No connection is needed to use the app offline after the first download.
 
 4.3.	User Experience (Required)
 
