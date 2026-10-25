@@ -589,7 +589,7 @@ Requirement ID: DB1
 
 Description: User Account and Cat Profile
 
-Requirement: The CATalog system shall use the PostgreSQL system to manage and store user account information along with their cat profiles. Every cat profile shall be automatically associated with the owner's account credentials and list the cat's name, age, breed, weight, and health information. The system shall allow users to create a secure account, have the ability to add, update, and delete cat profiles, as well as view them casually. The user shall have a protected account that cannot be accessed by anyone other than themselves. Account passwords shall be stored as salted hashes. The design of the database itself shall support cloud storage in order for users to have access to their cat-care account offline and online.
+Requirement: The CATalog system shall use a PostgreSQL system to store and manage the user accounts along with their linked cat profiles. The system shall also protect passwords with salted hashes and support access to  the account both offline and online with cloud storage.
 
 
 4.5.2. Specification 2
@@ -598,7 +598,7 @@ Requirement ID: DB2
 
 Description: Cat Care Information and Event Handling
 
-Requirement: The CATalog system shall use a database to store cat-care information and use it to generate personalized recommendations and suggested care, turning them into events for the user to see. The database being used shall keep track of all events created by the user and log them on the calendar. The database shall also support the storage for recurring events, event completion, and preferred reminders for the events. The history of the events shall list the relevant information to the event like event name, the date, time, and location. The system shall store a local copy of the cat-care database for offline access. A great DBMS like SQLite shall support the functionality of CATalog when offline to store any downloaded cat information. When online and connected to the internet, the system shall check for any updates made offline and p[ush those changes to the file immediately. 
+Requirement: The CATalog system shall store cat-care information, any personalized suggestions, and calendar events (this includes repeating events, the status of the event, and event details), while still supporting the ability for the user to access this through SQLite offline and then pushing the changes to the account immediately when the system is connected to the internet again.
 
 4.5.3. Entity Relationship Diagram (ERD)
 
@@ -678,7 +678,7 @@ Requirement ID: CLASS 1
 
 Description: User Account and Cat Profile Management
 
-Requirement: The CATalog system shall contain a UserAccount class to represent the user account information which includes the creation of an account, login, and two-factor authentication. The system shall also include a CatProfile class to store the cat's information (name, age, breed, weight, health information). Every user shall have the cat profile linked to their account. Every user shall have unrestricted access to their account details and their cat's profile attributes that they can manage anytime.
+Requirement: The CATalog system shall allow users to create and log into their accounts at any time using two-factor authentication and manage their account details, as well as access and update their linked cat profiles that contain all the cat's health information which includes the breed, age, and weight of the cat.
 
 4.6.2. Specification 2
 
@@ -686,7 +686,7 @@ Requirement ID: CLASS 2
 
 Description: Cat-Care Suggestions and Event Handling
 
-Requirement: The CATalog system shall contain classes that represent the cat-care guidance, personalized recommendations, calendar events, and reminders. The system shall create text recommendations and suggested events based on the cat's profile details. The cat-care application system should also support calendar event management with keeping track of the event status and the settings the user prefers with iOS notifications pulling through. The database sync quality shall assist with downloading and keeping account information up-to-date. If the user does not complete an update, the database shall not change the last downloaded version, while also not altering suggestions unless the change has been completed.
+Requirement: The CATalog system shall give personalized cat-care recommendations and manage events and iOS notifications. The system shall keep account information synced up and only allow the user to save updates if the user does not leave them unfinished.
 
 
 4.6.3. Class Diagram
@@ -789,16 +789,22 @@ Requirement: The CATalog system shall contain classes that represent the cat-car
 
 
 4.7.	Data Flow and States (Required)
+
 4.7.1.	Specification 1: 
+
 Requirement ID: DF1
+
 Description: Cat profile and personalized recommendations data flow.
-Requirement: Signed in users can create and update cat profiles for their cats. The data would be stored in a database connected to the user's account, as well as generate cat care recommendations for each cat profile from the apps database.
+
+Requirement: The CATalog system shall allow the signed-in user to create and update any stored cat profiles linked to their account and generate personalized cat-care suggestions/events based solely on the cats information, and updating them when the user edits the cat's profile.
 
 4.7.2. Specification 2:
-Requirement ID: DF2
-Description: Calendar events and reminders.
-Requirement: The signed in user has a calendar that the user can add events to which gets updated and saved in a database for the calendar connected to the user account. The user can enable notifications which would check the calendar database and send reminders at set times by the user till the day of the event in the database.
 
+Requirement ID: DF2
+
+Description: Calendar events and reminders.
+
+Requirement: The CATalog system shall allow the signed-in user to create and save calendar events and manage the reminder settings to their preferences through iOS.
 
 4.7.3. Data Flow Diagram (DFD)
 
@@ -834,8 +840,6 @@ Requirement: The signed in user has a calendar that the user can add events to w
              		    +----------------+
                			   Recommendations
                 		   and Reminders
-
-
 
 
 4.8.	Reports (Required)
