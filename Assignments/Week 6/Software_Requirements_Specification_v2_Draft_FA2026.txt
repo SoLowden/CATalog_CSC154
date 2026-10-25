@@ -844,15 +844,20 @@ Requirement: The CATalog system shall allow the signed-in user to create and sav
 
 4.8.	Reports (Required)
 4.8.1.	Specification 1:
+
 Requirement ID: Report1
+
 Description: Cat history report.
-Requirement: The system generates the history of the cat from the info on its profile, from age, name, events and their dates, and health.
+
+Requirement: The system shall generate the history of the information managed inside the cat profile when any of the details get updated.
 
 4.8.2. Specification 2:
-Requirement ID: Report2
-Description: Cat recommendation reports.
-Requirement: Gives the current and past recommendations on the cat in the selected profile, as well as the change in the recommendations and most recommend.
 
+Requirement ID: Report2
+
+Description: Cat recommendation reports.
+
+Requirement: The system shall allow the user to view current and past recommendations for the selected cat profile, as well as any changes made for the recommendations and what the system more highly suggests for the cat.
 
 
 
