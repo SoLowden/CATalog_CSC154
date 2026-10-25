@@ -461,10 +461,10 @@ FR1	The system must have access to an online database of cat care information wh
 FR2	The system must allow a new user to create an account by providing a username, password, email address, and phone number, and by selecting a two-factor authentication (2FA) method (phone number or email).	M
 FR3	The system must allow a registered user to log in securely with their username and password.	M
 FR4	The system must require two-factor authentication (2FA) using the user’s chosen method (phone number or email) on the user’s first login after creating an account, on a new device, and when the user has not completed 2FA in the last 30 days, and must deny access if the verification code entered is incorrect.	M
-FR5	The system must allow users to create, view, edit, and delete a profile for each of their cats (name, age, breed, weight).	S
+FR5	The system must allow users to create, view, edit, and delete a profile for each of their cats (name, age, breed, weight).	M
 FR6	The system must allow users to record and view a cat's health information, such as vaccinations, medications, and vet visits.	M
 FR7	The system should send reminders to users for upcoming cat care events when the user turns on this feature.	S
-FR8	The system should send reminders to users for upcoming cat care events when the user turns on this feature.	M
+FR8	The system must download the latest version of the online database for offline use whenever connected to the Internet and a new database version is available	M
 FR9	The system must allow users to add events to their calendar, either by accepting the events the app suggests or by entering their own custom events. 	M
 FR10	The system must allow users to make each event a one-time event or a recurring event. 	M	
 FR11	The system must allow users to edit an event. 	M	
@@ -501,16 +501,16 @@ IR3	The project team must use GitHub for document storage and version control, J
 4.1.1.	Specification 1
 Requirement ID: SEC1
 Description: User authentication and two-factor authentication.
-Requirement: The system shall require each user to log in with the username and password they created on the Create Account screen. When creating an account, the user shall select a 2FA method (phone number or email). The system shall prompt for 2FA on the first login after account creation, on a new device, and when the user has not completed 2FA in the last 30 days. The system shall deny access if the verification code entered is incorrect. Passwords shall be stored only in hashed form, never in plain text.
+Requirement: The system shall require each user to log in with the username and password they created on the Create Account screen. When creating an account, the user shall select a 2FA method (phone number or email). The system shall prompt for 2FA on the first login after account creation, on a new device, and when the user has not completed 2FA in the last 30 days. The system shall deny access if the verification code entered is incorrect.
 
 4.1.2. Specification 2
 Requirement ID: SEC2
 Description: Protection of account and cat profile data.
-Requirement: The system shall protect user account information and cat profile information in the cloud database, including while it is sent to or from the cloud database, using industry-standard encryption. A user's data shall be visible only to that user after they have logged in.
+Requirement: The system shall store user account information and cat profile information in encrypted tables in the cloud database. Passwords shall be stored as one-way hashes, never in plain text. A user’s data shall be visible only to that user after they have logged in.
 
 
 4.2.	Hardware (Required)
-	Requirement: The system shall be hosted on a server with a minimum quad-core CPU and 16 GB RAM to ensure efficient performance.>
+
 
 4.2.1.	Specification 1
 Requirement ID: HW1
@@ -520,8 +520,7 @@ Requirement: The system shall run on an iOS phone using the latest version of iO
 4.2.2. Specification 2
 Requirement ID: HW2
 Description: Cloud database server.
-Description: Cloud database server.
-Requirement: The system shall use a cloud-hosted server to store the cloud database, which holds the cat profile information and the data used to generate recommendations, and to provide the latest version of the database for the app to download.
+Requirement: The system shall use a cloud-hosted server to store the cloud database, which holds the user account information, cat profile information, the data used to generate recommendations, and to provide the latest version of the database for the app to download.
 
 4.2.3. Specification 3
 Requirement ID: HW3
