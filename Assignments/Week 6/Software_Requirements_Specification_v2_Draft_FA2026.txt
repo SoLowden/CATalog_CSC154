@@ -237,14 +237,14 @@ future implementation of the CATalog application.
 
 2.2.	User Stories
 2.2.1 As a new user, I want to easily enter information about multiple cats I own so that I can receive personalized cat care recommendations and add recommended events to my calendar.
-* As a returning user, I want to view my cat's events in the app's calendar so that I can get an overview of what is coming up for my cat's care. 
-* As a cat owner, I want to choose which events send reminders to my phone, and how long before each event I'm notified, so that I don't have to open the app to know what's coming up for my cat(s).
-* As a new user, I want to create an account and log in securely so that my personal information pertaining to me and my cat(s) stays protected and only I can see it. 
-* As a cat owner, I want to update my cat's information (like weight) and get refreshed recommendations so that the advice I'm following stays accurate as my cat changes.
-* As a cat owner, I want to add and delete cat profiles so that the app always reflects the cat(s) I currently own.
-* As a cat owner, I want to create, edit, and delete my own one-time or recurring events, as well as choose to add events the app suggests, so that my calendar matches my cat's actual care routine. 
-* As a cat owner, I want to mark events as done and look back at past events so that I have a record of my cat's care and can see what I've missed.
-* As a cat owner, I want to use the app without an Internet connection so that I can still get recommendations and event reminders when I'm offline, no matter where I am.
+2.2.2 As a returning user, I want to view my cat's events in the app's calendar so that I can get an overview of what is coming up for my cat's care. 
+2.2.3 As a cat owner, I want to choose which events send reminders to my phone, and how long before each event I'm notified, so that I don't have to open the app to know what's coming up for my cat(s).
+2.2.4 As a new user, I want to create an account and log in securely so that my personal information pertaining to me and my cat(s) stays protected and only I can see it. 
+2.2.5 As a cat owner, I want to update my cat's information (like weight) and get refreshed recommendations so that the advice I'm following stays accurate as my cat changes.
+2.2.6 As a cat owner, I want to add and delete cat profiles so that the app always reflects the cat(s) I currently own.
+2.2.7 As a cat owner, I want to create, edit, and delete my own one-time or recurring events, as well as choose to add events the app suggests, so that my calendar matches my cat's actual care routine. 
+2.2.8 As a cat owner, I want to mark events as done and look back at past events so that I have a record of my cat's care and can see what I've missed.
+2.2.9 As a cat owner, I want to use the app without an Internet connection so that I can still get recommendations and event reminders when I'm offline, no matter where I am.
 
 
 
@@ -346,16 +346,14 @@ Use Case Name       Manage Cat Profiles
 Actor(s)            Registered User
 Precondition        User is logged in.
 Main Flow           1. User opens the Profiles screen.
-		    2. System displays the list of the user's cats.
+		    2. System displays the list of the user's cat profiles.
 		    3. User selects a profile management option (Add Cat, Update Cat 				Information, or Remove Cat).
 		    4. User completes the selected action.
 		    5. System saves the changes and updates the list of cat profiles.          
 
-Alternate Flows     A1. After step 3, the user selects "Add Cat" and continues with UC4 			beginning at step 2.
-                    A2. Update a cat: After step 3, the user selects an existing cat and 			chooses "Update Cat Information." The flow continues with UC4 				Alternate Flow A1.
-                    A3. Remove a cat: After step 3, the user selects an existing cat and 			chooses "Remove Cat." The system asks the user to confirm the 				deletion. If confirmed, the system deletes the cat profile and 				updates the list.
-		    A4. No cat selected: The "Update Cat Information" and "Remove Cat" 				options remain disabled until a cat profile is selected.
-                        
+Alternate Flows     A1. Add cat: After step 3, the user selects "Add Cat" and continues with UC4 			beginning at step 2.
+                    A2. Update a cat: After step 3, the user selects an existing cat profile and 			chooses "Update Cat Information." The flow continues with UC4 				Alternate Flow A1.
+                    A3. Remove a cat: After step 3, the user selects an existing cat profile and 			chooses "Remove Cat." The system asks the user to confirm the 				deletion. If confirmed, the system deletes the cat profile and 				updates the cat profiles list.     
 Postcondition       The Profiles screen reflects the user's additions, updates, or 				deletions to cat profiles.
  
 Use Case ID         UC7
@@ -399,13 +397,11 @@ Precondition        User is logged in
 Main Flow           1. User opens the calendar
                     2. System displays the user's past events for the current month with 			a small checkmark or X icon indicating whether each was marked 				done.
 Alternate Flows 
-
 		    A1. View events from previous or future months: User can scroll up 				to previous months or down to future months and see the events 				in those months with icons indicating whether they have been 				completed.
 
-		    A2. No past events: If no past events exist for the selected month, 			the system displays a message indicating that no event history 				is available for that month while continuing to display the 				calendar.
+		    A2. No past events: If no past events exist for the selected month, 			the system displays a message at the top of the screen (not covering the whole screen) indicating that no event history is available for that month while continuing to display the calendar.
 Postcondition
-
-			User has viewed their past events. No data is changed.
+		User has viewed their past events. No data is changed.
 
 
 2.4.	Project Assumptions and Dependencies
