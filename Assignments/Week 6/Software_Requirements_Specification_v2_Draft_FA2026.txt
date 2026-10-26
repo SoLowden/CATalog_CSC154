@@ -595,96 +595,147 @@ Description: Cat Care Information and Event Handling
 
 Requirement: The CATalog system shall store cat-care information, any personalized suggestions, and calendar events (this includes repeating events, the status of the event, and event details), while still supporting the ability for the user to access this through SQLite offline and then pushing the changes to the account immediately when the system is connected to the internet again.
 
+
 4.5.3. Entity Relationship Diagram (ERD)
 
- CATalog ERD
- ===========
 
-+----------------------+
-|     USER_ACCOUNTS    |
-+----------------------+
-| user_id              |
-| username             |
-| password_hash        |
-| email                |
-| phone_number         |
-| two_factor_method    |
-| created_at            |
-+----------------------+
-           |
-          /|\
-+----------------------+
-|     CAT_PROFILES     |
-+----------------------+
-| cat_id               |
-| user_id              |
-| name                 |
-| breed                |
-| birth_date           |
-| weight               |
-| health_information   |
-+----------------------+
-       |          |____________
-      /|\                    /|\
-+------------------+  +----------------------+
-| RECOMMENDATIONS  |  |     CARE_EVENTS      |
-+------------------+  +----------------------+
-| recommendation_id|  | event_id             |
-| cat_id           |  | cat_id               |
-| template_id	   |  | event_name           |
-| recommendation_text | description          |
-| generated_at     |  | event_date_time      |
-| database_version |  | location             |
-+------------------+  | is_recurring         |
-      \|/             | recurrence_frequency |
-       |              | is_completed         |
-       |              | source_type          |
-       |              | created_at           |
-       |              +----------------------+
-       |                       |
-+----------------------+       |
-| CARE_GUIDANCE_TEMPLATES|     |       
-+----------------------+       |
-| template_id          |       |
-| topic		       |       |
-| category             |       |
-| recommendation_template|     |
-| breed_applicable     |       |
-| min_age_applicable   |       |
-| max_age_applicable   |       |
-| min_weight_applicable|       |
-| max_weight_applicable|       |
-|                      |       |
-+----------------------+       |
-                               |
-                     +----------------------+
-                     |      REMINDERS       |
-                     +----------------------+
-                     | reminder_id          |
-                     | event_id             |
-                     | is_enabled           |
-                     | minutes_before       |
-                     +----------------------+
+CATalog ERD
+==========================================
+
++---------------------------+
+|       USER_ACCOUNTS       |
++---------------------------+
+| user_id                   |
+| username                  |
+| password_hash             |
+| email                     |
+| phone_number              |
+| two_factor_method         |
+| created_at                |
++---------------------------+
+             |
+             |
+             |
++---------------------------+
+|       CAT_PROFILES        |
++---------------------------+
+| cat_id                    |
+| user_id                   |
+| name                      |
+| breed                     |
+| birth_date                |
+| weight                    |
+| health_information        |
++---------------------------+
+       |                |
+       |                |
+       |                |
+       v                v
++---------------------------+   +---------------------------+
+|      RECOMMENDATIONS      |   |        CARE_EVENTS        |
++---------------------------+   +---------------------------+
+| recommendation_id         |   | event_id                  |
+| cat_id                    |   | cat_id                    |
+| template_id               |   | event_name                |
+| recommendation_text       |   | description               |
+| generated_at              |   | event_date_time           |
+| database_version          |   | location                  |
++---------------------------+   | is_recurring              |
+             |                  | recurrence_frequency      |
+             |                  | is_completed              |
+             |                  | source_type               |
+             |                  | created_at                |
+             v                  +---------------------------+
++---------------------------+                |
+|  CARE_GUIDANCE_TEMPLATES  |                |
++---------------------------+                |
+| template_id               |                v
+| topic                     |   +---------------------------+
+| category                  |   |         REMINDERS         |
+| recommendation_template   |   +---------------------------+
+| breed_applicable          |   | reminder_id               |
+| min_age_applicable        |   | event_id                  |
+| max_age_applicable        |   | is_enabled                |
+| min_weight_applicable     |   | minutes_before            |
+| max_weight_applicable     |   +---------------------------+
++---------------------------+
 
 
-4.6.	Top-level Classes (Required)
++---------------------------+
+|     PostgreSQL (Cloud)    |
++---------------------------+
+| User accounts             |
+| Cat profiles              |
+| Recommendations           |
+| Care guidance templates   |
+| Calendar events           |
+| Reminders                 |
++---------------------------+
+             ^
+             |
+             | Synchronization when
+             | internet is available
+             v
++---------------------------+
+|      SQLite (Local)       |
++---------------------------+
+| Offline account access    |
+| Cat profiles              |
+| Recommendations           |
+| Calendar events           |
+| Reminders                 |
+| Pending offline changes   |
++---------------------------+
 
-4.6.1.	Specification 1
-
+4.6. Top-Level Classes (Required)
+4.6.1. Specification 1
 Requirement ID: CLASS 1
 
-Description: User Account and Cat Profile Management
+Description: User Account 
 
-Requirement: The CATalog system shall allow users to create and log into their accounts at any time using two-factor authentication and manage their account details, as well as access and update their linked cat profiles that contain all the cat's health information which includes the breed, age, and weight of the cat.
+Requirement: The UserAccount class shall include attributes for the userID, username, password hash, email, phone number, and a two-factor authentication, with methods for creating accounts, logging in, using the same two-factor authentication, and managing account details. 
 
 4.6.2. Specification 2
-
 Requirement ID: CLASS 2
 
-Description: Cat-Care Suggestions and Event Handling
+Description: Cat Profile 
 
-Requirement: The CATalog system shall give personalized cat-care recommendations and manage events and iOS notifications. The system shall keep account information synced up and only allow the user to save updates if the user does not leave them unfinished.
+Requirement: The CatProfile class shall include attributes for catID, name, age, breed, weight, and health information, with methods for adding any details, deleting, and simply viewing the cat profiles.
 
+4.6.3. Specification 3
+Requirement ID: CLASS 3
+
+Description: Cat-Care Recommendations
+
+Requirement: The Recommendation class shall include attributes for recommendationID, recommendation text, creation date, and database version, with methods for generating personalized cat-care recommendations, and staying up-to-date with any changes made.
+
+4.6.4. Specification 4
+Requirement ID: CLASS 4
+
+Description: Cat-Care Suggestions
+
+Requirement: The CareSuggestions class shall include attributes for suggestionID, topic, breed, age requirements, and recommendation template, with a method for gathering the relevant cat-care guidance for the user's cat.
+
+4.6.5. Specification 5
+Requirement ID: CLASS 5
+
+Description: Calendar Event
+
+Requirement: The CalendarEvent class shall include attributes for eventID, event name, description, event date and time, recurring frequency (if it is recurring), and completion status, with methods for adding, editing, deleting, and marking events as completed.
+
+4.6.6. Specification 6
+Requirement ID: CLASS 6
+
+Description: Reminder and Notification
+
+Requirement: The Reminder class shall include attributes for reminderID, enabled status, and the amount of time before an event to send a reminder, with methods for setting reminders, disabling reminders, and sending notifications to users successfully.
+
+4.6.7. Specification 7
+Requirement ID: CLASS 7
+
+Description: Database Synchronization
+
+Requirement: The DatabaseSync class shall include attributes for cloud database version, local database version, and download status, with methods for checking for updates, downloading updates, completing synchronization, and keeping the previous database version.
 
 4.6.3. Class Diagram
 
@@ -729,7 +780,7 @@ Requirement: The CATalog system shall give personalized cat-care recommendations
 +---------------------------+       +---------------------------+
 | recommendationId          |       | suggestionId                |
 | recommendationText        |       | topic                     |
-| dateCreated               |       | applicableBreed           |
+| dateCreated               |       | catBreed           |
 | databaseVersion           |       | ageRequirements           |
 +---------------------------+       | recommendationTemplate    |
 | generateRecommendation()  |       +---------------------------+
