@@ -612,7 +612,7 @@ Requirement: The CATalog system shall store cat-care information, any personaliz
 | created_at            |
 +----------------------+
            |
-           |
+          /|\
 +----------------------+
 |     CAT_PROFILES     |
 +----------------------+
@@ -624,37 +624,34 @@ Requirement: The CATalog system shall store cat-care information, any personaliz
 | weight               |
 | health_information   |
 +----------------------+
-       |          |
-       |          |
-+----------------+  +----------------------+
-| RECOMMENDATIONS |  |     CARE_EVENTS      |
-+----------------+  +----------------------+
-| recommendation_id| | event_id             |
-| cat_id           | | cat_id               |
-| guidance_id      | | event_name           |
-| recommendation_text| description          |
-| generated_at     | | event_date_time      |
-| database_version | | location             |
-+----------------+  | is_recurring         |
-       |             | recurrence_frequency |
-       |             | is_completed         |
-       |             | source_type           |
-       |             | created_at            |
-       |             +----------------------+
+       |          |____________
+      /|\                    /|\
++------------------+  +----------------------+
+| RECOMMENDATIONS  |  |     CARE_EVENTS      |
++------------------+  +----------------------+
+| recommendation_id|  | event_id             |
+| cat_id           |  | cat_id               |
+| template_id	   |  | event_name           |
+| recommendation_text | description          |
+| generated_at     |  | event_date_time      |
+| database_version |  | location             |
++------------------+  | is_recurring         |
+      \|/             | recurrence_frequency |
+       |              | is_completed         |
+       |              | source_type          |
+       |              | created_at           |
+       |              +----------------------+
        |                       |
 +----------------------+       |
-|    CARE_GUIDANCE     |       |
+| CARE_GUIDANCE_TEMPLATES|     |       
 +----------------------+       |
-| guidance_id          |       |
-| topic                |       |
-| applicable_breed     |       |
-| minimum_age_months   |       |
-| maximum_age_months   |       |
+| template_id          |       |
+| topic		       |       |
+| category             |       |
 | recommendation_template|     |
-| suggested_event_details|     |
-| database_version     |       |
+|                      |       |
 +----------------------+       |
-                                |
+                               |
                      +----------------------+
                      |      REMINDERS       |
                      +----------------------+
@@ -803,7 +800,7 @@ Requirement: The CATalog system shall allow the signed-in user to create and sav
 
 4.7.3. Data Flow Diagram (DFD)
 
- 						+----------------+
+ 			 +----------------+
                          | Signed-in User |
                          +----------------+
                           |         	  |
@@ -819,22 +816,22 @@ Requirement: The CATalog system shall allow the signed-in user to create and sav
                         v               	  v
                 +-------------+        +-------------+
                 | Cat Profile |         | Calendar    |
-                | Database    |         | Database    |
+                | Database table|       | Database table|
                 +-------------+        +-------------+
                     	  |              	    |
                      	  v                	    v
-                  +-------------+    	+-------------+
-+-------------+   | Generate    |       | Notification|
-| App Care    |>  | Cat Care    |    	| System      |
-| Database    |   | Recommend   |        +-------------+
-+-------------+   +-------------+                  |
-                       |                           |
-                       v                           v
-            		     +----------------+
-            		     | Signed-in User |
-             		    +----------------+
-               			   Recommendations
-                		   and Reminders
+                    +-------------+    	+-----------------+
++-------------+     | Generate    |     | iOS Notification|
+| Care Guidance|>   | Cat Care    |    	| API             |
+| Templates Database| Recommendations|  +-----------------+
++-------------+     +-------------+                
+                       |                           
+                       v                           
+            	+----------------+		
+                | Signed-in User |
+             	+----------------+
+
+
 
 
 4.8.	Reports (Required)
