@@ -598,7 +598,7 @@ Requirement: The CATalog system shall store cat-care information, any personaliz
 4.5.3. Entity Relationship Diagram (ERD)
 
  CATalog ERD
-       ===========
+ ===========
 
 +----------------------+
 |     USER_ACCOUNTS    |
@@ -649,6 +649,11 @@ Requirement: The CATalog system shall store cat-care information, any personaliz
 | topic		       |       |
 | category             |       |
 | recommendation_template|     |
+| breed_applicable     |       |
+| min_age_applicable   |       |
+| max_age_applicable   |       |
+| min_weight_applicable|       |
+| max_weight_applicable|       |
 |                      |       |
 +----------------------+       |
                                |
@@ -804,32 +809,34 @@ Requirement: The CATalog system shall allow the signed-in user to create and sav
                          | Signed-in User |
                          +----------------+
                           |         	  |
-              Cat Profile |          	  | Calendar Event
+              Cat Profile |          	  | Custom Calendar Event
                     Data  |          	  | Data
                           v               v
                 +-------------+       +-------------+
-                | Create /    |       | Add /      |
-                | Update Cat  |       | Update     |
-                | Profile     |       | Event      |
-                +-------------+       +-------------+
-                     	|                  	  |
-                        v               	  v
-                +-------------+        +-------------+
-                | Cat Profile |         | Calendar    |
-                | Database table|       | Database table|
-                +-------------+        +-------------+
-                    	  |              	    |
-                     	  v                	    v
-                    +-------------+    	+-----------------+
-+-------------+     | Generate    |     | iOS Notification|
-| Care Guidance|>   | Cat Care    |    	| API             |
-| Templates Database| Recommendations|  +-----------------+
-+-------------+     +-------------+                
-                       |                           
-                       v                           
-            	+----------------+		
-                | Signed-in User |
-             	+----------------+
+                | Create /    |       | Add /      |	Suggested calendar event data
+                | Update Cat  |       | Update     |<------------------------------
+                | Profile     |       | Event      |				  |
+                +-------------+       +-------------+				  |
+                     	|                  	  |				  |
+                        v               	  v				  |
+                +-------------+         +-------------+				  |
+                | Cat Profile |         | Calendar    |				  |
+                | Database table|       | Database table|			  |
+                +-------------+         +-------------+				  |
+                    	  |              	    |				  |
+                     	  v                	    v				  |
+                    +-------------+    	           +-----------------+		  |
++-------------+     | Generate    |                | iOS Notification|		  |
+| Care Guidance|--->| Cat Care text|               | API             |		  |
+| Templates Database| Recommendations              +-----------------+		  |
+| table       |     |and suggested events|             				  |
++-------------+      +-------------+  					          |
+                       |          |_____					  |
+                       |                \                                         |
+                       v                |  +-----------------+                    |
+            	+----------------+	|->| Accept suggested|---------------------
+                | Signed-in User |         | event           |
+             	+----------------+         +-----------------+  
 
 
 
