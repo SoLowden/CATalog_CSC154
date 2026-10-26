@@ -749,7 +749,7 @@ Requirement: The DatabaseSync class shall include attributes for cloud database 
 | phoneNumber               |
 | twoFactorMethod           |
 +---------------------------+
-| createAccount()            |
+| createAccount()           |
 | login()                   |
 | verifyTwoFactor()         |
 | updateAccount()           |
@@ -775,17 +775,17 @@ Requirement: The DatabaseSync class shall include attributes for cloud database 
               |
               | used to create
               v
-+---------------------------+       +---------------------------+
-|      Recommendation       |------>|       CareSuggestions        |
-+---------------------------+       +---------------------------+
-| recommendationId          |       | suggestionId                |
-| recommendationText        |       | topic                     |
-| dateCreated               |       | catBreed           |
-| databaseVersion           |       | ageRequirements           |
-+---------------------------+       | recommendationTemplate    |
-| generateRecommendation()  |       +---------------------------+
-| refreshRecommendation()   |       | getGuidance()             |
-+---------------------------+       +---------------------------+
++---------------------------+     
+|      Recommendation       |
++---------------------------+       
+| recommendationId          |       
+| recommendationText        |       
+| dateCreated               |       
+| databaseVersion           |       
++---------------------------+       
+| generateRecommendation()  |       
+| refreshRecommendation()   |       
++---------------------------+       
               |
               | suggests
               v
