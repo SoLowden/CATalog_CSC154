@@ -371,6 +371,7 @@ BR7	The system must protect user accounts and cat information from unauthorized 
 BR8	The system should provide cat owners with faster and more relevant answers to cat care questions by tailoring recommendations to their specific cat.	S
 BR9	The system will not recommend specific businesses or brands.	W
 BR10	The system will not support mobile operating systems other than iOS.	W
+BR11 The system is not a replacement for a veterinarian and medical advice, just suggestions, so vet and vaccine suggestions should be checked and verified, especially by a veterinarian for things like vaccines. W
 
 3.2.	User Requirements
 ID	Description	MOSCOW
