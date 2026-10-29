@@ -439,12 +439,12 @@ IR3	The project team must use GitHub for document storage and version control, J
 4.2.1.	Specification 1
 •	Requirement ID: HW1
 •	Description: User device.
-•	Requirement: The system shall run on an iOS phone using the latest version of iOS. The phone shall be able to show iOS notifications on its lock screen for event reminders, and shall have enough storage for the app and the downloaded (offline) database so that recommendations and reminders can be used without an Internet connection.
+•	Requirement: The system shall run on an iOS phone using the latest version of iOS. The phone shall be able to show iOS notifications on its lock screen for event reminders, and shall have at least 500 MB of free storage for the app, the downloaded (offline) database, and the cat profile and calendar data stored on the device so that recommendations and reminders can be used without an Internet connection. The free storage shall include room to keep the previous version of the downloaded database while a database update of up to 50 MB (see NFR7) is being downloaded. iPhones currently sold by Apple start at 128 GB of storage or more, so this minimum is not expected to rule out any current device.
 
 4.2.2. Specification 2
 •	Requirement ID: HW2
 •	Description: Cloud database server.
-•	Requirement: The system shall use a cloud-hosted server to store the cloud database, which holds the user account information, cat profile information, the data used to generate recommendations, and to provide the latest version of the database for the app to download.
+•	Requirement: The system shall use a cloud-hosted server to store the cloud database, which holds the user account information, cat profile information, the data used to generate recommendations, and to provide the latest version of the database for the app to download.  The cloud-hosted server shall run the cloud database (PostgreSQL, see DB1) with at least 2 vCPUs, 4 GB of RAM, and 50 GB of SSD storage, which is enough for a medium-sized user base. The server’s storage shall be able to be increased as the number of users, cat profiles, and events grows, without replacing the database.
 
 4.2.3. Specification 3
 •	Requirement ID: HW3
@@ -604,12 +604,12 @@ Requirement: The UserAccount class shall include attributes for the userID, user
 4.6.2. Specification 2
 Requirement ID: CLASS 2
 Description: Cat Profile 
-Requirement: The CatProfile class shall include attributes for catID, name, [[date of birth, photo, breed, weight, vaccines, and vet_appointments (lists of the cat’s vaccines and vet appointments, each with a date)]], with methods for adding any details, deleting, and simply viewing the cat profiles.
+Requirement: The CatProfile class shall include attributes for catID, name, date of birth, photo, breed, weight, vaccines, and vet_appointments (lists of the cat’s vaccines and vet appointments, each with a date), with methods for adding any details, deleting, and simply viewing the cat profiles.
 
 4.6.3. Specification 3
 Requirement ID: CLASS 3
 Description: Cat-Care Recommendations
-Requirement: The Recommendation class shall include attributes for recommendationID, [[cat_id, recommendation text, creation date, database version, and associatedCat (the CatProfile object the recommendation was created for). Generating and refreshing recommendations is not specific to one recommendation, so it is handled by the recommendation module instead of by this class.]]
+Requirement: The Recommendation class shall include attributes for recommendationID, cat_id, recommendation text, creation date, database version, and associatedCat (the CatProfile object the recommendation was created for). Generating and refreshing recommendations is not specific to one recommendation, so it is handled by the recommendation module instead of by this class.
 
 4.6.4. Specification 4
 Requirement ID: CLASS 4
