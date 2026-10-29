@@ -502,17 +502,98 @@ The wireframes below show the app’s screens
 
 
 4.5.	Database (Required)
+
 4.5.1.	Specification 1
 Requirement ID: DB1
 Description: User Account and Cat Profile
 Requirement: The CATalog system shall use a PostgreSQL system to store and manage the user accounts along with their linked cat profiles. The system shall also protect passwords with salted hashes and support access to  the account both offline and online with cloud storage.
+
 4.5.2. Specification 2
 Requirement ID: DB2
 Description: Cat Care Information and Event Handling
 Requirement: The CATalog system shall store cat-care information, any personalized suggestions, and calendar events (this includes repeating events, the status of the event, and event details), while still supporting the ability for the user to access this through SQLite offline and then pushing the changes to the account immediately when the system is connected to the internet again.
+
 4.5.3. Entity Relationship Diagram (ERD)
- CATalog ERD
- ===========
+
+
+                              +------------------------+
+                              |     USER_ACCOUNTS      |
+                              +------------------------+
+                              | user_id (PK)           |
+                              | username               |
+                              | password_hash          |
+                              | email                  |
+                              | phone_number           |
+                              | two_factor_method      |
+                              | photo                  |
+                              | created_at             |
+                              +------------------------+
+                                           | 1
+                                           | N
+                              +------------------------+
+                              |      CAT_PROFILES      |
+                              +------------------------+
+                              | cat_id (PK)            |
+                              | user_id (FK)           |
+                              | name                   |
+                              | breed                  |
+                              | birth_date             |
+                              | weight                 |
+                              | photo                  |
+                              +------------------------+
+                                           | 1
+                                           |
+          +-----------------------+--------+-----------------+---------------------------+
+          | N                     | N                        | N                         | N
++-------------------+   +-------------------+   +-------------------------+   +--------------------+
+|      VACCINES     |   |  VET_APPOINTMENTS |   |     RECOMMENDATIONS     |   |     CAT_EVENTS     |
++-------------------+   +-------------------+   +-------------------------+   +--------------------+
+| vaccine_id (PK)   |   | vet_appt_id (PK)  |   | recommendation_id (PK)  |   | event_id (PK, FK)  |
+| cat_id (FK)       |   | cat_id (FK)       |   | cat_id (FK)             |   | cat_id (PK, FK)    |
+| vaccine_name      |   | vet_name          |   | template_id (FK)        |   | generated_at       |
+| duration          |   | date              |   | recommendation_text     |   | database_version   |
+| date              |   +-------------------+   | generated_at            |   +--------------------+
++-------------------+                           | database_version        |              | N
+                                                +-------------------------+              |
+                                                             | N                         | 1
+                                                             |                +--------------------+
+                                                             | 1              |       EVENTS       |
+                                          +----------------------------+      +--------------------+
+                                          |  CARE_GUIDANCE_TEMPLATES   |      | event_id (PK)      |
+                                          +----------------------------+      | event_name         |
+                                          | template_id (PK)           |      | event_type         |
+                                          | topic                      |      | description        |
+                                          | category                   |     1| date               |
+                                          | recommendation_template    |   +--| time               |
+                                          | breed_applicable           |   |  | is_recurring       |
+                                          | min_age_applicable         |   |  | frequency          |
+                                          | max_age_applicable         |   |  | marked_done        |
+                                          | min_weight_applicable      |   |  | custom_event       |
+                                          | max_weight_applicable      |   |  | suggested_event    |
+                                          +----------------------------+   |  | created_at         |
+                                                                           |  | database_version   |
+                                                                           |  +--------------------+
+                                                                           |             | 1
+                                          +--------------------------+     |             |
+                                          |    EVENT_SUGGESTIONS     |     |             | N
+                                          +--------------------------+     |  +--------------------+
+                                          | suggestion_id (PK)       |     |  |     REMINDERS      |
+                                          | event_id (FK)            |     |  +--------------------+
+                                          | breed                    | 1   |  | reminder_id (PK)   |
+                                          | min_age                  |-----+  | event_id (FK)      |
+                                          | max_age                  |        | is_enabled         |
+                                          | min_weight               |        | minutes_before     |
+                                          | max_weight               |        +--------------------+
+                                          | date_last_vet_appt       |
+                                          | vaccine_list             |
+                                          +--------------------------+
+
+Relationship note 1: CAT_EVENTS holds the event ids associated with cats (composite primary key made of event_id and cat_id), but not the actual event details, which are in the EVENTS table. CAT_EVENTS can be thought of as the individual instances of the event blueprints in EVENTS.
+
+Relationship note 2: One-to-many from EVENTS to CAT_EVENTS: multiple cats can have the same event, meaning one event in EVENTS can have its event_id present in multiple CAT_EVENTS cat + event combinations (same event_id, different cat_id).
+
+Relationship note 3: One-to-one from EVENT_SUGGESTIONS to EVENTS: each EVENT_SUGGESTIONS row ties back to one event blueprint in EVENTS (event_id points back to an event in the EVENTS table). If a cat’s profile information matches the EVENT_SUGGESTIONS information, the program gets the event in EVENTS with the matching event_id and adds a row to CAT_EVENTS with that cat’s cat_id and the event_id that was suggested.
+
  
 4.6.	Top-level Classes (Required)
 4.6.1. Specification 1
