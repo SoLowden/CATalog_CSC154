@@ -718,12 +718,12 @@ The following information can be configured by users:
 
 
 4.13.	Training (Optional)
-The CATalog application is designed to be intuitive and easy to use with minimal training requirements. To support end users, the following training resources will be provided:
+The CATalog application is designed to be intuitive and easy to use with minimal training requirements. To support end users, the following training resources will be provided in the app and are accesible offline:
 
-•	Online user documentation explaining account creation, profile management, event management, reminders, and recommendations.
+•	User documentation explaining account creation, profile management, event management, reminders, and recommendations.
 •	A quick-start guide that walks new users through creating an account and adding their first cat profile.
 •	Instructional video tutorials demonstrating common tasks such as creating events, enabling reminders, updating cat information, and viewing recommendations.
-In-app guidance and user-friendly interface design to assist users when navigating application features.
+•	User-friendly user interface design to assist users when navigating application features easily.
 •	Frequently Asked Questions (FAQ) documentation addressing common user questions and troubleshooting issues.
 
 5.	Appendixes (Optional)
