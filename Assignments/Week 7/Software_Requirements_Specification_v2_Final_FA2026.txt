@@ -674,13 +674,16 @@ Requirement: The system shall allow the user to view current and past recommenda
 4.9.	Internal Interfaces (Optional)
 Requirement ID: INT1
 Description: Cat profile to recommendation module.
-Requirement: The recommendation module shall read the selected cat’s profile data (name, age, breed, weight, and health information) from the Cat Profile database table and check it against the Care Guidance Templates database table to generate personalized care recommendations and suggested events for that cat.
+Requirement: The recommendation module shall read the selected cat’s profile data (name, age, breed, weight, vaccine and vet appointment lists) from a CatProfile object generated from the CAT_PROFILES database table using ORM and check it against the RECOMMENDATIONS database table to choose care recommendations for that cat, as well as checking it against the EVENT_SUGGESTIONS database table to generate suggested events for that cat.
+
 Requirement ID: INT2
 Description: Recommendation module to calendar module.
-Requirement: When a user chooses to add a suggested care event from a recommendation, the recommendation module shall pass the event details to the calendar module, which shall save the event to the Care Events table which is used to popular the calendar the user sees in the app.
+Requirement: When a user chooses to add a suggested event, the recommendation module shall pass the Event object to the calendar module, which shall create a CalendarEvent object representing the event and save it to the appropriate CalendarDay object’s events list. ORM is used to update the relational database’s CAT_EVENTS table with the cat_id and event_id for the suggested event which was added.
+
 Requirement ID: INT3
 Description: Calendar module to notification module.
-Requirement: The notification module shall read upcoming events and the user’s notification settings (whether reminders are enabled and how long before an event a reminder is sent) from the Care Events database table and send reminders at the times the user selected via the iOS notifications API.
+Requirement: Each day the notification module shall view the Calendar object, look at its days attribute, and find the CalendarDay object for the current day in that list. Then the notification module will check the events attribute of the CalendarDay object to see what CalendarEvents objects are there, and then it will check the associatedReminder attribute of each CalendarEvent to see if it has a reminder and if so it will check that Reminder object for how long before the event the reminder should be sent. At the specified time before the event, the notification module will interface with the iOS notifications API to send a reminder to the user’s iPhone lock screen as an iOS notification from the app.
+
 4.10.	External Interfaces (Optional)
 Requirement ID: EXT1
 Description: Apple iOS notification system.
