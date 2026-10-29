@@ -518,30 +518,40 @@ Requirement: The CATalog system shall store cat-care information, any personaliz
 4.6.1. Specification 1
 Requirement ID: CLASS 1
 Description: User Account 
-Requirement: The UserAccount class shall include attributes for the userID, username, password hash, email, phone number, and a two-factor authentication, with methods for creating accounts, logging in, using the same two-factor authentication, and managing account details. 
+Requirement: The UserAccount class shall include attributes for the userID, username, password hash, email, phone number, [[photo, account creation date, and]] a two-factor authentication, with methods for creating accounts, logging in, using the same two-factor authentication, and managing account details. 
 
 4.6.2. Specification 2
 Requirement ID: CLASS 2
 Description: Cat Profile 
-Requirement: The CatProfile class shall include attributes for catID, name, age, breed, weight, and health information, with methods for adding any details, deleting, and simply viewing the cat profiles.
+Requirement: The CatProfile class shall include attributes for catID, name, [[date of birth, photo, breed, weight, vaccines, and vet_appointments (lists of the cat’s vaccines and vet appointments, each with a date)]], with methods for adding any details, deleting, and simply viewing the cat profiles.
 
 4.6.3. Specification 3
 Requirement ID: CLASS 3
 Description: Cat-Care Recommendations
-Requirement: The Recommendation class shall include attributes for recommendationID, recommendation text, creation date, and database version, with methods for generating personalized cat-care recommendations, and staying up-to-date with any changes made.
+Requirement: The Recommendation class shall include attributes for recommendationID, [[cat_id, recommendation text, creation date, database version, and associatedCat (the CatProfile object the recommendation was created for). Generating and refreshing recommendations is not specific to one recommendation, so it is handled by the recommendation module instead of by this class.]]
 
 4.6.4. Specification 4
 Requirement ID: CLASS 4
-Description: Calendar Event
-Requirement: The CalendarEvent class shall include attributes for eventID, event name, description, event date and time, recurring frequency (if it is recurring), and completion status, with methods for adding, editing, deleting, and marking events as completed.
+Description: Calendar
+Requirement: The Calendar class shall include attributes for days (a list of all the CalendarDay objects associated with the Calendar) and startMonth (the month the user created their CATalog account), with methods for adding events (addEvent()) and deleting events (deleteEvent()). An instance of the Calendar class represents the whole calendar window, not specific events.
 
 4.6.5. Specification 5
 Requirement ID: CLASS 5
-Description: Reminder and Notification
-Requirement: The Reminder class shall include attributes for reminderID, enabled status, and the amount of time before an event to send a reminder, with methods for setting reminders, disabling reminders, and sending notifications to users successfully.
+Description: Calendar Day
+Requirement: The CalendarDay class shall include attributes for date, events (a list of the CalendarEvent objects representing the events on the day represented by the CalendarDay object), and associatedCalendar (the Calendar object that the CalendarDay is associated with). An instance of the CalendarDay class represents a day on the calendar, which contains events.
 
 4.6.6. Specification 6
 Requirement ID: CLASS 6
+Description: Calendar Event
+Requirement: The CalendarEvent class shall include attributes for eventID, event name, description, event [[date, event time, event type (a general vet appointment, a vaccine event, or another type of event), recurring frequency (if it is recurring), completion status, whether it is a suggested event (isSuggestedEvent), the Calendar it is associated with (associatedCalendar), and the Reminder object associated with it (associatedReminder), with methods for editing events and marking events as completed. Adding and deleting events is handled by the Calendar class.]]
+
+4.6.7. Specification 7
+Requirement ID: CLASS 7
+Description: Reminder and Notification
+Requirement: The Reminder class shall include attributes for reminderID, enabled status, and the amount of time before an event to send a reminder, with methods for setting reminders, disabling reminders, and sending notifications to users successfully.
+
+4.6.8. Specification 8
+Requirement ID: CLASS 8
 Description: Database Synchronization
 Requirement: The DatabaseSync class shall include attributes for cloud database version, local database version, and download status, with methods for checking for updates, downloading updates, completing synchronization, and keeping the previous database version.
 
