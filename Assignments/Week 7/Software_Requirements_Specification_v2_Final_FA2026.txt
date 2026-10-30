@@ -413,9 +413,9 @@ FR1	The system must have access to an online database of cat care information wh
 FR2	The system must allow a new user to create an account by providing a username, password, email address, and phone number, and by selecting a two-factor authentication (2FA) method (phone number or email).	M
 FR3	The system must allow a registered user to log in securely with their username and password.	M
 FR4	The system must require two-factor authentication (2FA) using the user’s chosen method (phone number or email) on the user’s first login after creating an account, on a new device, and when the user has not completed 2FA in the last 30 days, and must deny access if the verification code entered is incorrect.	M
-FR5	The system must allow users to create, view, edit, and delete a profile for each of their cats (name, age, breed, weight).	S
+FR5	The system must allow users to create, view, edit, and delete a profile for each of their cats (name, age, breed, weight).	M
 FR6	The system must allow users to record and view a cat's health information, such as vaccinations, medications, and vet visits.	M
-FR7	The system should send reminders to users for upcoming cat care events when the user turns on this feature.	M
+FR7	The system must send reminders to users for upcoming cat care events when the user turns on this feature.	M
 
 FR8	The system must download the latest version of the online database for offline use whenever connected to the Internet and a new database version is available.	M
 FR9	The system must allow users to add events to their calendar, either by accepting the events the app suggests or by entering their own custom events.	M
