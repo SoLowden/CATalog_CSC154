@@ -639,7 +639,7 @@ Requirement: The UserAccount class shall include attributes for the userID, user
 4.6.2. Specification 2
 Requirement ID: CLASS 2
 Description: Cat Profile 
-Requirement: The CatProfile class shall include attributes for catID, name, date of birth, photo, breed, weight, vaccines, and vet_appointments (lists of the cat’s vaccines and vet appointments, each with a date), with methods for adding any details, deleting, and simply viewing the cat profiles.
+Requirement: The CatProfile class shall include attributes for catID, name, date of birth, photo, breed, weight, vaccines, and vet_appointments (lists of the cat’s vaccines and vet appointments, each with a date), with methods for adding any details, deleting, simply viewing the cat profiles, and generating recommendations with the generate_recommendations() method.
 
 4.6.3. Specification 3
 Requirement ID: CLASS 3
