@@ -288,15 +288,22 @@ Use Case ID	UC6
 Use Case Name	Manage cat profiles
 Actor(s)	Registered user
 Precondition	User is logged in
-Main Flow	1.	User opens the Profiles screen
-2.	System displays a list of the user’s cats
-3.	User selects a profile management option (Add Cat, Update Cat Information, or Remove Cat).
-4.	User completes the selected action.
-5.	System saves the changes and updates the list of cat profiles.
-Alternate Flow(s)	A1. Add a cat: After step 3, the user selects “add cat” and continues with UC4 beginning at step 2
-A2. Update a cat: After step 3, the user selects an existing cat profile and chooses “Update Cat Information.”  The flow continues with UC4
-A3. Remove a cat: After step 3, the user selects an existing cat profile and chooses “Remove Cat.”  The system asks the user to confirm the deletion.  If confirmed, the system deletes the cat profile and updates the cat profiles list.
-Postcondition	The Profiles screen reflects the user’s additions, updates, or deletions to cat profiles.
+Main Flow	1. User opens the Profiles screen.
+2. System displays a list of the user's cat profiles.
+3. User selects a profile management option (Add Cat, Update Cat Information, or Delete Cat(s)).
+4. If deleting cats, the user selects one or more cat profiles using checkboxes.
+5. User clicks Delete Cat(s).
+6. System displays the Confirm Delete Cat(s) screen showing the selected cat profile(s).
+7. User reviews the selected cat profile(s) and clicks Delete Cat(s) to confirm.
+8. System permanently deletes the selected cat profile(s) and associated data.
+9. System updates and displays the revised list of cat profiles.
+Alternate Flow(s)	A1. Add a Cat: After step 3, the user selects Add Cat and continues with UC4 beginning at step 2.
+
+A2. Update a Cat: After step 3, the user selects an existing cat profile and chooses Update Cat Information. The flow continues with UC4.
+
+A3. Delete Cat(s): After step 3, the user selects one or more cat profiles using checkboxes and clicks Delete Cat(s). The system displays the Confirm Delete Cat(s) screen. If the user confirms by clicking Delete Cat(s), the system deletes the selected cat profile(s) and updates the cat profile list. If the user cancels or navigates back, no cat profiles are deleted and the user is returned to the Profiles screen.
+
+Postcondition: The Profiles screen reflects the user's additions, updates, or deletions to cat profiles. Deleted cat profiles and associated application data are permanently removed.
 
 Use Case ID	UC7
 Use Case Name	Manage event reminders
