@@ -528,25 +528,25 @@ When a network connection is available, changes made to the local database shall
 •	Requirement: The app shall send event reminders through the iOS Notifications API so they appear on the phone’s lock screen at the time (number of minutes before the event) that the user chose.
 
 
-4.5.	Database (Required)
+4.5.	Database 
 
 4.5.1.	Specification 1
 Requirement ID: DB1
 Description: User Account and Cat Profile Storage
-Requirement: The CATalog system shall use a PostgreSQL database in the cloud and a SQLite database on the user's device to store and manage user accounts and their associated cat profiles. User passwords shall be protected using salted password hashes.
+Requirement: The CATalog system shall use a PostgreSQL database in the cloud and a SQLite database on the user's device to store and manage user accounts and their associated cat profiles. User's account information shall be protected using salted password hashes, and are stored in both databases.
 
-All user account and cat profile information shall be represented as application objects. ORM technology shall be used to map user account and cat profile objects to their corresponding database records in both PostgreSQL and SQLite databases. Database records retrieved from storage shall be translated into application objects when used by the application. Changes made to user account or cat profile objects shall automatically update the corresponding database records.
+All user account and cat profile information shall be represented as application objects. ORM technology shall be used to map user account and cat profile objects to their corresponding database records in both PostgreSQL and SQLite databases. Database records retrieved from storage shall be translated into application objects when used by the application. Changes made to user account or cat profile objects shall automatically update the corresponding database records using the ORM.
 
-The system shall support both online and offline access. When the device reconnects to the Internet, changes made to local account and profile data shall be synchronized with the cloud database.
+The system shall support both online and offline access. Changes made to the local account and profile data shall be stored in SQLite and sent to PostgreSQL when the device connects to the internet again, completing the synchronization of data versions.
 
 4.5.2. Specification 2
 Requirement ID: DB2
 Description: Cat Care Information, Recommendations, and Event Handling
-Requirement: The CATalog system shall store cat-care information, personalized recommendations, calendar events, recurring event information, event status data, reminders, and event details in both the cloud PostgreSQL database and the local SQLite database.
+Requirement: The CATalog system shall store cat-care information, recommendations, calendar events, recurring event information, event status data, reminders, and event details in both the cloud PostgreSQL database and the local SQLite database.
 
-All cat-care, recommendation, event, reminder, and related data shall be represented as objects within the application. ORM technology shall be used to translate these objects into database records for storage and retrieval. Records retrieved from the database shall be converted into application objects before being processed by the application. Any modifications made to application objects shall automatically update the corresponding records in the database.
+All cat-care, recommendation, event, reminder, and related data shall be represented as objects within the application. ORM technology shall be used to translate these objects into database records for storage and retrieval. Records retrieved from the database shall be converted into application objects before being processed by the application. Any modifications made to application objects shall automatically update the corresponding records in the database through ORM.
 
-While offline, users shall be able to create, view, update, and manage cat-care information and events using the local SQLite database. When Internet connectivity is restored, the system shall synchronize locally modified records with the cloud database and download any cloud updates to ensure both databases remain consistent.
+While offline, users shall be able to create, view, update, and manage cat-care information and events using the local SQLite database. When Internet connectivity is restored, the system shall synchronize locally modified records to PostgreSQL and download any cloud updates to SQLite to ensure both databases remain consistent. With synchronization, the system shall use encrypted HTTPS connections that are secured through TLS in order to keep data protected during this process. Then, the request to sync shall be authenticated and verify that the users are authorized to access and manage the uploads that are being synchronized using this multiple layered defense.
 
 4.5.3. Entity Relationship Diagram (ERD)
 
