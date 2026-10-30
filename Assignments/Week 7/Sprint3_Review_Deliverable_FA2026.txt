@@ -25,8 +25,75 @@ Explanation:
 _________________________________________________________________________
 
 •	Work Completed in Sprint 3
-<List the backlog items and tasks completed during Sprint 3.>
-| Backlog Item | Task Description | Status | Team Member |
+Add basic info to week 7 deliverables | fill out basic information in assignments | not started | Dani Joseph
+
+SRS V2 Final Version| final review of SRS VS final version | not stated | Sophia Lowden 
+
+Sprint 3 Review Deliverables | final review of sprint 3 review deliverable  | not stated | Sophia Lowden 
+
+Sprint 3 Goal Review | fill out sprint 3 goal review section | not stated | Joanna Scott 
+
+Work Completed in Sprint 3 | list backlog and task completed during sprint 3 | not stated | Mariah Wilkins 
+
+Project Board Update | insert screenshots of finished task in project board | not stated | Itza Arrassaenz 
+
+Remove select a concem from list | remove references of getting recommendations via select question/concern | not stated | Dani Joseph
+
+New view/edit cat info flow | update use case UC6 | not stated | Dani Joseph
+
+Revise recommendation creation method - database and top level classes |Simplifying and clarifying how textual recommendations are generated.  | not stated | Itza Arrassaenz
+
+Removed “required” title text | Remove required in 4.1-4.8 | not stated | Dani Joseph
+
+Add database specification - table updates when mark event done | add database specification in 4.5| not stated | Dani Joseph
+
+Fix revision and review history in SRS V2 |add to review and revision history  of SRS V1| not stated |Joanna Scott 
+
+Correct functional/user requirement priority inconsistencies| Add correction for FR5 priority inconsistencies| not stated | Itza Arrassaenz 
+
+Architecture revision - teacher feedback | Revise section 4.9| not stated |Mariah Wilkins 
+
+Database revision - teacher feedback | Clarify what data is stored locally vs cloud in section 4.5| not stated | Itza Arrassaenz 
+
+Data flow and states revision - teacher feedback | In section 4.7 describe system state and transitions| not stated | Mariah Wilkins 
+
+Reports revision - teacher feedback | Define report contents, generation conditions, formats, and how historical information is displayed in section 4.8 | not stated | Joanna Scott 
+Week 7 Weekly Progress Status Report | fill out week 7 weekly progress report | in progress| Sophia Lowden
+ 
+Work Not Completed | write up and screen shot all tasks not complete in sprint 3| in progressAsh Cowne
+
+Add UI mockups to SRS V2 Final Version Word document |Add mockups to SRS V2 Final version | In Review| Dani Joseph 
+
+Add help page | Add help page UI mockups and update UI mockups| In Review| Dani Joseph
+
+Notification wireframe | Create UI wireframe showing examples of notifications on lock screens| In Review| Dani Joseph
+
+Add disclaimer to ui mockups | A disclaimer on the create scout page and login pages| In Review| Dani Joseph
+
+Revise section 4.9 Internal Interfaces | Revise section 4.9| In Review| Dani Joseph
+
+Add vaccine and vet appts database tables | Revise section 4.5.3 database ERD| In Review| Joanna Scott 
+
+Revise top level classes | Revise top level classes in section 4.6| In Review| Ash Cowne
+
+New delete cat profile flow | Update section 2.3 UC6| In Review| Joanna Scott 
+
+Revise Architecture - ORM | Revise sections 4.4.2 and 4.5 | In Review | Joanna Scott 
+
+
+Revise event suggestions - database | We are simplifying and clarifying how suggested events are generated.
+| In Review|  Ash Cowne
+
+Add mention of TOS and Privacy Policy | Add assumption dependencies in section 2.4| In Review| Mariah Wilkins 
+
+Hardware revision | Add minimum storage and sever hardware specification in section 4.2 | In Review| Ash Cowne
+
+Add disclaimer | Add business requirement in section 3.1| In Review| Mariah Wilkins 
+
+Add use case: add suggested event | In section 2.3 add a use case for adding suggested events to the calendar.| In Review| Mariah Wilkins 
+
+Fix inconsistencies in SRS: new database interrupted sync protocol | In section 3.4, NFR8 and 2.3, UC8 fixe inconsistencies in what happens in case download is interrupted. | In Review| Mariah Wilkins 
+
 
 
 
