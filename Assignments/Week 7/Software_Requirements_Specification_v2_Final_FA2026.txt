@@ -514,8 +514,12 @@ The wireframes below show the app’s screens
 
 4.4.2.	Specification 2
 •	Requirement ID: ARCH2
-•	Description: Cloud database and offline database.
-•	Requirement: The cloud database shall store the recommendation data and the user’s encrypted account and cat profile information. The app shall keep a downloaded copy (the offline database) so users can get recommendations offline. When connected to the Internet, the app shall use the latest cloud database and update the offline copy. An Internet connection is needed for the first download and for updates.
+•	Description: Cloud database, offline database, and data synchronization.
+•	Requirement: The CATalog system shall maintain both a cloud database and a local offline database. The cloud database shall store recommendation data and the user's encrypted account, cat profile, event, reminder, and cat-care information. The application shall maintain a synchronized local database to support offline operation and allow users to access application features without an active Internet connection.
+
+All application data shall be represented as objects within the application layer. Object Relational Mapping (ORM) tools shall be used to translate application objects into relational database records for storage and retrieval. When objects are modified, the corresponding database records shall be updated automatically through the ORM layer.
+
+When a network connection is available, changes made to the local database shall be synchronized to the cloud database, and updates from the cloud database shall be downloaded and applied to the local database. The local database shall continue to provide data access when connectivity is unavailable. An Internet connection is required for initial database synchronization and for subsequent synchronization updates.
 
 4.4.3.	Specification 3
 •	Requirement ID: ARCH3
@@ -527,13 +531,21 @@ The wireframes below show the app’s screens
 
 4.5.1.	Specification 1
 Requirement ID: DB1
-Description: User Account and Cat Profile
-Requirement: The CATalog system shall use a PostgreSQL system to store and manage the user accounts along with their linked cat profiles. The system shall also protect passwords with salted hashes and support access to  the account both offline and online with cloud storage.
+Description: User Account and Cat Profile Storage
+Requirement: The CATalog system shall use a PostgreSQL database in the cloud and a SQLite database on the user's device to store and manage user accounts and their associated cat profiles. User passwords shall be protected using salted password hashes.
+
+All user account and cat profile information shall be represented as application objects. ORM technology shall be used to map user account and cat profile objects to their corresponding database records in both PostgreSQL and SQLite databases. Database records retrieved from storage shall be translated into application objects when used by the application. Changes made to user account or cat profile objects shall automatically update the corresponding database records.
+
+The system shall support both online and offline access. When the device reconnects to the Internet, changes made to local account and profile data shall be synchronized with the cloud database.
 
 4.5.2. Specification 2
 Requirement ID: DB2
-Description: Cat Care Information and Event Handling
-Requirement: The CATalog system shall store cat-care information, any personalized suggestions, and calendar events (this includes repeating events, the status of the event, and event details), while still supporting the ability for the user to access this through SQLite offline and then pushing the changes to the account immediately when the system is connected to the internet again.
+Description: Cat Care Information, Recommendations, and Event Handling
+Requirement: The CATalog system shall store cat-care information, personalized recommendations, calendar events, recurring event information, event status data, reminders, and event details in both the cloud PostgreSQL database and the local SQLite database.
+
+All cat-care, recommendation, event, reminder, and related data shall be represented as objects within the application. ORM technology shall be used to translate these objects into database records for storage and retrieval. Records retrieved from the database shall be converted into application objects before being processed by the application. Any modifications made to application objects shall automatically update the corresponding records in the database.
+
+While offline, users shall be able to create, view, update, and manage cat-care information and events using the local SQLite database. When Internet connectivity is restored, the system shall synchronize locally modified records with the cloud database and download any cloud updates to ensure both databases remain consistent.
 
 4.5.3. Entity Relationship Diagram (ERD)
 
