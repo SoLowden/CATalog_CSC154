@@ -26,10 +26,12 @@ Revisions
 Version	Primary
 Author(s)	Description of Version	Date Completed
 2.0	Entire team	Initial draft version	10/25/26
+2.0     Joanna Scott				10/30/26
 			
  Review History
 Reviewer	Version Reviewed	Date
-Sophia Lowden	2.0	10/25/26
+Sophia Lowden	2.0			10/25/26
+Joanna Scott    2.0     		10/30/26
 		
  
 
@@ -696,15 +698,108 @@ Requirement: The CATalog system shall allow the signed-in user to create and sav
 
 Requirement ID: Report1
 
-Description: Cat history report.
-Requirement: The system shall generate the information inside the cat profile when any of the details get updated.
+Description: Cat Information Report 
+Requirement: The system shall generate and display the cat information report whenever a user views or updates a cat profile.
+
+Report Contents: 
+* Cat name 
+* Date of birth/age
+* Breed 
+* Weight
+* Medical Conditions
+* Dietary information 
+* Vaccination history 
+* Veterinary appointment history
+* Other profile information entered by the user
+
+General Conditions: 
+
+* Generated when the user selects View/Update Cat Profile option from the Cat Profiles page.
+* Refreshed immediately after any cat profile information is modified and saved. 
+
+Display Format:
+
+* Displayed within the application's View/Update Cat Information page. 
+* Presented as a structured profile view containing current cat information and associated medical history records. 
+* No separate downloadable file is generated. 
+
+Historical Information Display:
+
+* Vaccination history and veterinary appointment history shall remain accessibly and be displayed in chronological order.
+
+* Historical medical records shall not be overwritten when profile information is updated. 
 
 4.8.2. Specification 2:
 
 Requirement ID: Report2
-Description: Cat recommendation reports.
-Requirement: The system shall allow the user to view current and past recommendations for the selected cat profile, as well as any changes made for the recommendations.
 
+Description: Cat Recommendation Report
+
+Requirement: The system shall allow the user to view current recommendations and suggested events for the selected cat profile.
+
+Report Contents:
+
+* Current care recommendations generated from cat profile information
+* Suggested events generated for the cat
+* Event descriptions
+* Event dates and times, when applicable
+
+Generation Conditions:
+
+* Generated when the user opens the Recommendations page ("Care for Your Cat").
+
+* Regenerated whenever relevant cat profile information is modified.
+
+Display Format:
+
+* Displayed as textual recommendations and a list of suggested events within the     Recommendations page.
+
+* No separate downloadable file is generated.
+
+Historical Information Display:
+
+* Previous textual recommendations shall be replaced when profile changes result in new recommendations because older recommendations may no longer apply to the cat's current condition.
+
+* Suggested events shall remain visible until the user either:
+	* Accepts the event and adds it to the calendar, or
+	* Rejects the event suggestion.
+
+
+4.8.3 Specification 3
+
+Requirement ID: Report3
+
+Description: Calendar Report
+
+Requirement: The system shall allow users to view current and historical calendar events associated with their cats.
+
+Report Contents:
+
+* Scheduled events
+* Completed events
+* Event titles
+* Event dates and times
+* Event completion status
+* Event details
+
+Generation Conditions:
+
+* Generated when the user navigates to the Calendar page.
+* Updated whenever calendar events are added, modified, completed, or removed.
+
+Display Format:
+
+* Presented as an interactive calendar view.
+* The current month shall be displayed by default.
+* Users may select a day to view event details and completion status.
+* Completed events shall display a completion indicator (checkbox).
+
+Historical Information Display:
+
+* Users shall be able to scroll backward through calendar months to the month in which their account was first created.
+* Historical events shall remain viewable and retain their completion status.
+* Users shall be able to scroll forward and view planned events up to three years beyond the current month.
+* Event history shall remain available unless deleted by the user.
 
 4.9.	Internal Interfaces (Optional)
 Requirement ID: INT1
