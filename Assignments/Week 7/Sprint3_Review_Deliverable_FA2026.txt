@@ -1,10 +1,10 @@
 CSC154 Group Project 
 Sprint 3 Review Deliverable 
 
-Project Name:
-Team Number:
-Project Manager:
-Team Members:
+Project Name: CATalog
+Team Number: 4
+Project Manager: Sophia Lowden
+Team Members: 
 Sprint 3 Dates:
 
 
@@ -31,7 +31,7 @@ SRS V2 Final Version| final review of SRS VS final version | not stated | Sophia
 
 Sprint 3 Review Deliverables | final review of sprint 3 review deliverable  | not stated | Sophia Lowden 
 
-Sprint 3 Goal Review | fill out sprint 3 goal review section | not stated | Joanna Scott 
+Sprint 3 Goal Review | fill out sprint 3 goal review section | completed | Joanna Scott 
 
 Work Completed in Sprint 3 | list backlog and task completed during sprint 3 | not stated | Mariah Wilkins 
 
@@ -47,7 +47,7 @@ Removed “required” title text | Remove required in 4.1-4.8 | not stated | Da
 
 Add database specification - table updates when mark event done | add database specification in 4.5| not stated | Dani Joseph
 
-Fix revision and review history in SRS V2 |add to review and revision history  of SRS V1| not stated |Joanna Scott 
+Fix revision and review history in SRS V2 |add to review and revision history  of SRS V1| completed |Joanna Scott 
 
 Correct functional/user requirement priority inconsistencies| Add correction for FR5 priority inconsistencies| not stated | Itza Arrassaenz 
 
@@ -72,13 +72,13 @@ Add disclaimer to ui mockups | A disclaimer on the create scout page and login p
 
 Revise section 4.9 Internal Interfaces | Revise section 4.9| In Review| Dani Joseph
 
-Add vaccine and vet appts database tables | Revise section 4.5.3 database ERD| In Review| Joanna Scott 
+Add vaccine and vet appts database tables | Revise section 4.5.3 database ERD| completed | Joanna Scott 
 
 Revise top level classes | Revise top level classes in section 4.6| In Review| Ash Cowne
 
-New delete cat profile flow | Update section 2.3 UC6| In Review| Joanna Scott 
+New delete cat profile flow | Update section 2.3 UC6| completedv| Joanna Scott 
 
-Revise Architecture - ORM | Revise sections 4.4.2 and 4.5 | In Review | Joanna Scott 
+Revise Architecture - ORM | Revise sections 4.4.2 and 4.5 | completed | Joanna Scott 
 
 
 Revise event suggestions - database | We are simplifying and clarifying how suggested events are generated.
