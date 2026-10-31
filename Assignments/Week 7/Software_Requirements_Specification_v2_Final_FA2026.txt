@@ -712,7 +712,7 @@ Report Contents:
 * Veterinary appointment history
 * Other profile information entered by the user
 
-General Conditions: 
+Generation Conditions: 
 
 * Generated when the user selects View/Update Cat Profile option from the Cat Profiles page.
 * Refreshed immediately after any cat profile information is modified and saved. 
@@ -725,7 +725,7 @@ Display Format:
 
 Historical Information Display:
 
-* Vaccination history and veterinary appointment history shall remain accessibly and be displayed in chronological order.
+* Vaccination history and veterinary appointment history shall remain accessible and be displayed in chronological order.
 
 * Historical medical records shall not be overwritten when profile information is updated. 
 
