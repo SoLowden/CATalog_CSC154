@@ -24,11 +24,17 @@ Version	Primary
 Author(s)	Description of Version	Date Completed
 1.0	Entire team	Initial draft version	10/13/2026
 1.1	Sophia Lowden, Mariah Wilkins	Revised draft version	10/13/2026
+1.2     Joanna Scott, Itza Arrassaenz   Revised 10/30/2026
  
 
 Review History
 Reviewer	Version Reviewed	Date
-Sophia Lowden, Mariah Wilkins	1.0	10/13/2026
+
+Sophia Lowden, 
+Mariah Wilkins	     1.0	       10/13/2026
+
+Joanna Scott,
+Itza Arrassaenz      1.2               10/30/2026
 		
  
 

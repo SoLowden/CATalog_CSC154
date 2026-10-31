@@ -226,11 +226,11 @@ Use Case Name	User Login
 Actor(s)	Registered User
 Precondition	User has an active account, and the app is open to the login screen
 Main Flow	1.	 User enters their username and password.
-2.	 System verifies the credentials.
-3.	 System grants the user access to their account.
-Alternate Flow(s)	        A1. Two-factor authentication required (first login after account creation, a new device, or no 2FA performed in the last 30 days): after step 2, the system sends a verification code by the user's chosen 2FA method (phone number or email). The user enters the code, and if it is correct the flow continues at step 3. If it is incorrect, access is denied.
-       A2. Invalid credentials: the system displays an error message and the user re-enters their username and password.
-       A3. User does not have an account: the user selects "New here? Create account"
+		2.	 System verifies the credentials.
+		3.	 System grants the user access to their account.
+Alternate Flow(s) A1. Two-factor authentication required (first login after account creation, a new device, or no 2FA 					performed in the last 30 days): after step 2, the system sends a verification code by the user's chosen 2FA 				method (phone number or email). The user enters the code, and if it is correct the flow continues at step 				3. If it is incorrect, access is denied.
+       		A2. Invalid credentials: the system displays an error message and the user re-enters their username and 				password.
+       		A3. User does not have an account: the user selects "New here? Create account"
 Postcondition	User is authenticated and has access to their account.
 
 Use Case ID	UC2
@@ -289,19 +289,19 @@ Use Case Name	Manage cat profiles
 Actor(s)	Registered user
 Precondition	User is logged in
 Main Flow	1. User opens the Profiles screen.
-2. System displays a list of the user's cat profiles.
-3. User selects a profile management option (Add Cat, Update Cat Information, or Delete Cat(s)).
-4. If deleting cats, the user selects one or more cat profiles using checkboxes.
-5. User clicks Delete Cat(s).
-6. System displays the Confirm Delete Cat(s) screen showing the selected cat profile(s).
-7. User reviews the selected cat profile(s) and clicks Delete Cat(s) to confirm.
-8. System permanently deletes the selected cat profile(s) and associated data.
-9. System updates and displays the revised list of cat profiles.
-Alternate Flow(s)	A1. Add a Cat: After step 3, the user selects Add Cat and continues with UC4 beginning at step 2.
+		2. System displays a list of the user's cat profiles.
+		3. User selects a profile management option (Add Cat, Update Cat Information, or Delete Cat(s)).
+		4. If deleting cats, the user selects one or more cat profiles using checkboxes.
+		5. User clicks Delete Cat(s).
+		6. System displays the Confirm Delete Cat(s) screen showing the selected cat profile(s).
+		7. User reviews the selected cat profile(s) and clicks Delete Cat(s) to confirm.
+		8. System permanently deletes the selected cat profile(s) and associated data.
+		9. System updates and displays the revised list of cat profiles.
+Alternate Flow(s) A1. Add a Cat: After step 3, the user selects Add Cat and continues with UC4 beginning at step 2.
 
-A2. Update a Cat: After step 3, the user selects an existing cat profile and chooses Update Cat Information. The flow continues with UC4.
+		  A2. Update a Cat: After step 3, the user selects an existing cat profile and chooses Update Cat Information. The 			  flow continues with UC4.
 
-A3. Delete Cat(s): After step 3, the user selects one or more cat profiles using checkboxes and clicks Delete Cat(s). The system displays the Confirm Delete Cat(s) screen. If the user confirms by clicking Delete Cat(s), the system deletes the selected cat profile(s) and updates the cat profile list. If the user cancels or navigates back, no cat profiles are deleted and the user is returned to the Profiles screen.
+		  A3. Delete Cat(s): After step 3, the user selects one or more cat profiles using checkboxes and clicks Delete 			  Cat(s). The system displays the Confirm Delete Cat(s) screen. If the user confirms by clicking Delete Cat(s), the 			  system deletes the selected cat profile(s) and updates the cat profile list. If the user cancels or navigates back, 			  no cat profiles are deleted and the user is returned to the Profiles screen.
 
 Postcondition: The Profiles screen reflects the user's additions, updates, or deletions to cat profiles. Deleted cat profiles and associated application data are permanently removed.
 
@@ -623,11 +623,11 @@ While offline, users shall be able to create, view, update, and manage cat-care 
                                           | vaccine_list             |
                                           +--------------------------+
 
-Relationship note 1: CAT_EVENTS holds the event ids associated with cats (composite primary key made of event_id and cat_id), but not the actual event details, which are in the EVENTS table. CAT_EVENTS can be thought of as the individual instances of the event blueprints in EVENTS.
+The application maintains two synchronized copies of its data: a local database stored on the user's device and a cloud database hosted on remote servers. All user-generated data, including cat profiles, cat events, health records, and application settings, are stored locally to ensure the application remains functional when an internet connection is unavailable. The same data is also stored in the cloud to support backup, synchronization across devices, and long-term data persistence.
 
-Relationship note 2: One-to-many from EVENTS to CAT_EVENTS: multiple cats can have the same event, meaning one event in EVENTS can have its event_id present in multiple CAT_EVENTS cat + event combinations (same event_id, different cat_id).
+When the application is offline, all additions, modifications, and deletions are recorded in the local database. Once an internet connection becomes available, the application automatically uploads any pending local changes to the cloud database. Likewise, the application downloads updates made in the cloud database. Cloud-originated updates are expected to occur primarily in the RECOMMENDATIONS and EVENT_SUGGESTIONS tables because these tables contain recommendation content generated and maintained independently of user-entered data.
 
-Relationship note 3: One-to-one from EVENT_SUGGESTIONS to EVENTS: each EVENT_SUGGESTIONS row ties back to one event blueprint in EVENTS (event_id points back to an event in the EVENTS table). If a cat’s profile information matches the EVENT_SUGGESTIONS information, the program gets the event in EVENTS with the matching event_id and adds a row to CAT_EVENTS with that cat’s cat_id and the event_id that was suggested.
+Database synchronization is performed only when a secure network connection is available. All data transmitted between the local and cloud databases is protected using encrypted communication protocols such as Transport Layer Security (TLS) to prevent unauthorized interception or modification during transmission. Authentication and access controls are used to ensure that only authorized application instances can read from or write to the cloud database. Synchronization transactions are validated before being applied to maintain data integrity and consistency between the local and cloud copies of the database.
 
  
 4.6.	Top-level Classes (Required)
