@@ -329,8 +329,8 @@ Main Flow	1.	User opens the app without an internet connection.
 3.	User uses the app’s features, such as requesting recommendations and viewing calendar events.
 4.	System generates recommendations from the downloaded database and sends reminders for events the user has set.
 Alternate Flow(s)	A1. Connected to the internet: the system checks for a newer version of the database, downloads the updates, and updates the downloaded database.
-A2. A2. Interrupted download: if the download cannot be completed, the system keeps the part it has downloaded but does not use it, and completes the download when the Internet is available again.
-Postcondition	The use can use the app offline, and the downloaded database is updated whenever the app is online and a new version is available
+A2. Interrupted upload/download: if a database upload or download is interrupted, the system throws away the progress made so far and does not use any partial data. When the app regains Internet access, the system retries the entire upload or download from the start.
+Postcondition	The user can use the app offline, and the downloaded database is updated whenever the app is online and a new version is available
 
 Use Case ID	UC9
 Use Case Name	View event history
@@ -345,20 +345,21 @@ Postcondition	User has viewed their past events.  No data is changed.
 Use Case ID	UC10
 Use Case Name	Add Suggested Event on Calendar
 Actor(s)	Registered User
-Precondition	The user is logged in and on the Care for Your Cat page
+Precondition	The user is logged in, on the Care for Your Cat page, and at least one suggested event is displayed
 Main Flow	
-1.	User taps on suggested event that is recommended.
-2.	The calendar screen pops up.
-3.	The suggested event is shown on the calendar.
-4.	User clicks to add the suggested event to the calendar.
-5.	User is back to the Care for Your Cat page with the recommended event no longer there.
+1.	User navigates to the Care for Your Cat (recommendations) page.
+2.	User accepts a suggested event. The event may be a one-time event or, if a frequency is listed, a series of recurring events.
+3.	The app goes to the calendar screen.
+4.	The suggested event is now on the calendar.
+5.	The suggested event disappears from the Care for Your Cat page.
 Alternate Flow(s)
-A1.	User clicks the X on the top right of the suggested event and it disappears from the suggestions.
-A2.	After seeing the date for the suggested event the user clicks off to not add it and returns to the Care for Your Cat page with the suggested event gone.
+A1.	Reject suggested event (starting just after step 1): (1) User rejects the suggested event. (2) The app asks the user to confirm the rejection and the user confirms. (3) The app goes back to the Care for Your Cat page. (4) The rejected suggested event disappears from the Care for Your Cat page and is not added to the calendar
+A2.	User declines on the calendar screen: after step 3, the user chooses not to add the event, and the app returns to the Care for Your Cat page with the suggested event gone and not added to the calendar.
+Postcondition	An accepted suggested event (one-time or recurring) is on the calendar and no longer appears on the Care for Your Cat page. A rejected suggested event is not added to the calendar and no longer appears on the Care for Your Cat page.
 
 
 2.4.	Project Assumptions and Dependencies
-The project assumes all team members are able to utilize GitHub, Microsoft Teams, and Jira to collaborate and complete the project tasks. It’s assumed that the cat-care tracker database contains the information necessary to accurately provide the user with information based about their cat's care (including grooming, feeding, veterinary appointments, etc.) based on factors like its breed, age, weight, etc. It’s also  assumed that the cat-care tracker is saving each user's data to a secure storage location where it will be protected from unauthorized access or data corruption. And it’s assumed the user will have an internet connection the first time they use the app to upload user account information to the database and download the database for offline use and agree to a TOS(terms of service) and privacy policy when creating and logging into users account.
+The project assumes all team members are able to utilize GitHub, Microsoft Teams, and Jira to collaborate and complete the project tasks. It’s assumed that the cat-care tracker database contains the information necessary to accurately provide the user with information based about their cat's care (including grooming, feeding, veterinary appointments, etc.) based on factors like its breed, age, weight, etc. It’s also  assumed that the cat-care tracker is saving each user's data to a secure storage location where it will be protected from unauthorized access or data corruption. And it’s assumed the user will have an internet connection the first time they use the app to upload user account information to the database and download the database for offline use. It is also assumed that a Terms of Service (TOS) and Privacy Policy exist for the app, and that all users accept the TOS and Privacy Policy when they create an account and every time they log in.
 
 The project assumes the team will communicate effectively and submit tasks within the agreed-upon timeline, as well as submit each project deliverable required for the project to Blackboard by the deadline listed in Blackboard for that deliverable. The project assumes that peer reviews on each task will be conducted thoroughly and thoughtfully and that the peer reviewer and original task completer will have a reasonable amount of time to correct any potential mistakes and/or errors.
 
@@ -394,7 +395,7 @@ BR7	The system must protect user accounts and cat information from unauthorized 
 BR8	The system should provide cat owners with faster and more relevant answers to cat care questions by tailoring recommendations to their specific cat.	S
 BR9	The system will not recommend specific businesses or brands.	W
 BR10	The system will not support mobile operating systems other than iOS.	W
-BR11 The system is not a replacement for a veterinarian and medical advice, just suggestions, so vet and vaccine suggestions should be checked and verified, especially by a veterinarian for things like vaccines. W
+BR11    The system will not act as a substitute for a veterinarian and will not provide medical advice. It provides only suggestions related to cat care, some of which may include veterinary appointments and visits to the vet for vaccines; vaccines must be verified with a veterinarian first. W
 
 3.2.	User Requirements
 ID	Description	MOSCOW
@@ -509,27 +510,27 @@ The wireframes below show the app’s screens
  
  
 
-4.4.	Architecture (Required)
+4.4.	Architecture 
 4.4.1.	Specification 1
 •	Requirement ID: ARCH1
 •	Description: Front end and back end structure.
-•	Requirement: The system shall have an iOS front end (Main Screen/Recommendations, Calendar, Login, Profiles, Create Account, and Notifications screens) and a back end (an offline database on the user’s device, a cloud database, and the iOS Notifications API).
-
+•	Requirement: The system shall have an iOS front end (Main Screen/Recommendations, Calendar, Login, Profiles, Create Account, and Notifications screens) and a back end (an offline database on the user’s device, a cloud database, and the iOS Notifications API). The front end screens send what the user does to the app code modules (see section 4.9). The modules create and change objects made from the top-level classes (section 4.6), and the ORM tool saves those changes in the local database on the phone. The modules send reminders to the iOS Notifications API (see INT3 and EXT1).
+ 
 4.4.2.	Specification 2
 •	Requirement ID: ARCH2
 •	Description: Cloud database, offline database, and data synchronization.
 •	Requirement: The CATalog system shall maintain both a cloud database and a local offline database. The cloud database shall store recommendation data and the user's encrypted account, cat profile, event, reminder, and cat-care information. The application shall maintain a synchronized local database to support offline operation and allow users to access application features without an active Internet connection.
-
+ 
 All application data shall be represented as objects within the application layer. Object Relational Mapping (ORM) tools shall be used to translate application objects into relational database records for storage and retrieval. When objects are modified, the corresponding database records shall be updated automatically through the ORM layer.
-
-When a network connection is available, changes made to the local database shall be synchronized to the cloud database, and updates from the cloud database shall be downloaded and applied to the local database. The local database shall continue to provide data access when connectivity is unavailable. An Internet connection is required for initial database synchronization and for subsequent synchronization updates.
-
+ 
+When a network connection is available, changes made to the local database shall be synchronized to the cloud database, and updates from the cloud database shall be downloaded and applied to the local database. The local database shall continue to provide data access when connectivity is unavailable. An Internet connection is required for initial database synchronization and for subsequent synchronization updates. Local database updates are uploaded to the cloud database when the app is connected to the Internet, and cloud database updates are downloaded to the local database when the app is connected to the Internet (see EXT3). If the app loses its Internet connection during an upload or download, it does not finish and starts over from the beginning when the app connects to the Internet again (see UC8 and NFR8).
+ 
 4.4.3.	Specification 3
 •	Requirement ID: ARCH3
 •	Description: iOS Notifications API.
 •	Requirement: The app shall send event reminders through the iOS Notifications API so they appear on the phone’s lock screen at the time (number of minutes before the event) that the user chose.
 
-
+ 
 4.5.	Database 
 
 4.5.1.	Specification 1
@@ -632,7 +633,7 @@ When the application is offline, all additions, modifications, and deletions are
 Database synchronization is performed only when a secure network connection is available. All data transmitted between the local and cloud databases is protected using encrypted communication protocols such as Transport Layer Security (TLS) to prevent unauthorized interception or modification during transmission. Authentication and access controls are used to ensure that only authorized application instances can read from or write to the cloud database. Synchronization transactions are validated before being applied to maintain data integrity and consistency between the local and cloud copies of the database.
 
  
-4.6.	Top-level Classes (Required)
+4.6.	Top-level Classes 
 4.6.1. Specification 1
 Requirement ID: CLASS 1
 Description: User Account 
@@ -678,7 +679,7 @@ Requirement: The DatabaseSync class shall include attributes for cloud database 
  
 
 
-4.7.	Data Flow and States (Required)
+4.7.	Data Flow and States
 4.7.1.	Specification 1: 
 Requirement ID: DF1
 Description: Cat profile and personalized recommendations data flow.
@@ -691,7 +692,21 @@ Requirement: The CATalog system shall allow the signed-in user to create and sav
 
 4.7.3. Data Flow Diagram (DFD)
 
+
+4.7.4. Specification 3
+Requirement ID: DF3
+Description: System states and transitions.
+Requirement: The CATalog system shall have the following states and transitions:
+•	Logged Out: the user has not logged in. When the user logs in with valid credentials (and 2FA when required), the system moves to Logged In. If the credentials or 2FA code are wrong, the system stays Logged Out.
+•	Logged In – Online: the app is connected to the Internet. The system moves to Synchronizing to upload local database updates and download cloud database updates. When the connection is lost, the system moves to Logged In – Offline.
+•	Logged In – Offline: the app uses the local database, and changes are saved in it. When the app connects to the Internet again, the system moves to Synchronizing.
+•	Synchronizing: local database updates are uploaded to the cloud database and cloud database updates are downloaded to the local database. When they finish, the system returns to Logged In – Online. If the Internet connection is lost before they finish, the upload/download does not complete, the progress is thrown away, and the system moves to Logged In – Offline. When the app connects to the Internet again, the system moves back to Synchronizing and restarts the upload/download from the beginning.
  
+4.7.5. Specification 4
+Requirement ID: DF4
+Description: Offline synchronization and failures data flow.
+Requirement: Application code modules create and modify objects made from the top-level classes (section 4.6) when the user performs actions in the app. The Object-Relational Mapping (ORM) tool translates these object changes to the local database tables. Local database updates are uploaded to the cloud database when the app is connected to the Internet. Cloud database updates are downloaded to the local database when the app is connected to the Internet. If the app loses its connection to the Internet during database synchronization (uploads and downloads), the upload/download does not complete and is restarted from the beginning when the app connects to the Internet again.
+
 
 4.8.	Reports (Required)
 4.8.1.	Specification 1:
@@ -712,7 +727,7 @@ Report Contents:
 * Veterinary appointment history
 * Other profile information entered by the user
 
-General Conditions: 
+Generation Conditions: 
 
 * Generated when the user selects View/Update Cat Profile option from the Cat Profiles page.
 * Refreshed immediately after any cat profile information is modified and saved. 
@@ -725,7 +740,7 @@ Display Format:
 
 Historical Information Display:
 
-* Vaccination history and veterinary appointment history shall remain accessibly and be displayed in chronological order.
+* Vaccination history and veterinary appointment history shall remain accessible and be displayed in chronological order.
 
 * Historical medical records shall not be overwritten when profile information is updated. 
 
