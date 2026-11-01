@@ -25,74 +25,64 @@ Explanation:
 _________________________________________________________________________
 
 •	Work Completed in Sprint 3
-Add basic info to week 7 deliverables | fill out basic information in assignments | not started | Dani Joseph
-
-SRS V2 Final Version| final review of SRS VS final version | not stated | Sophia Lowden 
-
-Sprint 3 Review Deliverables | final review of sprint 3 review deliverable  | not stated | Sophia Lowden 
-
-Sprint 3 Goal Review | fill out sprint 3 goal review section | completed | Joanna Scott 
-
-Work Completed in Sprint 3 | list backlog and task completed during sprint 3 | not stated | Mariah Wilkins 
-
-Project Board Update | insert screenshots of finished task in project board | not stated | Itza Arrassaenz 
-
-Remove select a concem from list | remove references of getting recommendations via select question/concern | not stated | Dani Joseph
-
-New view/edit cat info flow | update use case UC6 | not stated | Dani Joseph
-
-Revise recommendation creation method - database and top level classes |Simplifying and clarifying how textual recommendations are generated.  | not stated | Itza Arrassaenz
-
-Removed “required” title text | Remove required in 4.1-4.8 | not stated | Dani Joseph
-
-Add database specification - table updates when mark event done | add database specification in 4.5| not stated | Dani Joseph
-
-Fix revision and review history in SRS V2 |add to review and revision history  of SRS V1| completed |Joanna Scott 
-
-Correct functional/user requirement priority inconsistencies| Add correction for FR5 priority inconsistencies| not stated | Itza Arrassaenz 
-
-Architecture revision - teacher feedback | Revise section 4.9| not stated |Mariah Wilkins 
-
-Database revision - teacher feedback | Clarify what data is stored locally vs cloud in section 4.5| not stated | Itza Arrassaenz 
-
-Data flow and states revision - teacher feedback | In section 4.7 describe system state and transitions| not stated | Mariah Wilkins 
-
-Reports revision - teacher feedback | Define report contents, generation conditions, formats, and how historical information is displayed in section 4.8 | not stated | Joanna Scott 
-Week 7 Weekly Progress Status Report | fill out week 7 weekly progress report | in progress| Sophia Lowden
- 
-Work Not Completed | write up and screen shot all tasks not complete in sprint 3| in progressAsh Cowne
-
-Add UI mockups to SRS V2 Final Version Word document |Add mockups to SRS V2 Final version | In Review| Dani Joseph 
-
-Add help page | Add help page UI mockups and update UI mockups| In Review| Dani Joseph
-
-Notification wireframe | Create UI wireframe showing examples of notifications on lock screens| In Review| Dani Joseph
-
-Add disclaimer to ui mockups | A disclaimer on the create scout page and login pages| In Review| Dani Joseph
-
-Revise section 4.9 Internal Interfaces | Revise section 4.9| In Review| Dani Joseph
-
-Add vaccine and vet appts database tables | Revise section 4.5.3 database ERD| completed | Joanna Scott 
-
-Revise top level classes | Revise top level classes in section 4.6| In Review| Ash Cowne
-
-New delete cat profile flow | Update section 2.3 UC6| completedv| Joanna Scott 
-
-Revise Architecture - ORM | Revise sections 4.4.2 and 4.5 | completed | Joanna Scott 
-
-
-Revise event suggestions - database | We are simplifying and clarifying how suggested events are generated.
-| In Review|  Ash Cowne
-
-Add mention of TOS and Privacy Policy | Add assumption dependencies in section 2.4| In Review| Mariah Wilkins 
-
-Hardware revision | Add minimum storage and sever hardware specification in section 4.2 | In Review| Ash Cowne
-
-Add disclaimer | Add business requirement in section 3.1| In Review| Mariah Wilkins 
-
-Add use case: add suggested event | In section 2.3 add a use case for adding suggested events to the calendar.| In Review| Mariah Wilkins 
-
-Fix inconsistencies in SRS: new database interrupted sync protocol | In section 3.4, NFR8 and 2.3, UC8 fixe inconsistencies in what happens in case download is interrupted. | In Review| Mariah Wilkins 
+|Draw new wireframes for front end | Draw new wireframes for front end | Done | Sophia Lowden| 
+|Assign week 7 peer review pairs | Assign week 7 peer review pairs | Done | Sophia Lowden| 
+|Add week 7 project guidelines and rubrics files to GitHub | Add week 7 project guidelines and rubrics files to GitHub | Done | Sophia Lowden| 
+|Add .txt versions of week 7 deliverables to GitHub | Add .txt versions of week 7 deliverables to GitHub | Done | Sophia Lowden| 
+|Add week 7 deliverables templates to GitHub | Add week 7 deliverables templates to GitHub | Done | Sophia Lowden| 
+|Week 6 Weekly Progress Status Report | Week 6 Weekly Progress Status Report | Done | Sophia Lowden| 
+|Submit SRS V2 Draft Version | Submit SRS V2 Draft Version | Done | Sophia Lowden| 
+|Tools and Process Evaluation | Tools and Process Evaluation | Done | Dani Joseph| 
+|SRS V2 Draft sections 4.5 and 4.6 | SRS V2 Draft sections 4.5 and 4.6 | Done | Itza Arrassaenz | 
+|Overall Team Satisfaction | Overall Team Satisfaction | Done | Joanna Scott| 
+|Sprint summary | Sprint summary | Done | Itza Arrassaenz | 
+|What Did Not Go Well | What Did Not Go Well | Done | Mariah Wilkins | 
+|What Went Well | What Went Well | Done | Dani Joseph| 
+|Revise SRS sections 2.1-2.3 | Revise SRS sections 2.1-2.3 | Done | Joanna Scott| 
+|Submit Sprint 2 Retrospective Deliverable | Submit Sprint 2 Retrospective Deliverable | Done | Sophia Lowden| 
+|Submit Sprint 3 Planning Deliverable | Submit Sprint 3 Planning Deliverable | Done | Sophia Lowden| 
+|Sprint 3 Goal | Sprint 3 Goal | Done | Joanna Scott | 
+|Revise SRS sections 2.4-2.6 | Revise SRS sections 2.4-2.6 | Done | Itza Arrassaenz | 
+|Product Backlog (Updated Version) | Product Backlog (Updated Version) | Done | Itza Arrassaenz | 
+|SRS V2 Draft sections 4.11, 4.12, and 4.13 | SRS V2 Draft sections 4.11, 4.12, and 4.13 | Done | Joanna Scott | 
+|Lessons Learned | Lessons Learned | Done | Joanna Scott | 
+|Add basic info to week 6 deliverables | Add basic info to week 6 deliverables | Done | Joanna Scott| 
+|Assign week 6 peer review pairs | Assign week 6 peer review pairs | Done | Sophia Lowden| 
+|Add .txt versions of week 6 deliverables to GitHub | Add .txt versions of week 6 deliverables to GitHub | Done | Sophia Lowden| 
+|Add week 6 project guidelines and rubrics files to GitHub | Add week 6 project guidelines and rubrics files to GitHub | Done | Sophia Lowden| 
+|Add week 6 deliverables templates to GitHub | Add week 6 deliverables templates to GitHub | Done | Sophia Lowden| 
+|Project Board Setup | Project Board Setup | Done | Dani Joseph| 
+|Revise SRS sections 1.1-1.3 | Revise SRS sections 1.1-1.3 | Done | Mariah Wilkins| 
+|Revise SRS sections 3.3-3.5 | Revise SRS sections 3.3-3.5 | Done | Mariah Wilkins| 
+|SRS V2 Draft sections 4.1 and 4.2 | SRS V2 Draft sections 4.1 and 4.2 | Done | Dani Joseph |
+|SRS V2 Draft sections 4.9 and 4.10 | SRS V2 Draft sections 4.9 and 4.10 | Done | Mariah Wilkins| 
+|SRS V2 Draft sections 4.3 and 4.4 | SRS V2 Draft sections 4.3 and 4.4 | Done | Mariah Wilkins| 
+|Revise SRS sections 3.1-3.2 | Revise SRS sections 3.1-3.2 | Done | Ash Lucas Lima Cowne | 
+|SRS V2 Draft sections 4.7 and 4.8 | SRS V2 Draft sections 4.7 and 4.8 | Done | Ash Lucas Lima Cowne | 
+|Sprint 3 Backlog | Sprint 3 Backlog | Done | Ash Lucas Lima Cowne | 
+|Team Collaboration and Communication | Team Collaboration and Communication | Done | Ash Lucas Lima Cowne | 
+|Add vaccine and vet appts database tables | Revise section 4.5.3 database ERD | Done | Itza Arrassaenz | 
+|New delete cat profile flow | Update section 2.3 UC6 | Done | Joanna Scott | 
+|New view/edit cat info flow | Update use case UC6 | Done | Dani Joseph| 
+|Revise Architecture - ORM | Revise sections 4.4.2 and 4.5 | Done | Joanna Scott | 
+|Revise recommendation creation method - database and top level classes | Simplifying and clarifying how textual recommendations are generated | Done | Itza Arrassaenz | 
+|Add mention of TOS and Privacy Policy | Add assumption dependencies in section 2.4 | Done | Ash Lucas Lima Cowne | 
+|Removed “required” title text | Remove required in 4.1-4.8 | Done | Dani Joseph| 
+|Add database specification - table updates when mark event done | Add database specification in 4.5 | Done | Dani Joseph| 
+|Fix revision and review history in SRS V2 | Add to review and revision history of SRS V1 | Done | Joanna Scott | 
+|Correct functional/user requirement priority inconsistencies | Add correction for FR5 priority inconsistencies | Done | Itza Arrassaenz| 
+|Add disclaimer | Add business requirement in section 3.1 | Done | Ash Lucas Lima Cowne | 
+|Add use case: add suggested event | In section 2.3 add a use case for adding suggested events to the calendar | Done | Ash Lucas Lima Cowne | 
+|Fix inconsistencies in SRS: new database interrupted sync protocol | In section 3.4, NFR8 and 2.3, UC8 fix inconsistencies in what happens if a download is interrupted | Done | Ash Lucas Lima Cowne | 
+|Database revision - teacher feedback | Clarify what data is stored locally vs cloud in section 4.5 | Done | Itza Arrassaenz| 
+|Reports revision - teacher feedback | Define report contents, generation conditions, formats, and how historical information is displayed in section 4.8 | Done | Joanna Scott| 
+|Revise top level classes | Revise top level classes in section 4.6 | Done | Mariah Wilkins | 
+|Hardware revision | Add minimum storage and server hardware specification in section 4.2 | Done | Mariah Wilkins| 
+|Revise event suggestions - database | Simplifying and clarifying how suggested events are generated | Done | Mariah Wilkins| 
+|Architecture revision - teacher feedback | Clarify the synchronization process and communication between components in section 4.4 | Done | Mariah Wilkins| 
+|Data flow and states revision - teacher feedback | Describe system states and transitions, including offline synchronization and failures, in section 4.7 | Done | Mariah Wilkins |
+| Work Completed in Sprint 3 | List backlog and task completed during sprint 3 | Done | Mariah Wilkins|
+| Work Not Completed | Write up and screenshot all tasks not completed in sprint 3 | Done | Ash Lucas Lima Cowne|
 
 
 
