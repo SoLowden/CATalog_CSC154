@@ -4,7 +4,7 @@ Sprint 3 Review Deliverable
 Project Name: CATalog
 Team Number: 4
 Project Manager: Sophia Lowden
-Team Members: 
+Team Members: Sophia Lowden, Mariah Wilkins, Dani Joseph, Itza Arrassaenz, Ash Lucas, Lima Crowne, Joanna Scott
 Sprint 3 Dates:
 
 
@@ -14,15 +14,17 @@ Sprint 3 Dates:
 <Restate the Sprint 3 goal and indicate whether it was achieved:>
 Sprint Goal
 
-_________________________________________________________________________
+The goal of Sprint 3 was to continue to develop the design for the CATalog application and we were to redo/ incorporate that design into the Software Requirements Specification(SRS) Version 2 document. This included defining the system architecture, database structure, class design, data flows, security requirements, user experience specs, and other elements needed as a blue print for the application's future implementation. The most successful aspect of Spring 3 was the completion of the majority of the high-level design design work and the significant expansion of the SRS Version 2 document. The team successfully developed and documented key system components, including the architecture, database design, use cases, requirement reports, and interface specifications. 
 
 Goal Status (Completed / Partially Completed / Not Completed):
 
-_________________________________________________________________________
+Partially Completed
 
 Explanation:
 
-_________________________________________________________________________
+The Sprint 3 deliverables significantly expanded the SRS by providing a comprehensive blueprint for the future implementation of the CATalog application. The document now includes detailed requirements, use cases, database structures, system architecture, synchronization design, offline functionality, and user interface requirements. These components collectively satisfy the objectives established for Sprint 3.
+
+Although minor revisions and refinements may still be identified during future reviews and presentation preparation, all planned Sprint 3 design activities were completed and documented within the SRS Version 2 deliverable. Therefore, the Sprint 3 goal is considered fully achieved.
 
 •	Work Completed in Sprint 3
 |Draw new wireframes for front end | Draw new wireframes for front end | Done | Sophia Lowden| 
