@@ -1,7 +1,7 @@
    /\_/\\
-  ( o.o ) 
-   > ^ < 
-┌───────┐ 
+  ( o.o )
+   > ^ <
+┌───────┐
 └───────┘
 CATalog
 Software Requirements Specification
@@ -10,13 +10,7 @@ Project Name: CATalog
 Team Number: 4
 Project Manager: Sophia Lowden
 Team Members: Dani Joseph, Mariah Wilkins, Ash Lucas Lima Cowne, Itza Arrassaenz, Joanna Scott
-
-
-
-
-
-
-
+Sprint 3 Date: 10/19/2026 – 11/1/2026
 
 
 
@@ -25,33 +19,37 @@ Team Members: Dani Joseph, Mariah Wilkins, Ash Lucas Lima Cowne, Itza Arrassaenz
 Revisions
 Version	Primary
 Author(s)	Description of Version	Date Completed
+1.0	Entire team	Initial draft version	10/13/2026
+1.1	Sophia Lowden, Mariah Wilkins	Revised draft version	10/13/2026
+1.2     Joanna Scott, Itza Arrassaenz   Revised 10/30/2026
+
 2.0	Entire team	Initial draft version	10/25/26
 2.0     Joanna Scott				10/30/26
-			
- Review History
+	
+Review History
 Reviewer	Version Reviewed	Date
-Sophia Lowden	2.0			10/25/26
-Joanna Scott    2.0     		10/30/26
-		
+Sophia Lowden,
+Mariah Wilkins	     1.0	       10/13/2026
+Joanna Scott,
+Itza Arrassaenz      1.2               10/30/2026
+
+Sophia Lowden	     2.0	       10/25/26
+Joanna Scott         2.0     	       10/30/26
+	
  
-
-
-
-
-
 
 
 Table of Contents (Version 2)
 1.	Introduction
-1.1.	Project Objectives 
+1.1.	Project Objectives
 1.2.	Project Scope
-1.3.	Project Overview 
+1.3.	Project Overview
 2.	Project Description
 2.1.	Project Features / Functions
 2.2.	User Stories
 2.3.	Use Cases
 2.4.	Project Assumptions and Dependencies
-2.5.	Project Collaboration and Documentation 
+2.5.	Project Collaboration and Documentation
 2.6.	Project Management
 3.	Requirements Specification
 3.1.	Business Requirements
@@ -78,72 +76,72 @@ Table of Contents (Version 2)
 
 
 1.	Introduction
-1.1.	Project Objectives 
-CATalog is a cat care management system designed to help cat owners organize 
-and manage all aspects of caring for their cat(s) in a single application. The system 
-addresses the challenge of cat owners having to rely on handwritten notes, 
-multiple applications, generic reminder applications, and frequent internet 
-searches to keep track of important care information such as feeding schedules, 
+1.1.	Project Objectives
+CATalog is a cat care management system designed to help cat owners organize
+and manage all aspects of caring for their cat(s) in a single application. The system
+addresses the challenge of cat owners having to rely on handwritten notes,
+multiple applications, generic reminder applications, and frequent internet
+searches to keep track of important care information such as feeding schedules,
 grooming needs, vaccinations, medications, and veterinary appointments.
 
-The primary goal of CATalog is to provide personalized cat care recommendations 
-based on information entered by the user about their cat. The system will also 
-include a calendar and reminder feature to help users monitor and manage 
-recurring and one-time care events. 
+The primary goal of CATalog is to provide personalized cat care recommendations
+based on information entered by the user about their cat. The system will also
+include a calendar and reminder feature to help users monitor and manage
+recurring and one-time care events.
  
-The intended users of the system are cat owners who wish to maintain accurate 
-and accessible records and reminders pertaining to their cat(s)' care while 
-receiving guidance on proper cat care practices. Stakeholders include the 
-development team, providers of cat care goods and services, mobile application 
+The intended users of the system are cat owners who wish to maintain accurate
+and accessible records and reminders pertaining to their cat(s)' care while
+receiving guidance on proper cat care practices. Stakeholders include the
+development team, providers of cat care goods and services, mobile application
 marketplaces, database software providers, and cat care data sources.
 
 1.2.	Project Scope
-The scope of the CATalog project for CSC 154 includes the planning, requirements 
-analysis, high-level design, and a presentation of an iOS application that provides a 
-cat care management system. The CSC 154 project focuses on defining the 
-software design needed to support the app's cat care tracking and 
+The scope of the CATalog project for CSC 154 includes the planning, requirements
+analysis, high-level design, and a presentation of an iOS application that provides a
+cat care management system. The CSC 154 project focuses on defining the
+software design needed to support the app's cat care tracking and
 recommendation features.
 
-CATalog application scope:  
-* A user interface that allows the user to enter information about their cat(s) 
-including age, breed, weight, and health information 
-* User ability to create and manage cat profiles 
-* App provides users with personalized cat care recommendations in text form as 
-well as suggested cat care events. 
-* Users can view and manage an in-app calendar containing cat care events and 
-reminders. 
-* Users can create, edit, mark as done, and delete one-time or recurring care 
-events. 
-* Users can view historical data on events, including whether or not they were 
-marked done, going back to the first time they used the app. 
-* Events can be created based on suggested events from the app or users may 
-enter their own custom events. 
-* A back-end database stored in the cloud that will store the cat profile information 
-and support recommendation generation. 
-* App can be used and recommendations generated using a downloaded version of 
-the database while offline. 
-* When the app is connected to the Internet, the latest version of the database in 
-the cloud is used, and the app will update the downloaded version of the database 
-to the latest version of the database. 
-* User can log in securely to the app 
+CATalog application scope:
+* A user interface that allows the user to enter information about their cat(s)
+including age, breed, weight, and health information
+* User ability to create and manage cat profiles
+* App provides users with personalized cat care recommendations in text form as
+well as suggested cat care events.
+* Users can view and manage an in-app calendar containing cat care events and
+reminders.
+* Users can create, edit, mark as done, and delete one-time or recurring care
+events.
+* Users can view historical data on events, including whether or not they were
+marked done, going back to the first time they used the app.
+* Events can be created based on suggested events from the app or users may
+enter their own custom events.
+* A back-end database stored in the cloud that will store the cat profile information
+and support recommendation generation.
+* App can be used and recommendations generated using a downloaded version of
+the database while offline.
+* When the app is connected to the Internet, the latest version of the database in
+the cloud is used, and the app will update the downloaded version of the database
+to the latest version of the database.
+* User can log in securely to the app
 
-Out of scope for CATalog application: 
-* The app will not make references to or recommend specific businesses. For 
-example, the app may recommend a cat go for an annual vet appointment, but it 
-will not recommend taking it to Banfield Pet Hospital specifically. 
-* The app will not be supported on mobile operating systems other than iOS. 
-* When an updated version of the database is downloaded, recommendations and 
-events created based on the previous version of the database are not updated 
+Out of scope for CATalog application:
+* The app will not make references to or recommend specific businesses. For
+example, the app may recommend a cat go for an annual vet appointment, but it
+will not recommend taking it to Banfield Pet Hospital specifically.
+* The app will not be supported on mobile operating systems other than iOS.
+* When an updated version of the database is downloaded, recommendations and
+events created based on the previous version of the database are not updated
 based on the new database's information.
 
-1.3.	Project Overview 
-CATalog is an iOS-based cat care management application intended to help cat 
-owners organize care activities, maintain records of their cat(s)' care, and receive 
-customized recommendations for their cat(s). The system combines pet 
-information management, personalized guidance, and calendar-based scheduling 
+1.3.	Project Overview
+CATalog is an iOS-based cat care management application intended to help cat
+owners organize care activities, maintain records of their cat(s)' care, and receive
+customized recommendations for their cat(s). The system combines pet
+information management, personalized guidance, and calendar-based scheduling
 into a single platform designed to improve the overall cat ownership experience.
 
-The project is organized into four major sprints:  
+The project is organized into four major sprints:
 
 Sprint	Dates	Activities
 Sprint 1: Project Selection and Setup	September 14, 2026 – October 4, 2026	- Team formation
@@ -168,45 +166,45 @@ Sprint 4: Presentation and Evaluation	November 2, 2026 – November 29, 2026	- F
 - Project evaluation
 
 
-Resources 
-The project is carried out by a six-member team (a project manager and five team 
-members) using Microsoft Teams for communication, Jira for sprint planning and task 
-tracking, GitHub for document storage and version control, and Blackboard for submitting 
-deliverables. See Sections 2.5 and 2.6 for details. 
+Resources
+The project is carried out by a six-member team (a project manager and five team
+members) using Microsoft Teams for communication, Jira for sprint planning and task
+tracking, GitHub for document storage and version control, and Blackboard for submitting
+deliverables. See Sections 2.5 and 2.6 for details.
  
 
-Expected Deliverables 
-Project deliverables include: 
+Expected Deliverables
+Project deliverables include:
  
-- Weekly Progress Status Reports 
-- Sprint Planning Documents 
-- Sprint Review Documents 
-- Sprint Retrospective Documents 
-- Project Overview Documents (Draft and Final) 
-- Software Requirements Specification (SRS) Version 1 
-- Software Requirements Specification (SRS) Version 2 
-- Final High-Level Design Presentation Materials 
-- Self and Peer Evaluations 
+- Weekly Progress Status Reports
+- Sprint Planning Documents
+- Sprint Review Documents
+- Sprint Retrospective Documents
+- Project Overview Documents (Draft and Final)
+- Software Requirements Specification (SRS) Version 1
+- Software Requirements Specification (SRS) Version 2
+- Final High-Level Design Presentation Materials
+- Self and Peer Evaluations
  
-Success Criteria 
-The project will be considered successful if: 
-- All required course deliverables are completed and submitted on time. 
-- The SRS accurately captures business, user, functional, and non-functional 
-requirements. 
-- The high-level design clearly represents the intended system architecture and 
-functionality. 
-- Sprint activities are completed according to the project schedule. 
-- Team members effectively collaborate using Agile Scrum practices and agreed 
-upon project management tools. 
-- The resulting documentation provides a complete and well-defined blueprint for 
+Success Criteria
+The project will be considered successful if:
+- All required course deliverables are completed and submitted on time.
+- The SRS accurately captures business, user, functional, and non-functional
+requirements.
+- The high-level design clearly represents the intended system architecture and
+functionality.
+- Sprint activities are completed according to the project schedule.
+- Team members effectively collaborate using Agile Scrum practices and agreed
+upon project management tools.
+- The resulting documentation provides a complete and well-defined blueprint for
 future implementation of the CATalog application.
 
 2.	Project Description
 2.1.	Project Features / Functions
 * Cat Care Calendar. An in-app calendar that shows all of the user's cat care events and reminders in one place. Users can add, edit, mark as done, and delete one-time or recurring events. Events can come from the app's suggestions, or users can enter their own custom events.
-* Cat Information and Personalized Recommendations. Users enter information about their cat(s) (like age, breed, weight, and health information) and get personalized care recommendations, along with suggested care events. They can also pick a cat and choose from a list of concerns or questions to get recommendations on that topic. Recommendations are built from predetermined formats, with the fields filled in using the cat's information and the care database.  Recommendations stay general, for example, "taking a cat to an annual vet checkup" and avoid naming specific businesses. 
-* Event Reminders. Users can turn on reminders for a single event, a series of recurring events, or all events, and choose how long before the event they want to be notified. Reminders show up as iOS notifications on the user's phone (including the lock screen) and list the event, the cat's name, and the event time. 
-* Cloud Database and Offline Use. Data used to create recommendations is stored in a cloud database. In addition to data used to create recommendations based on a cat's profile information, the database also includes encrypted tables containing the user's account information and cat profile information entered by the user. The app keeps a downloaded copy of the database so users can still request and receive care recommendations when they are offline. Whenever, the app is connected to the Internet, it uses the latest cloud database and updates the downloaded copy. An Internet connection is needed for the first download of the database and for any later updates. Recommendations and events that were created from an older database version are not updated when a new version is downloaded. 
+* Cat Information and Personalized Recommendations. Users enter information about their cat(s) (like age, breed, weight, and health information) and get personalized care recommendations, along with suggested care events. They can also pick a cat and choose from a list of concerns or questions to get recommendations on that topic. Recommendations are built from predetermined formats, with the fields filled in using the cat's information and the care database.  Recommendations stay general, for example, "taking a cat to an annual vet checkup" and avoid naming specific businesses.
+* Event Reminders. Users can turn on reminders for a single event, a series of recurring events, or all events, and choose how long before the event they want to be notified. Reminders show up as iOS notifications on the user's phone (including the lock screen) and list the event, the cat's name, and the event time.
+* Cloud Database and Offline Use. Data used to create recommendations is stored in a cloud database. In addition to data used to create recommendations based on a cat's profile information, the database also includes encrypted tables containing the user's account information and cat profile information entered by the user. The app keeps a downloaded copy of the database so users can still request and receive care recommendations when they are offline. Whenever, the app is connected to the Internet, it uses the latest cloud database and updates the downloaded copy. An Internet connection is needed for the first download of the database and for any later updates. Recommendations and events that were created from an older database version are not updated when a new version is downloaded.
 * Account Creation and Secure Login. Users create an account with a username, a password, and a two-factor authentication (2FA) method (either phone number or email), then log in with their username and password. The username, password, and 2-factor authentication are stored in an encrypted table in the app's database. The app then asks for 2FA on the first login after creating an account, on a new device, and if the user hasn't completed 2FA in the last 30 days.
 * Cat Profile Management. Users can see a list of their cats, add a cat, select a cat's profile, update a cat's information, and delete a cat. Once a cat's information is updated, its recommendations are refreshed and the user is taken to the recommendations screen.
 * Event History. Users can look back at past events in the calendar and see whether each one was marked done, going back to the first time they used the app.
@@ -214,12 +212,12 @@ future implementation of the CATalog application.
 
 2.2.	User Stories
 2.2.1 As a new user, I want to easily enter information about multiple cats I own so that I can receive personalized cat care recommendations and add recommended events to my calendar.
-2.2.2 As a returning user, I want to view my cat's events in the app's calendar so that I can get an overview of what is coming up for my cat's care. 
+2.2.2 As a returning user, I want to view my cat's events in the app's calendar so that I can get an overview of what is coming up for my cat's care.
 2.2.3 As a cat owner, I want to choose which events send reminders to my phone, and how long before each event I'm notified, so that I don't have to open the app to know what's coming up for my cat(s).
-2.2.4 As a new user, I want to create an account and log in securely so that my personal information pertaining to me and my cat(s) stays protected and only I can see it. 
+2.2.4 As a new user, I want to create an account and log in securely so that my personal information pertaining to me and my cat(s) stays protected and only I can see it.
 2.2.5 As a cat owner, I want to update my cat's information (like weight) and get refreshed recommendations so that the advice I'm following stays accurate as my cat changes.
 2.2.6 As a cat owner, I want to add and delete cat profiles so that the app always reflects the cat(s) I currently own.
-2.2.7 As a cat owner, I want to create, edit, and delete my own one-time or recurring events, as well as choose to add events the app suggests, so that my calendar matches my cat's actual care routine. 
+2.2.7 As a cat owner, I want to create, edit, and delete my own one-time or recurring events, as well as choose to add events the app suggests, so that my calendar matches my cat's actual care routine.
 2.2.8 As a cat owner, I want to mark events as done and look back at past events so that I have a record of my cat's care and can see what I've missed.
 2.2.9 As a cat owner, I want to use the app without an Internet connection so that I can still get recommendations and event reminders when I'm offline, no matter where I am.
 2.3.	Use Case
@@ -253,11 +251,11 @@ Use Case Name	Add Custom Calendar Event
 Actor(s)	Registered User
 Precondition	User is logged in
 Main Flow	1.	User opens the calendar
-2.	System displays the current month the user’s cat care events and reminders. 
+2.	System displays the current month the user’s cat care events and reminders.
 3.	User clicks the + (plus) button on the calendar page.
 4.	User enters event details including the event name, description, date, time, location, and whether the event is one-time or recurring (and if it is recurring, it’s frequency).
 5.	User saves the event.
-Alternate Flow(s)	        A1. Missing or invalid event details: If the user does not enter all required information in Step 4, the system displays an error message identifying the problem, and the user corrects the details before attempting to save the event again 
+Alternate Flow(s)	        A1. Missing or invalid event details: If the user does not enter all required information in Step 4, the system displays an error message identifying the problem, and the user corrects the details before attempting to save the event again
 Postcondition	The new custom event is added to the calendar
 
 Use Case ID	UC4
@@ -290,22 +288,36 @@ Use Case ID	UC6
 Use Case Name	Manage cat profiles
 Actor(s)	Registered user
 Precondition	User is logged in
-Main Flow	1. User opens the Profiles screen.
-		2. System displays a list of the user's cat profiles.
-		3. User selects a profile management option (Add Cat, Update Cat Information, or Delete Cat(s)).
-		4. If deleting cats, the user selects one or more cat profiles using checkboxes.
-		5. User clicks Delete Cat(s).
-		6. System displays the Confirm Delete Cat(s) screen showing the selected cat profile(s).
-		7. User reviews the selected cat profile(s) and clicks Delete Cat(s) to confirm.
-		8. System permanently deletes the selected cat profile(s) and associated data.
-		9. System updates and displays the revised list of cat profiles.
-Alternate Flow(s) A1. Add a Cat: After step 3, the user selects Add Cat and continues with UC4 beginning at step 2.
+Main Flow	1. The user opens the Cat Profiles screen.
+		2. The system displays the user's existing cat profiles.
+		3. The user can choose one of the following actions:
+			Add Cat
+			View/Edit
+			Delete Cat(s)
+		A1 Add Cat
+			The user selects Add Cat.
+			The system follows the Add Cat use case (UC4).
+		A2 – Edit Cat Information
+			1. On the Cat Profiles screen, the user clicks the View/Edit button on the desired cat's profile.
+			2. The system displays the cat's current information in an editable form.
+			3. The user makes the necessary changes.
+			4. The user clicks Save Changes.
+			5. The system saves the updated cat information.
+			6. The system automatically navigates to the Recommendations screen.
+			7. The Recommendations screen displays updated recommendations and suggested events based on the saved cat information.
+		A3 – Delete Cat(s)
+			1. The user selects the checkbox(es) next to the cat profiles they want to delete.
+			2. The user clicks Delete Cat(s).
+			3. The system displays a confirmation screen.
+			4. The user reviews the selected profiles and confirms the deletion.
+			5. The system permanently deletes the selected cat profiles and their associated data and updates the profile list.
+			6. If the user cancels the deletion, the system returns to the Cat Profiles screen.
 
-		  A2. Update a Cat: After step 3, the user selects an existing cat profile and chooses Update Cat Information. The 			  flow continues with UC4.
-
-		  A3. Delete Cat(s): After step 3, the user selects one or more cat profiles using checkboxes and clicks Delete 			  Cat(s). The system displays the Confirm Delete Cat(s) screen. If the user confirms by clicking Delete Cat(s), the 			  system deletes the selected cat profile(s) and updates the cat profile list. If the user cancels or navigates back, 			  no cat profiles are deleted and the user is returned to the Profiles screen.
-
-Postcondition: The Profiles screen reflects the user's additions, updates, or deletions to cat profiles. Deleted cat profiles and associated application data are permanently removed.
+	
+Postcondition:
+Newly added cat profiles appear in the Cat Profiles screen.
+Updated cat information is saved, and the Recommendations screen displays recommendations and suggested events based on the updated information.
+Deleted cat profiles and their associated application data are permanently removed.
 
 Use Case ID	UC7
 Use Case Name	Manage event reminders
@@ -321,7 +333,7 @@ A2. Turn off notifications: the user turns off notifications for an event, serie
 Postcondition	Notification settings are saved and the user receives reminders for the selected events
 
 Use Case ID	UC8
-Use Case Name	Use app offline and update database 
+Use Case Name	Use app offline and update database
 Actor(s)	Registered User
 Precondition	The app has downloaded the cat care database at least once
 Main Flow	1.	User opens the app without an internet connection.
@@ -338,7 +350,7 @@ Actor(s)	Registered user
 Precondition	User is logged in
 Main Flow	1.	User opens the calendar.
 2.	System displays the user’s past events for the current month with a small checkmark or X icon indicating whether each was marked done.
-Alternate Flow(s)	A1. View events from previous or future months: User can scroll up to previous months or down to future months and see the events in those months with icons indicating whether they have been completed. 
+Alternate Flow(s)	A1. View events from previous or future months: User can scroll up to previous months or down to future months and see the events in those months with icons indicating whether they have been completed.
 A2. No past events: if no past events exist for the selected month, the system displays a message at the top of the screen (not covering the whole screen) indicating that no event history is available for that month while continuing to display the calendar.
 Postcondition	User has viewed their past events.  No data is changed.
 
@@ -346,7 +358,7 @@ Use Case ID	UC10
 Use Case Name	Add Suggested Event on Calendar
 Actor(s)	Registered User
 Precondition	The user is logged in, on the Care for Your Cat page, and at least one suggested event is displayed
-Main Flow	
+Main Flow
 1.	User navigates to the Care for Your Cat (recommendations) page.
 2.	User accepts a suggested event. The event may be a one-time event or, if a frequency is listed, a series of recurring events.
 3.	The app goes to the calendar screen.
@@ -365,11 +377,11 @@ The project assumes the team will communicate effectively and submit tasks withi
 
 The information provided by the cat-care tracker depends on accurate details being given about the user's cat (e.g., weight, breed, and age). The Cat-Care Tracker depends on Apple's iOS notification system to be functioning properly in order to send the user reminders (for feeding, grooming, veterinary appointments, etc.) within a certain window of time before they occur. The notifications depend on the operating system permissions and whether notifications are being restricted by specific settings on the device. The application depends on the authentication technology that saves the login information for each user and gives them their personalized profile on their cat's needs when they use their specific credentials. It also depends on cloud hosting to ensure the user's profile is stored securely and can be accessed, with or without internet. Another dependency for the application is its source of reliable and accurate information that it gives the user. The information needs to be relevant to modern-day knowledge and gather suggestions based on the cat's health attributes.
 
-2.5.	Project Collaboration and Documentation 
+2.5.	Project Collaboration and Documentation
 The collaboration tools being used for this project are Jira, GitHub, and Microsoft Teams. Teams is the main method of communication between team members. The team has a Teams channel for the project. Meetings are hosted on this application and every member is able to stay up-to-date as well as resolve any issues/questions through the Teams channel or through direct messages to team members or the project manager. Jira is a task-tracking tool that aids in organizing the tasks that need to be completed for project sprints. The different categories (To-Do, In Progress, In Review, and Done) make it easy to see what tasks are remaining and what stage of development they are at and assists the Project Manager by allowing them the ability to view who may be falling behind. GitHub is the document-sharing tool that stores and groups every template/deliverable for the team. Members can add their changes to the file(s) and every member can view the history of commits to see what has been edited in which document(s).
 
 
-2.6.	Project Management 
+2.6.	Project Management
 Our team is following the Agile Scrum methodology. We are splitting the project into four sprints (see Section 1.3), and all sprints and tasks are being organized on the JiRA tool for all team members to view. The project manager assigns the group work equitably and adds assistive notes for every task. Task progress is tracked through the To-Do, In Progress, In-Review, and Done sections on the Sprint Board.
 
 Sprint Meetings, Reviews, and Retrospectives
@@ -451,7 +463,7 @@ IR3	The project team must use GitHub for document storage and version control, J
 
 	
 4.	High-level Design
-4.1.	Security (Required)
+4.1.	Security
 4.1.1.	Specification 1
 •	Requirement ID: SEC1
 •	Description: User Authentication and two-factor authentication.
@@ -461,7 +473,7 @@ IR3	The project team must use GitHub for document storage and version control, J
 •	Description:  Protection of account and cat profile data.
 •	Requirement: The system shall store user account information and cat profile information in encrypted tables in the database. Passwords shall be stored as one-way hashes, never in plain text. A user’s data shall be visible only to that user after they have logged in.
 
-4.2.	Hardware (Required)
+4.2.	Hardware
 4.2.1.	Specification 1
 •	Requirement ID: HW1
 •	Description: User device.
@@ -477,7 +489,7 @@ IR3	The project team must use GitHub for document storage and version control, J
 •	Description: Network connectivity.
 •	Requirement: The user's device shall be able to connect to the Internet to download the database for the first time and to download database updates. To meet the 2-minute update download target in NFR7, a Wi-Fi connection of at least 10 Mbps is needed for an update of up to 50 MB. No connection is needed to use the app offline after the first database download.
 
-4.3.	User Experience (Required)
+4.3.	User Experience
 4.3.1.	Specification 1
 •	Requirement ID: UX1
 •	Description: Create Account and Login screens.
@@ -505,12 +517,12 @@ IR3	The project team must use GitHub for document storage and version control, J
 
 4.3.6. User Interface Wireframes
 
-The wireframes below show the app’s screens 
-
+The wireframes below show the app’s screens
+Wireframe image: see the User Interface Wireframes figure in the Word version of this document.
  
  
 
-4.4.	Architecture 
+4.4.	Architecture
 4.4.1.	Specification 1
 •	Requirement ID: ARCH1
 •	Description: Front end and back end structure.
@@ -531,7 +543,7 @@ When a network connection is available, changes made to the local database shall
 •	Requirement: The app shall send event reminders through the iOS Notifications API so they appear on the phone’s lock screen at the time (number of minutes before the event) that the user chose.
 
  
-4.5.	Database 
+4.5.	Database
 
 4.5.1.	Specification 1
 Requirement ID: DB1
@@ -551,7 +563,16 @@ All cat-care, recommendation, event, reminder, and related data shall be represe
 
 While offline, users shall be able to create, view, update, and manage cat-care information and events using the local SQLite database. When Internet connectivity is restored, the system shall synchronize locally modified records to PostgreSQL and download any cloud updates to SQLite to ensure both databases remain consistent. With synchronization, the system shall use encrypted HTTPS connections that are secured through TLS in order to keep data protected during this process. Then, the request to sync shall be authenticated and verify that the users are authorized to access and manage the uploads that are being synchronized using this multiple layered defense.
 
-4.5.3. Entity Relationship Diagram (ERD)
+4.5.3. Specification 3
+Requirement ID: DB3
+Description: Automatic Update of Cat Veterinary and Vaccine Records
+Requirement: The CATalog system shall automatically update the cat's veterinary appointment list and vaccine list in the database when a user marks a veterinary appointment event or vaccine event as done in the Calendar.
+
+When a veterinary appointment event is marked as done, the system shall update the associated cat's veterinary appointment records. When a vaccine event is marked as done, the system shall update the associated cat's vaccine records.
+
+These updates shall be saved in the local SQLite database and synchronized with the cloud PostgreSQL database when an Internet connection is available.
+
+4.5.4. Entity Relationship Diagram (ERD)
 
 
                               +------------------------+
@@ -633,15 +654,15 @@ When the application is offline, all additions, modifications, and deletions are
 Database synchronization is performed only when a secure network connection is available. All data transmitted between the local and cloud databases is protected using encrypted communication protocols such as Transport Layer Security (TLS) to prevent unauthorized interception or modification during transmission. Authentication and access controls are used to ensure that only authorized application instances can read from or write to the cloud database. Synchronization transactions are validated before being applied to maintain data integrity and consistency between the local and cloud copies of the database.
 
  
-4.6.	Top-level Classes 
+4.6.	Top-level Classes
 4.6.1. Specification 1
 Requirement ID: CLASS 1
-Description: User Account 
-Requirement: The UserAccount class shall include attributes for the userID, username, password hash, email, phone number, [[photo, account creation date, and]] a two-factor authentication, with methods for creating accounts, logging in, using the same two-factor authentication, and managing account details. 
+Description: User Account
+Requirement: The UserAccount class shall include attributes for the userID, username, password hash, email, phone number, [[photo, account creation date, and]] a two-factor authentication, with methods for creating accounts, logging in, using the same two-factor authentication, and managing account details.
 
 4.6.2. Specification 2
 Requirement ID: CLASS 2
-Description: Cat Profile 
+Description: Cat Profile
 Requirement: The CatProfile class shall include attributes for catID, name, date of birth, photo, breed, weight, vaccines, and vet_appointments (lists of the cat’s vaccines and vet appointments, each with a date), with methods for adding any details, deleting, simply viewing the cat profiles, and generating recommendations with the generate_recommendations() method.
 
 4.6.3. Specification 3
@@ -680,7 +701,7 @@ Requirement: The DatabaseSync class shall include attributes for cloud database 
 
 
 4.7.	Data Flow and States
-4.7.1.	Specification 1: 
+4.7.1.	Specification 1:
 Requirement ID: DF1
 Description: Cat profile and personalized recommendations data flow.
 Requirement: The CATalog system shall allow the signed-in user to create and update any stored cat profiles linked to their account by entering in information about their cat and should generate personalized cat-care suggestions/events based solely on the cats information and predetermined event/recommendation foramts, generating updated recommendations when the user edits the cat's profile.
@@ -708,41 +729,41 @@ Description: Offline synchronization and failures data flow.
 Requirement: Application code modules create and modify objects made from the top-level classes (section 4.6) when the user performs actions in the app. The Object-Relational Mapping (ORM) tool translates these object changes to the local database tables. Local database updates are uploaded to the cloud database when the app is connected to the Internet. Cloud database updates are downloaded to the local database when the app is connected to the Internet. If the app loses its connection to the Internet during database synchronization (uploads and downloads), the upload/download does not complete and is restarted from the beginning when the app connects to the Internet again.
 
 
-4.8.	Reports (Required)
+4.8.	Reports
 4.8.1.	Specification 1:
 
 Requirement ID: Report1
 
-Description: Cat Information Report 
+Description: Cat Information Report
 Requirement: The system shall generate and display the cat information report whenever a user views or updates a cat profile.
 
-Report Contents: 
-* Cat name 
+Report Contents:
+* Cat name
 * Date of birth/age
-* Breed 
+* Breed
 * Weight
 * Medical Conditions
-* Dietary information 
-* Vaccination history 
+* Dietary information
+* Vaccination history
 * Veterinary appointment history
 * Other profile information entered by the user
 
-Generation Conditions: 
+Generation Conditions:
 
 * Generated when the user selects View/Update Cat Profile option from the Cat Profiles page.
-* Refreshed immediately after any cat profile information is modified and saved. 
+* Refreshed immediately after any cat profile information is modified and saved.
 
 Display Format:
 
-* Displayed within the application's View/Update Cat Information page. 
-* Presented as a structured profile view containing current cat information and associated medical history records. 
-* No separate downloadable file is generated. 
+* Displayed within the application's View/Update Cat Information page.
+* Presented as a structured profile view containing current cat information and associated medical history records.
+* No separate downloadable file is generated.
 
 Historical Information Display:
 
 * Vaccination history and veterinary appointment history shall remain accessible and be displayed in chronological order.
 
-* Historical medical records shall not be overwritten when profile information is updated. 
+* Historical medical records shall not be overwritten when profile information is updated.
 
 4.8.2. Specification 2:
 
@@ -873,4 +894,3 @@ The CATalog application is designed to be intuitive and easy to use with minimal
 
 5.	Appendixes (Optional)
 	
-
