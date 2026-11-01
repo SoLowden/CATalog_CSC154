@@ -451,8 +451,14 @@ NFR3	Usability: A new user must be able to add their first cat profile within 5 
 NFR4	Compatibility: The application must work on the latest version of iOS.	M
 NFR5	Performance: The application should have a latency of no more than 5 seconds to load initially upon opening the app.	S
 NFR6	Reliability: The offline database must be available 99.99% of the time when the user is using the app while not connected to the Internet, measured as the percentage of offline app launches in which the downloaded database loads successfully.	M
+<<<<<<< Updated upstream
 NFR7	Performance: Downloads of new versions of the database should only download the updated parts (rather than a whole new copy), resulting in a download time of 2 minutes or less for an update of up to 50 MB over a Wi-Fi connection of at least 10 Mbps.		S
 NFR8	Reliability: If the app is interrupted before it can complete the download of a new version of the database, it holds on to the data it has downloaded but does not use it. The download starts up again once connected to the Internet and finishes.	M
+=======
+NFR7	Performance: Downloads of new versions of the database should only download the updated parts (rather than a whole new copy) and a result should have a download time of 2 minutes or less for an update of up to 50 MB over a Wi-Fi connection of at least 10 Mbps download speed.		S
+NFR8	Reliability: If the app is interrupted before it can complete the download or upload of a new version of the database, it must discard the download/upload in progress and retry the download/upload once connected again to a stable Internet connection.	M
+NFR9	Performance: Uploads of new versions of the database should only upload the updated parts (rather than a whole new copy) and as a result should have an upload time of 5 minutes or less for an update of up to 50 MB over a Wi-Fi connection of at least 5 Mbps upload speed.  S
+>>>>>>> Stashed changes
 
 
 3.5.	Implementation (Performance) Requirements (Optional)
@@ -477,48 +483,63 @@ IR3	The project team must use GitHub for document storage and version control, J
 4.2.1.	Specification 1
 •	Requirement ID: HW1
 •	Description: User device.
-•	Requirement: The system shall run on an iOS phone using the latest version of iOS. The phone shall be able to show iOS notifications on its lock screen for event reminders, and shall have at least 500 MB of free storage for the app, the downloaded (offline) database, and the cat profile and calendar data stored on the device so that recommendations and reminders can be used without an Internet connection. The free storage shall include room to keep the previous version of the downloaded database while a database update of up to 50 MB (see NFR7) is being downloaded. iPhones currently sold by Apple start at 128 GB of storage or more, so this minimum is not expected to rule out any current device.
+•	Requirement: The system shall run on an iOS phone using the latest version of iOS. The phone shall be able to show iOS notifications on its lock screen for event reminders, and shall have at least 500 MB of free storage for the app, the downloaded (offline) database, and the cat profile and calendar data stored on the device so that recommendations and reminders can be used without an Internet connection. The free storage shall include room to keep the previous version of the downloaded database while a database update of up to 50 MB (see NFR7) is being downloaded. iPhones currently sold by Apple start at 128 GB of storage or more, so this minimum is not expected to rule out any modern device.
 
 4.2.2. Specification 2
 •	Requirement ID: HW2
 •	Description: Cloud database server.
-•	Requirement: The system shall use a cloud-hosted server to store the cloud database, which holds the user account information, cat profile information, the data used to generate recommendations, and to provide the latest version of the database for the app to download.  The cloud-hosted server shall run the cloud database (PostgreSQL, see DB1) with at least 2 vCPUs, 4 GB of RAM, and 50 GB of SSD storage, which is enough for a medium-sized user base. The server’s storage shall be able to be increased as the number of users, cat profiles, and events grows, without replacing the database.
+•	Requirement: The system shall use a cloud-hosted server to store the cloud database, which holds the user account information, cat profile information, and the data used to generate recommendations. The cloud-hosted server is used to provide the latest version of the database for the app to download. The cloud-hosted server shall run the cloud database (PostgreSQL, see DB1) with at least 2 vCPUs, 4 GB of RAM, and 50 GB of SSD storage, which is enough for a medium-sized user base. The server’s storage shall be able to be increased as the number of users, cat profiles, and events grows, without replacing the database.
 
 4.2.3. Specification 3
 •	Requirement ID: HW3
 •	Description: Network connectivity.
-•	Requirement: The user's device shall be able to connect to the Internet to download the database for the first time and to download database updates. To meet the 2-minute update download target in NFR7, a Wi-Fi connection of at least 10 Mbps is needed for an update of up to 50 MB. No connection is needed to use the app offline after the first database download.
+•	Requirement: The user's device shall be able to connect to the Internet to download the database for the first time, download database updates, and upload local database changes to the cloud database. To meet the 2-minute update download target in NFR7, a Wi-Fi connection of at least 10 Mbps download speed is needed for an update of up to 50 MB. To meet the 5-minute local database changes upload target in NFR9, a Wi-Fi connection of at least 5 Mbps upload speed is needed for an update of up to 50 MB. No connection is needed to use the app offline after the first database download.
 
 4.3.	User Experience
 4.3.1.	Specification 1
 •	Requirement ID: UX1
 •	Description: Create Account and Login screens.
-•	Requirement: The system shall provide a Create Account screen (username, password, email, phone number, and a 2FA method of phone number or email) and a Login screen (username and password) with a link to create an account. The Login screen shall ask for 2FA on the first login after account creation, on a new device, and when 2FA has not been done in the last 30 days.
+•	Requirement: The system shall provide a Create Account screen requiring that the user enter a username, password, email or phone number, and choose a 2FA method of phone number or email. The system shall provide a Login screen (username and password) with a link to create an account. The Login screen shall ask for 2FA on the first login after account creation, on a new device, and when 2FA has not been done in the last 30 days.
 
 4.3.2. Specification 2
 •	Requirement ID: UX2
 •	Description: Cat Profiles screen.
-•	Requirement: The system shall provide a Profiles screen that lists the user’s cats and lets the user select a cat, add a cat, delete a cat, and update a cat’s information. Clicking on delete cat or update cat info shall prompt the user to select a cat. After a cat’s information is updated, the user shall be taken to the recommendations screen.
+•	Requirement: The system shall provide a Profiles screen that lists the user’s cats and lets the user select a cat, add a cat, delete a cat, and view and update a cat’s information. After a cat’s information is updated, the user shall be taken to the recommendations screen.
 
 4.3.3. Specification 3
 •	Requirement ID: UX3
-•	Description: Main Screen / Recommendations screen.
-•	Requirement: The system shall provide a Recommendations screen that shows text recommendations and suggested events for a cat, after the user updates the cat or chooses a concern or question from a list. For each suggested event, the system shall ask the user whether to add it to the calendar (yes or no). Recommendations shall be filled in from a predetermined format using the cat’s information (not generated by an LLM) and shall not name specific businesses.
+•	Description: Care for Your Cat / Recommendations screen.
+•	Requirement: The system shall provide a Recommendations screen that shows text recommendations and suggested events for a cat. The app switched to this screen automatically after the user updates their cat's information. The user can also manually navigate to this screen and manually choose which cat to display recommendations and suggested events for. For each suggested event, the system shall give the user the option to add it to the calendar or not.
 
 4.3.4. Specification 4
 •	Requirement ID: UX4
 •	Description: Calendar screen.
-•	Requirement: The system shall provide a Calendar screen where the user can view events, add suggested events, add, edit, mark as done, and delete events (including time, location, and one-time or recurring with frequency), and view past events with an indicator showing whether each was marked done. The user shall be able to turn on notifications for one event, a series of events, or all events, and choose how long before the event to be notified.
+•	Requirement: The system shall provide a Calendar screen where the user can view events, add suggested events, add, edit, mark as done, and delete events, and view past events with an indicator showing whether each was marked done. The user shall be able to turn on notifications for events and choose how long before the event to be notified.
 
 4.3.5. Specification 5
 •	Requirement ID: UX5
 •	Description: Event notifications.
-•	Requirement: The system shall show event reminders as iOS notifications on the phone’s lock screen, listing the event, the cat’s name, and the event time, at the time before the event that the user chose (for example, “3pm feeding for [CAT NAME]”).
+•	Requirement: The system shall display event reminders at the time before the event that the user chose as iOS notifications on the user's iPhone's lock screen. Notifications list the event, the cat’s name, and the event time. For example, “3pm feeding for [CAT NAME]."
 
-4.3.6. User Interface Wireframes
+4.3.6. Specification 6
+•	Requirement ID: UX6
+•	Description: User Profile screen.
+•	Requirement: The system shall have a screen where the user can see and update their current profile information apart from their password including username, profile picture, phone number, and email.
 
+4.3.7. Specification 7
+•	Requirement ID: UX7
+•	Description: Help screen.
+•	Requirement: The system shall have a screen where the user can view help documentation and tutorials for the app.
+
+
+4.3.8. User Interface Wireframes
+
+<<<<<<< Updated upstream
 The wireframes below show the app’s screens
 Wireframe image: see the User Interface Wireframes figure in the Word version of this document.
+=======
+
+>>>>>>> Stashed changes
  
  
 
@@ -526,16 +547,16 @@ Wireframe image: see the User Interface Wireframes figure in the Word version of
 4.4.1.	Specification 1
 •	Requirement ID: ARCH1
 •	Description: Front end and back end structure.
-•	Requirement: The system shall have an iOS front end (Main Screen/Recommendations, Calendar, Login, Profiles, Create Account, and Notifications screens) and a back end (an offline database on the user’s device, a cloud database, and the iOS Notifications API). The front end screens send what the user does to the app code modules (see section 4.9). The modules create and change objects made from the top-level classes (section 4.6), and the ORM tool saves those changes in the local database on the phone. The modules send reminders to the iOS Notifications API (see INT3 and EXT1).
+•	Requirement: The system shall have an iOS front end consisting of an application with screens including Care for Your Cat/Recommendations, Calendar, Login, Cat Profiles, Create Account, Help, User Profile, and Notifications screens and a back end consisting of an offline database stored on the user’s device, a cloud database, and the iOS Notifications API. The front end screens send information the user enters to the app code modules (see section 4.9). The modules create and change objects made from the top-level classes (section 4.6), and the ORM tool saves those changes in the local database on the phone. The modules send reminders to the iOS Notifications API (see INT3 and EXT1).
  
 4.4.2.	Specification 2
 •	Requirement ID: ARCH2
 •	Description: Cloud database, offline database, and data synchronization.
-•	Requirement: The CATalog system shall maintain both a cloud database and a local offline database. The cloud database shall store recommendation data and the user's encrypted account, cat profile, event, reminder, and cat-care information. The application shall maintain a synchronized local database to support offline operation and allow users to access application features without an active Internet connection.
+•	Requirement: The CATalog system shall maintain both a cloud database and a local offline database. The cloud database shall store recommendation data and the user's encrypted account, cat profile, event, reminder, and cat care information. The application shall maintain a synchronized local database to allow users to use the application without an active Internet connection.
  
-All application data shall be represented as objects within the application layer. Object Relational Mapping (ORM) tools shall be used to translate application objects into relational database records for storage and retrieval. When objects are modified, the corresponding database records shall be updated automatically through the ORM layer.
+All application data shall be represented as objects within the application layer. Object Relational Mapping (ORM) tool technology shall be used to translate application objects into relational database records for storage and retrieval. When objects are modified, the corresponding database records shall be updated automatically through the ORM layer.
  
-When a network connection is available, changes made to the local database shall be synchronized to the cloud database, and updates from the cloud database shall be downloaded and applied to the local database. The local database shall continue to provide data access when connectivity is unavailable. An Internet connection is required for initial database synchronization and for subsequent synchronization updates. Local database updates are uploaded to the cloud database when the app is connected to the Internet, and cloud database updates are downloaded to the local database when the app is connected to the Internet (see EXT3). If the app loses its Internet connection during an upload or download, it does not finish and starts over from the beginning when the app connects to the Internet again (see UC8 and NFR8).
+When a network connection is available, changes made to the local database shall be synchronized to the cloud database, and updates to the cloud database shall be downloaded and applied to the local database. The local database shall continue to provide data access when Internet connectivity is unavailable. An Internet connection is required for the initial database download and for subsequent synchronization updates. Local database updates are uploaded to the cloud database when the app is connected to the Internet, and cloud database updates are downloaded to the local database when the app is connected to the Internet (see EXT3). If the app loses its Internet connection during an upload or download, it does not finish the update and starts the update over from the beginning when the app connects to the Internet again (see UC8 and NFR8).
  
 4.4.3.	Specification 3
 •	Requirement ID: ARCH3
@@ -548,29 +569,38 @@ When a network connection is available, changes made to the local database shall
 4.5.1.	Specification 1
 Requirement ID: DB1
 Description: User Account and Cat Profile Storage
-Requirement: The CATalog system shall use a PostgreSQL database in the cloud and a SQLite database on the user's device to store and manage user accounts and their associated cat profiles. User's account information shall be protected using salted password hashes, and are stored in both databases.
+Requirement: The CATalog system shall use a PostgreSQL database in the cloud and a SQLite database on the user's device to store and manage user accounts and their associated cat profiles.
 
-All user account and cat profile information shall be represented as application objects. ORM technology shall be used to map user account and cat profile objects to their corresponding database records in both PostgreSQL and SQLite databases. Database records retrieved from storage shall be translated into application objects when used by the application. Changes made to user account or cat profile objects shall automatically update the corresponding database records using the ORM.
+All user account and cat profile information shall be represented as objects in the application layer. ORM technology shall be used to map user account and cat profile objects to their corresponding database records in both PostgreSQL and SQLite databases. Database records retrieved from storage shall be translated into application objects when used by the application. Changes made to user account or cat profile objects shall automatically update the corresponding database records using ORM.
 
 The system shall support both online and offline access. Changes made to the local account and profile data shall be stored in SQLite and sent to PostgreSQL when the device connects to the internet again, completing the synchronization of data versions.
 
 4.5.2. Specification 2
 Requirement ID: DB2
-Description: Cat Care Information, Recommendations, and Event Handling
-Requirement: The CATalog system shall store cat-care information, recommendations, calendar events, recurring event information, event status data, reminders, and event details in both the cloud PostgreSQL database and the local SQLite database.
+Description: Cat Care Information, Recommendations, and Calendar Events
+Requirement: The CATalog system shall store cat care information, recommendations, calendar events, recurring event information, event status data, reminders, event details, and suggested event data in both the cloud PostgreSQL database and the local SQLite database.
 
-All cat-care, recommendation, event, reminder, and related data shall be represented as objects within the application. ORM technology shall be used to translate these objects into database records for storage and retrieval. Records retrieved from the database shall be converted into application objects before being processed by the application. Any modifications made to application objects shall automatically update the corresponding records in the database through ORM.
+All cat care, recommendation, event, reminder, and related data shall be represented as objects within the application. ORM technology shall be used to translate these objects into database records for storage and retrieval. Records retrieved from the database shall be converted into objects before being processed by the application layer. Any modifications made to objects in the application layer shall automatically update the corresponding records in the database through ORM.
 
-While offline, users shall be able to create, view, update, and manage cat-care information and events using the local SQLite database. When Internet connectivity is restored, the system shall synchronize locally modified records to PostgreSQL and download any cloud updates to SQLite to ensure both databases remain consistent. With synchronization, the system shall use encrypted HTTPS connections that are secured through TLS in order to keep data protected during this process. Then, the request to sync shall be authenticated and verify that the users are authorized to access and manage the uploads that are being synchronized using this multiple layered defense.
+While offline, users shall be able to create, view, update, and manage cat care information and events using the local SQLite database. When Internet connectivity is restored, the system shall synchronize locally modified records to PostgreSQL and download any cloud updates to SQLite to ensure both databases remain consistent with each other and contain each other's latest updates. With synchronization, the system shall use encrypted HTTPS connections that are secured through TLS in order to keep data protected during this process. Then, the request to sync shall be authenticated and verify that the users are authorized to access and manage the uploads that are being synchronized using this multi-layered defense.
 
 4.5.3. Specification 3
 Requirement ID: DB3
+<<<<<<< Updated upstream
 Description: Automatic Update of Cat Veterinary and Vaccine Records
 Requirement: The CATalog system shall automatically update the cat's veterinary appointment list and vaccine list in the database when a user marks a veterinary appointment event or vaccine event as done in the Calendar.
 
 When a veterinary appointment event is marked as done, the system shall update the associated cat's veterinary appointment records. When a vaccine event is marked as done, the system shall update the associated cat's vaccine records.
 
 These updates shall be saved in the local SQLite database and synchronized with the cloud PostgreSQL database when an Internet connection is available.
+=======
+Description: Local and cloud databases
+Requirement: The application maintains two synchronized copies of its data: a local database stored on the user's device and a cloud database hosted on remote servers. All data is stored locally to ensure the application remains functional when an internet connection is unavailable. The same data is also stored in the cloud to support backup, synchronization across devices, and long-term data persistence.
+
+When the application is offline, all additions, modifications, and deletions are recorded in the local database. Once an internet connection becomes available, the application automatically uploads any pending local changes to the cloud database. Likewise, the application downloads updates made in the cloud database. Cloud-originated updates are expected to occur primarily in the RECOMMENDATIONS and EVENT_SUGGESTIONS tables because these tables contain recommendation content generated and maintained independently of user-entered data.
+
+Database synchronization is performed only when a secure network connection is available. All data transmitted between the local and cloud databases is protected using encrypted communication protocols such as Transport Layer Security (TLS) to prevent unauthorized interception or modification during transmission. Authentication and access controls are used to ensure that only authorized application instances can read from or write to the cloud database. Synchronization transactions are validated before being applied to maintain data integrity and consistency between the local and cloud copies of the database.
+>>>>>>> Stashed changes
 
 4.5.4. Entity Relationship Diagram (ERD)
 
@@ -604,13 +634,13 @@ These updates shall be saved in the local SQLite database and synchronized with 
                                            |
           +-----------------------+--------+-----------------+---------------------------+
           | N                     | N                        | N                         | N
-+-------------------+   +-------------------+   +-------------------------+   +--------------------+
-|      VACCINES     |   |  VET_APPOINTMENTS |   |     RECOMMENDATIONS     |   |     CAT_EVENTS     |
-+-------------------+   +-------------------+   +-------------------------+   +--------------------+
-| vaccine_id (PK)   |   | vet_appt_id (PK)  |   | recommendation_id (PK)  |   | event_id (PK, FK)  |
-| cat_id (FK)       |   | cat_id (FK)       |   | cat_id (FK)             |   | cat_id (PK, FK)    |
-| vaccine_name      |   | vet_name          |   | template_id (FK)        |   | generated_at       |
-| duration          |   | date              |   | recommendation_text     |   | database_version   |
++-------------------+   +---------------------+ +-------------------------+  +--------------------+
+|  CAT_VACCINES     |   | CAT_VET_APPOINTMENTS| |     CAT_RECOMMENDATIONS |  |   CAT_EVENTS       |
++-------------------+   +--------------------+  +-------------------------+  +--------------------+
+| vaccine_id (CPK)  |   | vet_appt_id (CPK) |   | recommendation_id (CPK) |   | event_id (PK, FK)  |
+| cat_id (CPK)      |   | cat_id (CPK)      |   | cat_id (CPK)            |   | cat_id (PK, FK)    |
+| vaccine_name      |   | vet_name          |   |                         |   | generated_at       |
+| duration          |   | date              |   |                         |   | database_version   |
 | date              |   +-------------------+   | generated_at            |   +--------------------+
 +-------------------+                           | database_version        |              | N
                                                 +-------------------------+              |
@@ -618,23 +648,23 @@ These updates shall be saved in the local SQLite database and synchronized with 
                                                              |                +--------------------+
                                                              | 1              |       EVENTS       |
                                           +----------------------------+      +--------------------+
-                                          |  CARE_GUIDANCE_TEMPLATES   |      | event_id (PK)      |
+                                          |  RECOMMENDATIONS           |      | event_id (PK)      |
                                           +----------------------------+      | event_name         |
-                                          | template_id (PK)           |      | event_type         |
-                                          | topic                      |      | description        |
+                                          | recommendation_id (PK)     |      | event_type         |
+                                          |                            |      | description        |
                                           | category                   |     1| date               |
-                                          | recommendation_template    |   +--| time               |
-                                          | breed_applicable           |   |  | is_recurring       |
-                                          | min_age_applicable         |   |  | frequency          |
-                                          | max_age_applicable         |   |  | marked_done        |
-                                          | min_weight_applicable      |   |  | custom_event       |
-                                          | max_weight_applicable      |   |  | suggested_event    |
-                                          +----------------------------+   |  | created_at         |
-                                                                           |  | database_version   |
-                                                                           |  +--------------------+
+                                          | recommendation_text        |   +--| time               |
+                                          | breed                      |   |  | is_recurring       |
+                                          | min_age                    |   |  | frequency          |
+                                          | max_age                    |   |  | marked_done        |
+                                          | min_weight                 |   |  | custom_event       |
+                                          | max_weight                 |   |  | suggested_event    |
+                                          | date_last_vet_appt         |   |  | created_at         |
+                                          | vaccine_list               |   |  |		           |
+                                          +----------------------------+   |  +--------------------+
                                                                            |             | 1
                                           +--------------------------+     |             |
-                                          |    EVENT_SUGGESTIONS     |     |             | N
+                                          |    EVENT_SUGGESTIONS     |     |             | 1
                                           +--------------------------+     |  +--------------------+
                                           | suggestion_id (PK)       |     |  |     REMINDERS      |
                                           | event_id (FK)            |     |  +--------------------+
@@ -647,11 +677,7 @@ These updates shall be saved in the local SQLite database and synchronized with 
                                           | vaccine_list             |
                                           +--------------------------+
 
-The application maintains two synchronized copies of its data: a local database stored on the user's device and a cloud database hosted on remote servers. All user-generated data, including cat profiles, cat events, health records, and application settings, are stored locally to ensure the application remains functional when an internet connection is unavailable. The same data is also stored in the cloud to support backup, synchronization across devices, and long-term data persistence.
 
-When the application is offline, all additions, modifications, and deletions are recorded in the local database. Once an internet connection becomes available, the application automatically uploads any pending local changes to the cloud database. Likewise, the application downloads updates made in the cloud database. Cloud-originated updates are expected to occur primarily in the RECOMMENDATIONS and EVENT_SUGGESTIONS tables because these tables contain recommendation content generated and maintained independently of user-entered data.
-
-Database synchronization is performed only when a secure network connection is available. All data transmitted between the local and cloud databases is protected using encrypted communication protocols such as Transport Layer Security (TLS) to prevent unauthorized interception or modification during transmission. Authentication and access controls are used to ensure that only authorized application instances can read from or write to the cloud database. Synchronization transactions are validated before being applied to maintain data integrity and consistency between the local and cloud copies of the database.
 
  
 4.6.	Top-level Classes
@@ -870,7 +896,7 @@ The CATalog application generates several outputs to assist users in managing th
 •	Calendar views displaying upcoming and past cat care events.
 •	Event history displays showing whether past events were completed.
 iOS notification reminders containing the event name, cat name, and scheduled event time.
-•	User profile screens displaying stored cat information and health records.
+•	Cat profile screens displaying stored cat information and health records.
 
 4.12.	Configuration Data (Optional)
 The following information can be configured by users:
