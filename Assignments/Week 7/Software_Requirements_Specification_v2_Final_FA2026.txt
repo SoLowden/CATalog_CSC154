@@ -391,9 +391,9 @@ When a team member finishes a deliverable and saves it in GitHub, they move the 
 ID	Description	MOSCOW
 BR1	The system must provide cat owners a centralized platform to manage all aspects of their cats' care.	M
 BR2	The system must provide personalized cat care recommendations based on information entered for each cat.		M
-BR3	The system must provide a calendar for cat care activities, including but not limited to feeding, grooming, vaccinations, medications, and veterinary appointments.	M
+BR3	The system must provide a calendar for cat care activities, including but not limited to feeding, grooming, vaccinations, and veterinary appointments.	M
 BR4	The system should provide reminders for upcoming cat care activities.	S
-BR5	The system must allow cat owners to use the app and receive recommendations while offline	M
+BR5	The system must allow cat owners to use the app and receive recommendations while offline.	M
 BR6	The system must provide cat owners with a history of their cats' care activities, including whether each was completed, going back to their first use of the app.	M
 BR7	The system must protect user accounts and cat information from unauthorized access.	M
 BR8	The system should provide cat owners with faster and more relevant answers to cat care questions by tailoring recommendations to their specific cat.	S
@@ -409,31 +409,28 @@ UR3	Users must be able to receive personalized cat care recommendations based on
 UR4	Users must be able to view a calendar containing their cat care events and reminders.	M
 UR5	Users must be able to add events to the calendar, indicate whether they are one-time or recurring events, edit them, mark them as done, and remove them at any time.	M
 UR6	Users should be able to receive notifications on their phone for upcoming care events, such as veterinary appointments or vaccinations, and choose which events send notifications and how long before each event the notifications are sent.	S
-UR7	Users should have the option to add events suggested by the app when receiving care recommendations to the calendar.	S
-UR8	Users must be able to select one of their cats and choose a concern or question from a list to receive recommendations related to it.	M
-UR9	Users must be able to use the app and receive recommendations while offline.	M
-UR10	Users must be able to view their past events and whether each was marked done.	M
+UR7	Users must have the option to add care events suggested by the app to the calendar.	M
+UR8	Users must be able to use the app and receive recommendations while offline.	M
+UR9	Users must be able to view their past events and whether each was marked done.	M
 
 3.3.	Functional Requirements
 ID	Description	MOSCOW
-FR1	The system must have access to an online database of cat care information when connected to the Internet.	M
-FR2	The system must allow a new user to create an account by providing a username, password, email address, and phone number, and by selecting a two-factor authentication (2FA) method (phone number or email).	M
+FR1	The system, when connected to the Internet, must have access to a database stored in the cloud containing cat care information.	M
+FR2	The system must allow a new user to create an account by providing a username, password, email address and/or phone number, and by selecting a two-factor authentication (2FA) method (phone number or email).	M
 FR3	The system must allow a registered user to log in securely with their username and password.	M
 FR4	The system must require two-factor authentication (2FA) using the user’s chosen method (phone number or email) on the user’s first login after creating an account, on a new device, and when the user has not completed 2FA in the last 30 days, and must deny access if the verification code entered is incorrect.	M
-FR5	The system must allow users to create, view, edit, and delete a profile for each of their cats (name, age, breed, weight).	M
-FR6	The system must allow users to record and view a cat's health information, such as vaccinations, medications, and vet visits.	M
+FR5	The system must allow users to create, view, edit, and delete a profile for each of their cats containing the cat's name, date of birth, breed, weight, list of vaccinations, and list of past vet appointments.	M
+FR6	The system should allow users to record and view a cat's health information including vaccinations and vet visits.	S
 FR7	The system must send reminders to users for upcoming cat care events when the user turns on this feature.	M
-
-FR8	The system must download the latest version of the online database for offline use whenever connected to the Internet and a new database version is available.	M
+FR8	The system must synchronize the local and online database versions so that each reflects the latest updates in the other whenever connected to the Internet.	M
 FR9	The system must allow users to add events to their calendar, either by accepting the events the app suggests or by entering their own custom events.	M
 FR10	The system must allow users to make each event a one-time event or a recurring event.	M
 FR11	The system must allow users to edit an event.	M
 FR12	The system must allow users to mark an event as done.	M
 FR13	The system must allow users to delete an event.	M
-FR14	The system must generate personalized recommendations for a cat by comparing the cat’s information to the cat information in the database, then filling in the matching guidance. Recommendations must not name specific businesses.	M
+FR14	The system must generate personalized recommendations for a cat by comparing the cat’s information to the cat information in the database, then filling in the matching guidance.	M
 FR15	The system must refresh a cat’s recommendations and suggested events whenever the user updates that cat’s information.	M
-FR16	The system must show related recommendations for a selected cat when the user picks a concern or a question from a pre-generated list.	M
-FR17	The system must keep track of a user’s past events, including whether each one was marked done, and let the user look back at them as far back as the first time they used the app.	M
+FR16	The system must keep track of a user’s past events, including whether each one was marked done, and let the user look back at them as far back as the first time they used the app.	M
 
 3.4.	Non-Functional Requirements
 ID	Description	MOSCOW
@@ -443,8 +440,9 @@ NFR3	Usability: A new user must be able to add their first cat profile within 5 
 NFR4	Compatibility: The application must work on the latest version of iOS.	M
 NFR5	Performance: The application should have a latency of no more than 5 seconds to load initially upon opening the app.	S
 NFR6	Reliability: The offline database must be available 99.99% of the time when the user is using the app while not connected to the Internet, measured as the percentage of offline app launches in which the downloaded database loads successfully.	M
-NFR7	Performance: Downloads of new versions of the database should only download the updated parts (rather than a whole new copy), resulting in a download time of 2 minutes or less for an update of up to 50 MB over a Wi-Fi connection of at least 10 Mbps.		S
-NFR8	Reliability: If the app is interrupted before it can complete the download of a new version of the database, it holds on to the data it has downloaded but does not use it. The download starts up again once connected to the Internet and finishes.	M
+NFR7	Performance: Downloads of new versions of the database should only download the updated parts (rather than a whole new copy) and a result should have a download time of 2 minutes or less for an update of up to 50 MB over a Wi-Fi connection of at least 10 Mbps.		S
+NFR8	Reliability: If the app is interrupted before it can complete the download or upload of a new version of the database, it must discard the download/upload in progress and retry the download/upload once connected again to a stable Internet connection.	M
+NFR9	Performance: Uploads of new versions of the database should only upload the updated parts (rather than a whole new copy) and as a result should have an upload time of 5 minutes or less for an update of up to 50 MB over a Wi-Fi connection of at least 10 Mbps upload speed.  S
 
 
 3.5.	Implementation (Performance) Requirements (Optional)
