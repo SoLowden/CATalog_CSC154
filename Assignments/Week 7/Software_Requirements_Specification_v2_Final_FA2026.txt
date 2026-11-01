@@ -119,7 +119,7 @@ marked done, going back to the first time they used the app.
 * Events can be created based on suggested events from the app or users may 
 enter their own custom events. 
 * A back-end database stored in the cloud that will store the cat profile information 
-and support recommendation generation. 
+and support recommendation as well as event generation. 
 * App can be used and recommendations generated using a downloaded version of 
 the database while offline. 
 * When the app is connected to the Internet, the latest version of the database in 
@@ -135,6 +135,7 @@ will not recommend taking it to Banfield Pet Hospital specifically.
 * When an updated version of the database is downloaded, recommendations and 
 events created based on the previous version of the database are not updated 
 based on the new database's information.
+
 
 1.3.	Project Overview 
 CATalog is an iOS-based cat care management application intended to help cat 
@@ -170,14 +171,9 @@ Sprint 4: Presentation and Evaluation	November 2, 2026 – November 29, 2026	- F
 
 Resources 
 The project is carried out by a six-member team (a project manager and five team 
-members) using Microsoft Teams for communication, Jira for sprint planning and task 
-tracking, GitHub for document storage and version control, and Blackboard for submitting 
-deliverables. See Sections 2.5 and 2.6 for details. 
- 
+members) using Microsoft Teams for communication, Jira for sprint planning and task tracking, GitHub for document storage and version control, and Blackboard for submitting deliverables. See Sections 2.5 and 2.6 for details. 
 
 Expected Deliverables 
-Project deliverables include: 
- 
 - Weekly Progress Status Reports 
 - Sprint Planning Documents 
 - Sprint Review Documents 
@@ -189,7 +185,6 @@ Project deliverables include:
 - Self and Peer Evaluations 
  
 Success Criteria 
-The project will be considered successful if: 
 - All required course deliverables are completed and submitted on time. 
 - The SRS accurately captures business, user, functional, and non-functional 
 requirements. 
@@ -198,18 +193,18 @@ functionality.
 - Sprint activities are completed according to the project schedule. 
 - Team members effectively collaborate using Agile Scrum practices and agreed 
 upon project management tools. 
-- The resulting documentation provides a complete and well-defined blueprint for 
-future implementation of the CATalog application.
+- Project deliverables provide a complete and well-defined blueprint for a future implementation of the CATalog application.
 
 2.	Project Description
 2.1.	Project Features / Functions
 * Cat Care Calendar. An in-app calendar that shows all of the user's cat care events and reminders in one place. Users can add, edit, mark as done, and delete one-time or recurring events. Events can come from the app's suggestions, or users can enter their own custom events.
-* Cat Information and Personalized Recommendations. Users enter information about their cat(s) (like age, breed, weight, and health information) and get personalized care recommendations, along with suggested care events. They can also pick a cat and choose from a list of concerns or questions to get recommendations on that topic. Recommendations are built from predetermined formats, with the fields filled in using the cat's information and the care database.  Recommendations stay general, for example, "taking a cat to an annual vet checkup" and avoid naming specific businesses. 
-* Event Reminders. Users can turn on reminders for a single event, a series of recurring events, or all events, and choose how long before the event they want to be notified. Reminders show up as iOS notifications on the user's phone (including the lock screen) and list the event, the cat's name, and the event time. 
-* Cloud Database and Offline Use. Data used to create recommendations is stored in a cloud database. In addition to data used to create recommendations based on a cat's profile information, the database also includes encrypted tables containing the user's account information and cat profile information entered by the user. The app keeps a downloaded copy of the database so users can still request and receive care recommendations when they are offline. Whenever, the app is connected to the Internet, it uses the latest cloud database and updates the downloaded copy. An Internet connection is needed for the first download of the database and for any later updates. Recommendations and events that were created from an older database version are not updated when a new version is downloaded. 
-* Account Creation and Secure Login. Users create an account with a username, a password, and a two-factor authentication (2FA) method (either phone number or email), then log in with their username and password. The username, password, and 2-factor authentication are stored in an encrypted table in the app's database. The app then asks for 2FA on the first login after creating an account, on a new device, and if the user hasn't completed 2FA in the last 30 days.
+* Cat Information and Personalized Recommendations. Users enter information about their cat(s) (like age, breed, weight, and health information) and get personalized care recommendations, along with suggested care events. Recommendations stay general, i.e., avoid naming specific businesses. For example, a recommendation might be "Take your cat to an annual vet checkup.”
+* Event Reminders. Users can turn on reminders for a single event or a series of the same recurring event and choose how long before the event they want to be notified. Reminders show up as iOS notifications on the user's iPhone lock screen and list the event, the cat's name, and the event time. 
+* Cloud Database and Offline Use. Data used to create recommendations is stored in a cloud database. In addition to data used to create recommendations based on a cat's profile information, the database also includes encrypted tables containing the user's account information and cat profile information entered by the user. The app keeps a downloaded copy of the database so users can still request and receive care recommendations when they are offline. Whenever the app is connected to the Internet, it uses the latest cloud database and updates the downloaded copy, as well as uploading any changes to the downloaded database to the cloud database. An Internet connection is needed for the first download of the database before the user can use the app for the first time and for any later application or database updates. Recommendations and events that were created from an older database version are not updated when a new version is downloaded. 
+* Account Creation and Secure Login. Users create an account with a username, a password, and a two-factor authentication (2FA) method (either phone number or email), then log in with their username and password. The username, password, and 2-factor authentication are stored in an encrypted table in the app's database. The app then asks for 2FA on the first login after creating an account, when the user logs in for the first time on a new device, and if the user hasn't completed 2FA in the last 30 days.
 * Cat Profile Management. Users can see a list of their cats, add a cat, select a cat's profile, update a cat's information, and delete a cat. Once a cat's information is updated, its recommendations are refreshed and the user is taken to the recommendations screen.
 * Event History. Users can look back at past events in the calendar and see whether each one was marked done, going back to the first time they used the app.
+
 
 
 2.2.	User Stories
@@ -217,22 +212,23 @@ future implementation of the CATalog application.
 2.2.2 As a returning user, I want to view my cat's events in the app's calendar so that I can get an overview of what is coming up for my cat's care. 
 2.2.3 As a cat owner, I want to choose which events send reminders to my phone, and how long before each event I'm notified, so that I don't have to open the app to know what's coming up for my cat(s).
 2.2.4 As a new user, I want to create an account and log in securely so that my personal information pertaining to me and my cat(s) stays protected and only I can see it. 
-2.2.5 As a cat owner, I want to update my cat's information (like weight) and get refreshed recommendations so that the advice I'm following stays accurate as my cat changes.
+2.2.5 As a cat owner, I want to update my cat's information (like weight) and get refreshed recommendations based on the new information so that the advice I'm following stays accurate as my cat changes.
 2.2.6 As a cat owner, I want to add and delete cat profiles so that the app always reflects the cat(s) I currently own.
 2.2.7 As a cat owner, I want to create, edit, and delete my own one-time or recurring events, as well as choose to add events the app suggests, so that my calendar matches my cat's actual care routine. 
 2.2.8 As a cat owner, I want to mark events as done and look back at past events so that I have a record of my cat's care and can see what I've missed.
-2.2.9 As a cat owner, I want to use the app without an Internet connection so that I can still get recommendations and event reminders when I'm offline, no matter where I am.
+2.2.9 As a cat owner, I want to use the app without an Internet connection so that I can still get recommendations and event reminders when I'm offline and no matter where I am.
+
 2.3.	Use Case
 Use Case ID	UC1
 Use Case Name	User Login
 Actor(s)	Registered User
 Precondition	User has an active account, and the app is open to the login screen
 Main Flow	1.	 User enters their username and password.
-		2.	 System verifies the credentials.
-		3.	 System grants the user access to their account.
-Alternate Flow(s) A1. Two-factor authentication required (first login after account creation, a new device, or no 2FA 					performed in the last 30 days): after step 2, the system sends a verification code by the user's chosen 2FA 				method (phone number or email). The user enters the code, and if it is correct the flow continues at step 				3. If it is incorrect, access is denied.
-       		A2. Invalid credentials: the system displays an error message and the user re-enters their username and 				password.
-       		A3. User does not have an account: the user selects "New here? Create account"
+2.	 System verifies the credentials.
+3.	 System grants the user access to their account.
+Alternate Flow(s)	        A1. Two-factor authentication required (first login after account creation, a new device, or no 2FA performed in the last 30 days): After step 2, the system sends a verification code by the user's chosen 2FA method (phone number or email). The user enters the code, and if it is correct the flow continues at step 3. If it is incorrect, access is denied.
+       A2. Invalid credentials: the system displays an error message and the user re-enters their username and password.
+       A3. User does not have an account: the user selects "New here? Create account.”
 Postcondition	User is authenticated and has access to their account.
 
 Use Case ID	UC2
@@ -241,145 +237,153 @@ Actor(s)	Registered User
 Precondition	User is logged in
 Main Flow	1.	User opens the calendar.
 2.	System displays the current month with the user's cat care events and reminders.
-3.	User selects an event to view its details (such as time, location, and whether it is one-time or recurring).
-4.	 User clicks x button to exit out of event details.
+3.	User selects an event to view its details (such as date, time, and whether it is one-time or recurring).
+4.	 User exits out of event details back to calendar screen.
 Alternate Flow(s)	        A1. Edit the event details: After step 3, user selects details of the event and changes them (e.g., changes event date and time). Flow then returns to step 4.
        A2. Mark event as done: After step 3, the user can click "mark as done" in the event details to mark the event as done. The user can click "mark as done" again to undo the change and mark the event as not done. Flow returns to step 4.
-      A3. Change calendar view: at any point after step 2 the user switches the month in the calendar they are viewing.
+      A3. Change calendar view: At any point after step 2, the user switches the month in the calendar they are viewing.
 Postcondition	The calendar displays the events and clicking on any event to view its details will show updated details if they were updated.
 
 Use Case ID	UC3
 Use Case Name	Add Custom Calendar Event
 Actor(s)	Registered User
 Precondition	User is logged in
-Main Flow	1.	User opens the calendar
+Main Flow	1.	User opens the calendar.
 2.	System displays the current month the user’s cat care events and reminders. 
-3.	User clicks the + (plus) button on the calendar page.
-4.	User enters event details including the event name, description, date, time, location, and whether the event is one-time or recurring (and if it is recurring, it’s frequency).
+3.	User clicks the add custom event button on the calendar page.
+4.	User enters event details including the event name, description, date, time, notification settings, and whether the event is one-time or recurring (and if it is recurring, its frequency).
 5.	User saves the event.
-Alternate Flow(s)	        A1. Missing or invalid event details: If the user does not enter all required information in Step 4, the system displays an error message identifying the problem, and the user corrects the details before attempting to save the event again 
-Postcondition	The new custom event is added to the calendar
+Alternate Flow(s)	        A1. Missing or invalid event details: If the user does not enter all required information in Step 4, the system displays an error message identifying the problem, and the user corrects the details before attempting to save the event again.
+Postcondition	The new custom event is added to the calendar.
 
 Use Case ID	UC4
 Use Case Name	Enter Cat Information and Receive Recommendations
 Actor(s)	Registered User
 Precondition	User is logged in
-Main Flow	1.	User opens the Profiles screen and selects “add cat”
-2.	User enters the cat’s information (such as name, age, breed, weight and health information)
-3.	System adds the cat to the user’s profile list
-4.	System generates personalized text recommendations and suggested events for the cat from the cat’s information and displays them on the recommendations screen
-5.	For each suggested event, the user chooses if they want to add it to the calendar (Yes or No)
+Main Flow	1.	User opens the Profiles screen and selects “add cat.”
+2.	User enters the cat’s information (such as name, age, breed, weight and health information).
+3.	System adds the cat to the user’s cat profiles list.
+4.	System generates personalized text recommendations and suggested events for the cat from the cat’s information and displays them on the recommendations screen which the app automatically switches over to after adding a cat profile.
+5.	For each suggested event, the user chooses if they want to add it to the calendar (Yes or No).
 
-Alternate Flow(s)	        A1. Update an existing cat: the user selects a cat on the Profiles screen, chooses “update cat info”, and changes the information (for example: weight).  The system saves the change and displays new recommendations and suggested events for that cat based on the updated information.
-        A2. Recommendations for a concern or question: the user selects an existing cat and chooses a concern or question from a list.  The system displays recommendations for that cat related to the selection.
-        A3. Missing information: if cat information needed for personalized recommendations is missing, the system prompts the user to enter it before generating any recommendations
-Postcondition	Cat information is saved to the user’s account, and any suggested events the user elected to add to the calendar are added to the calendar.
+Alternate Flow(s)	        A1. Update an existing cat: The user clicks on the view/update button on a cat’s profile on the Profiles screen and changes the information (for example: weight) and saves their changes. The system saves the change and flow goes back to main flow starting at step 4.
+        A2. Missing information: if cat information needed for personalized recommendations is missing, the system prompts the user to enter it before generating any recommendations
+Postcondition	Cat information is saved to the user’s account, the user received recommendations for their cat, and any suggested events the user elected to add to the calendar are added to the calendar.
 
 Use Case ID	UC5
 Use Case Name	Create Account
 Actor(s)	New User
-Precondition	User does not have an account, the app is opened to the login screen, and the device is connected to the internet
-Main Flow	1.	User selects “New here? Create account”
+Precondition	User does not have an account, the app is opened to the login screen, and the device is connected to the Internet
+Main Flow	1.	User selects “New here? Create account.”
 2.	User enters a username, password, email address, and phone number, then selects a 2FA method (phone number or email)
 3.	System validates the information, creates an account, and uploads account information to the encrypted table in the cloud database.
 4.	System returns the user to the initial login screen to log in
-Alternate Flow(s)	A1. Invalid or unavailable information (for example, a username that is already in use): the system displays an error message and the user corrects the information
-Postcondition	User has an account and can log in
+Alternate Flow(s)	A1. Invalid or unavailable information (for example, a username that is already in use): the system displays an error message and the user corrects the information.
+Postcondition	User has an account and can log in.
 
 Use Case ID	UC6
 Use Case Name	Manage cat profiles
 Actor(s)	Registered user
 Precondition	User is logged in
-Main Flow	1. User opens the Profiles screen.
-		2. System displays a list of the user's cat profiles.
-		3. User selects a profile management option (Add Cat, Update Cat Information, or Delete Cat(s)).
-		4. If deleting cats, the user selects one or more cat profiles using checkboxes.
-		5. User clicks Delete Cat(s).
-		6. System displays the Confirm Delete Cat(s) screen showing the selected cat profile(s).
-		7. User reviews the selected cat profile(s) and clicks Delete Cat(s) to confirm.
-		8. System permanently deletes the selected cat profile(s) and associated data.
-		9. System updates and displays the revised list of cat profiles.
-Alternate Flow(s) A1. Add a Cat: After step 3, the user selects Add Cat and continues with UC4 beginning at step 2.
+Main Flow	1.	User opens the Profiles screen.
+2.	System displays a list of the user's cat profiles.
+3.	User selects a profile management option (Add Cat, Update Cat       Information, or Delete Cat(s)).
+4.	If deleting cats, the user selects one or more cat profiles using checkboxes.
+5.	User clicks Delete Cat(s).
+6.	System displays the Confirm Delete Cat(s) screen showing the selected cat profile(s).
+7.	User reviews the selected cat profile(s) and clicks Delete Cat(s) to confirm.
+8.	System permanently deletes the selected cat profile(s) and associated data.
+9.	System updates and displays the revised list of cat profiles..
+Alternate Flow(s)	A1. Add a Cat: At step 2, the user selects Add Cat and continues with UC4 beginning at step 2.
 
-		  A2. Update a Cat: After step 3, the user selects an existing cat profile and chooses Update Cat Information. The 			  flow continues with UC4.
+A2. Update a Cat: At step 2, the user chooses View/Update on an existing cat profile. The flow continues with UC4 Alternate Flow A1.
 
-		  A3. Delete Cat(s): After step 3, the user selects one or more cat profiles using checkboxes and clicks Delete 			  Cat(s). The system displays the Confirm Delete Cat(s) screen. If the user confirms by clicking Delete Cat(s), the 			  system deletes the selected cat profile(s) and updates the cat profile list. If the user cancels or navigates back, 			  no cat profiles are deleted and the user is returned to the Profiles screen.
+A3. Cancel Delete Cat(s): After step 6, User reviews the selected cat profile(s), decides not to delete the selected profiles, and clicks the back button. No cat profiles are deleted, and the user is returned to the Profiles screen.
 
-Postcondition: The Profiles screen reflects the user's additions, updates, or deletions to cat profiles. Deleted cat profiles and associated application data are permanently removed.
+Postcondition	The Profiles screen reflects the user's additions, updates, or deletions to cat profiles. Deleted cat profiles and associated data are permanently removed.
 
 Use Case ID	UC7
 Use Case Name	Manage event reminders
 Actor(s)	Registered User
 Precondition	User is logged in and has at least one event on the calendar
-Main Flow	1.	User opens the calendar and selects an event.
+Main Flow	1.	User opens the calendar and selects to view an event’s details.
 2.	User turns on notifications for the event.
 3.	User specifies how long before the event the notification should be sent.
-4.	System saves the setting.
+4.	User saves the event details.
 5.	At the specified time before the event, the system sends an iOS notification to the user’s device listing the event name, the cat’s name, and the event time (for example, “3pm feeding for [cat’s name]”).
-Alternate Flow(s)	A1. Series of events: the user turns on notifications for an entire recurring series, and the setting applies to every events in that series.
-A2. Turn off notifications: the user turns off notifications for an event, series, or all events, and the system stops sending them.
-Postcondition	Notification settings are saved and the user receives reminders for the selected events
+Alternate Flow(s)	A1. Series of events: The user follows the main flow for a recurring event, and the setting applies to every instance of the event in that series.
+A2. Turn off notifications: Starting after step 1, the user turns off notifications for the event and then flow continues at step 4 in the main flow. After step 4, flow goes back to A2 alternate flow. Future notifications are not sent for the event.
+Postcondition	Notification settings are saved and the user receives reminders for the events they elected to receive reminders for.
 
 Use Case ID	UC8
 Use Case Name	Use app offline and update database 
 Actor(s)	Registered User
-Precondition	The app has downloaded the cat care database at least once
+Precondition	The app has downloaded the cloud database at least once.
 Main Flow	1.	User opens the app without an internet connection.
 2.	System uses the downloaded database.
-3.	User uses the app’s features, such as requesting recommendations and viewing calendar events.
-4.	System generates recommendations from the downloaded database and sends reminders for events the user has set.
-Alternate Flow(s)	A1. Connected to the internet: the system checks for a newer version of the database, downloads the updates, and updates the downloaded database.
-A2. Interrupted upload/download: if a database upload or download is interrupted, the system throws away the progress made so far and does not use any partial data. When the app regains Internet access, the system retries the entire upload or download from the start.
-Postcondition	The user can use the app offline, and the downloaded database is updated whenever the app is online and a new version is available
+3.	User uses the app’s features, such as updating cat profile information, viewing recommendations, and viewing calendar events.
+4.	System generates recommendations from the downloaded database, sends iOS notification reminders for events the user has notifications turned on for, and updated the downloaded database with any new information the user enters into the application.
+Alternate Flow(s)	A1. Connected to the internet: The system checks for an updated or out-of-date version of the cloud database. If an updated version of the cloud database exists, the system downloads the updates and updates the local database with them. If the cloud database is not up-to-date with the local database, the system uploads changes in the local database to the cloud database.
+A2. Interrupted upload/download: If a database upload or download is interrupted, the system throws away the progress made so far and does not use any partial data. When the app regains Internet access, the system retries the entire upload or download from the start.
+Postcondition	The user can use the app offline, and whenever the app is online, the cloud and local versions of the database are synchronized so that each reflects the latest changes in the other.
 
 Use Case ID	UC9
-Use Case Name	View event history
+Use Case Name	Manage calendar events
 Actor(s)	Registered user
 Precondition	User is logged in
 Main Flow	1.	User opens the calendar.
-2.	System displays the user’s past events for the current month with a small checkmark or X icon indicating whether each was marked done.
-Alternate Flow(s)	A1. View events from previous or future months: User can scroll up to previous months or down to future months and see the events in those months with icons indicating whether they have been completed. 
-A2. No past events: if no past events exist for the selected month, the system displays a message at the top of the screen (not covering the whole screen) indicating that no event history is available for that month while continuing to display the calendar.
-Postcondition	User has viewed their past events.  No data is changed.
+2.	System displays the current month with dots showing how many events are on each day.
+3.	User clicks on a day.
+4.	User views the events on that day.
+5.	User clicks the checkbox icon to mark the event done
+Alternate Flow(s)	A1. View event details: After step 4, user clicks “Details” on the event and can view event details including description, time, frequency, and notification settings. User can also update event details on this page and save changes or delete the event entirely.
+
+A2. Delete event: After step 4, user clicks “Delete” on the event and the app switches to the Confirm Delete Event screen where the user can review event description, date, and time and choose whether to delete just that instance of the event or the entire series of events for recurring events.
+
+A3. View events from previous or future months: Beginning after step 2, user can scroll up to previous months going back to the first month they used the app or down to future months up to 3 years in the future from the current month and see the events in those months. Flow continues with step 3 when user selects a day in any month.
+
+A4. No past events: if no past events exist for the selected month, the system displays a message at the top of the screen (not covering the whole screen) indicating that no event history is available for that month while continuing to display the calendar. The calendar can still be scrolled through while the message displays and the message disappears once the user scrolls to a month containing events.
+Postcondition	Calendar reflects any changes made to events.
+
+
 
 Use Case ID	UC10
-Use Case Name	Add Suggested Event on Calendar
-Actor(s)	Registered User
-Precondition	The user is logged in, on the Care for Your Cat page, and at least one suggested event is displayed
-Main Flow	
-1.	User navigates to the Care for Your Cat (recommendations) page.
-2.	User accepts a suggested event. The event may be a one-time event or, if a frequency is listed, a series of recurring events.
-3.	The app goes to the calendar screen.
+Use Case Name	Add Suggested Event to Calendar
+Actor(s)	Registered user
+Precondition	The user is logged in, on the Care for Your Cat (Recommendations) screen, and at least one suggested event is displayed
+Main Flow	1.	User navigates to the Care for Your Cat screen (AKA Recommendations screen in SRS and project documentation).
+2.	User accepts a suggested event. The event may be a one-time event or, if a frequency is listed, it is a series of recurring events.
+3.	The app switches to the calendar screen.
 4.	The suggested event is now on the calendar.
-5.	The suggested event disappears from the Care for Your Cat page.
-Alternate Flow(s)
-A1.	Reject suggested event (starting just after step 1): (1) User rejects the suggested event. (2) The app asks the user to confirm the rejection and the user confirms. (3) The app goes back to the Care for Your Cat page. (4) The rejected suggested event disappears from the Care for Your Cat page and is not added to the calendar
-A2.	User declines on the calendar screen: after step 3, the user chooses not to add the event, and the app returns to the Care for Your Cat page with the suggested event gone and not added to the calendar.
+5.	The suggested event disappears from the Care for Your Cat screen.
+Alternate Flow(s)	A1. Reject suggested event: Beginning after step 1 in the main flow, (1) User rejects the suggested event. (2) The app asks the user to confirm the rejection and the user confirms. (3) The app goes back to the Care for Your Cat page. (4) The rejected suggested event disappears from the Care for Your Cat page and is not added to the calendar.
 Postcondition	An accepted suggested event (one-time or recurring) is on the calendar and no longer appears on the Care for Your Cat page. A rejected suggested event is not added to the calendar and no longer appears on the Care for Your Cat page.
 
 
+
 2.4.	Project Assumptions and Dependencies
-The project assumes all team members are able to utilize GitHub, Microsoft Teams, and Jira to collaborate and complete the project tasks. It’s assumed that the cat-care tracker database contains the information necessary to accurately provide the user with information based about their cat's care (including grooming, feeding, veterinary appointments, etc.) based on factors like its breed, age, weight, etc. It’s also  assumed that the cat-care tracker is saving each user's data to a secure storage location where it will be protected from unauthorized access or data corruption. And it’s assumed the user will have an internet connection the first time they use the app to upload user account information to the database and download the database for offline use. It is also assumed that a Terms of Service (TOS) and Privacy Policy exist for the app, and that all users accept the TOS and Privacy Policy when they create an account and every time they log in.
+The project assumes all team members are able to utilize GitHub, Microsoft Teams, and Jira to collaborate and complete the project tasks. It’s assumed that the database contains the information necessary to accurately provide the user with information based about their cat's care (including grooming, feeding, veterinary appointments, etc.) based on factors like its breed, age, weight, etc. It’s also  assumed that the database is saving each user's data to a secure storage location where it will be protected from unauthorized access or data corruption. It is also assumed that the user will have an internet connection the first time they use the app so that the app can upload user account information to the cloud database and download the database for offline use. It is also assumed that a Terms of Service (TOS) and Privacy Policy exist for the app, and that all users accept the TOS and Privacy Policy when they create an account and every time they log in.
 
-The project assumes the team will communicate effectively and submit tasks within the agreed-upon timeline, as well as submit each project deliverable required for the project to Blackboard by the deadline listed in Blackboard for that deliverable. The project assumes that peer reviews on each task will be conducted thoroughly and thoughtfully and that the peer reviewer and original task completer will have a reasonable amount of time to correct any potential mistakes and/or errors.
+The project assumes the team will communicate effectively and complete tasks by the agreed-upon deadline, as well as submit each project deliverable required for the project to Blackboard by the deadline listed in Blackboard for that deliverable. The project assumes that peer reviews on each task will be conducted thoroughly and thoughtfully and that the peer reviewer and original task completer will have a reasonable amount of time to correct any potential mistakes and/or errors.
 
-The information provided by the cat-care tracker depends on accurate details being given about the user's cat (e.g., weight, breed, and age). The Cat-Care Tracker depends on Apple's iOS notification system to be functioning properly in order to send the user reminders (for feeding, grooming, veterinary appointments, etc.) within a certain window of time before they occur. The notifications depend on the operating system permissions and whether notifications are being restricted by specific settings on the device. The application depends on the authentication technology that saves the login information for each user and gives them their personalized profile on their cat's needs when they use their specific credentials. It also depends on cloud hosting to ensure the user's profile is stored securely and can be accessed, with or without internet. Another dependency for the application is its source of reliable and accurate information that it gives the user. The information needs to be relevant to modern-day knowledge and gather suggestions based on the cat's health attributes.
+The quality of the information provided by the CATalog app depends on the user entering accurate and up-to-date details about their cat(s) (e.g., weight, breed, and approximate date of birth). The app depends on Apple's iOS notification system to be functioning properly in order to send the user reminders for events at a specified time before they occur. The notifications depend on the operating system permissions and whether notifications are being restricted for the app by specific settings on the device. The application depends on the authentication technology that saves the login information for each user and allows them to log into the app and complete two-factor authentication when required. It also depends on cloud hosting and database synchronization technologies to ensure both user-specific and application-wide data is stored securely and reliably and can be accessed with or without internet. Another dependency for the application is the sources used to create the recommendation information in its database. The sources that are used to create the database information need to be respected, accurate, and up-to-date with modern-day knowledge.
+
 
 2.5.	Project Collaboration and Documentation 
-The collaboration tools being used for this project are Jira, GitHub, and Microsoft Teams. Teams is the main method of communication between team members. The team has a Teams channel for the project. Meetings are hosted on this application and every member is able to stay up-to-date as well as resolve any issues/questions through the Teams channel or through direct messages to team members or the project manager. Jira is a task-tracking tool that aids in organizing the tasks that need to be completed for project sprints. The different categories (To-Do, In Progress, In Review, and Done) make it easy to see what tasks are remaining and what stage of development they are at and assists the Project Manager by allowing them the ability to view who may be falling behind. GitHub is the document-sharing tool that stores and groups every template/deliverable for the team. Members can add their changes to the file(s) and every member can view the history of commits to see what has been edited in which document(s).
+The collaboration tools being used for this project are Jira, GitHub, and Microsoft Teams. Teams is the main method of communication between team members. The team has a main Teams channel for the project where announcements are posted as well as one specifically for peer review communications. Weekly meetings are hosted on Teams and every member is able to stay up-to-date as well as resolve any issues/questions through the Teams channel or through direct messages to team members or the project manager. Jira is a task-tracking tool that aids in organizing the tasks that need to be completed for project sprints. The different categories (To-Do, In Progress, In Review, and Done) make it easy to see what tasks are remaining and what stage of development they are at and assists the Project Manager by allowing them the ability to view who may be falling behind. GitHub is the document-sharing tool that stores and groups every template/deliverable for the team. Members can add their changes to the file(s) and every member can view the history of commits to see what has been edited in which document(s) and by whom.
 
 
 2.6.	Project Management 
-Our team is following the Agile Scrum methodology. We are splitting the project into four sprints (see Section 1.3), and all sprints and tasks are being organized on the JiRA tool for all team members to view. The project manager assigns the group work equitably and adds assistive notes for every task. Task progress is tracked through the To-Do, In Progress, In-Review, and Done sections on the Sprint Board.
+Our team is following the Agile Scrum methodology. We are splitting the project into four sprints (see Section 1.3), and all sprints and tasks are being organized on the Jira tool for all team members to view. The project manager assigns the group work equitably and adds assistive notes for every task. Task progress is tracked through the To-Do, In Progress, In Review, and Done sections on the Sprint Board.
 
 Sprint Meetings, Reviews, and Retrospectives
-Sprint planning and review are discussed during our weekly scheduled calls. The project manager posts the agenda to our Microsoft Teams channel before each call and a summary afterward, so everyone stays up to date. At the end of each sprint, we talk through the retrospective as a team. Each team member then sends their honest feedback to the project manager individually, and the project manager compiles it.
+Sprint planning and review are discussed during our weekly scheduled calls. The project manager posts the agenda to our Microsoft Teams channel before each call and a summary afterward, so everyone stays up to date. At the end of each sprint, we talk through the retrospective as a team in an additional Teams meeting. Each team member has the option to say their sprint rating and explanation to the team or sent it to the project manager individually, and the project manager will add it later to the Sprint Retrospective deliverable.
 
 Assignments and Responsibilities
-The project manager assigns the work (equitably, with descriptive notes on each task), adds it to the Jira board, and notifies the team once assignments are made. If she changes an assignment, she reaches out and lets us know. She also assigns peer review pairs at random each week and completes the Weekly Progress Status Report. Team members complete their assigned tasks by the agreed-upon deadline, keep their status up to date in Jira, save their work in GitHub, and attend the weekly call.
+The project manager adds tasks to Jira, assigns them equitably, and adds descriptive notes on each task. The project manager notifies the team via Teams once all tasks have been assigned. If she changes an assignment, she reaches out and lets us know. She also assigns peer review pairs at random each week and completes the Weekly Progress Status Report. Team members complete their assigned tasks by 3 days before the deliverables deadline in Blackboard. Team members then have until 36 hours before the deliverables deadline in Blackboard to complete peer reviews. Team members must keep their tasks' statuses up to date in Jira, save their work in GitHub, and attend the weekly meeting as well as Sprint Retrospective meetings.
 
 Completing and Reviewing Deliverables
-When a team member finishes a deliverable and saves it in GitHub, they move the task to In Review, and assign it to their weekly partner as their reviewer.  The, the assigned peer reviewer checks the work and gives the author feedback. The author or reviewer then fix any errors, and the task then moves to Done. Each final deliverable is submitted to Blackboard by the deadline listed there.
+When a team member finishes a deliverable and saves it in GitHub, they move the task to In Review, and assign it to their peer review partner. The assigned peer reviewer checks the work and gives the author feedback. The author or reviewer then fix any errors and make any improvements to the work, and then the reviewer moves the task to the Done column in Jira. Each final deliverable is submitted to Blackboard by the project manager by the deadline in Blackboard.
 
 
 3.	Requirements Specification
