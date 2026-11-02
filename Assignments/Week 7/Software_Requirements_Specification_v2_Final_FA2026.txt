@@ -700,29 +700,28 @@ Requirement: The DatabaseSync class shall include attributes for cloud database 
 4.7.1.	Specification 1: 
 Requirement ID: DF1
 Description: Cat profile and personalized recommendations data flow.
-Requirement: The CATalog system shall allow the signed-in user to create and update any stored cat profiles linked to their account by entering in information about their cat and should generate personalized cat-care suggestions/events based solely on the cats information and predetermined event/recommendation foramts, generating updated recommendations when the user edits the cat's profile.
+Requirement: The CATalog system shall allow the signed-in user to create and update any stored cat profiles linked to their account by entering in information about their cat and should generate personalized cat care recommendations and events based solely on the cats information and predetermined suggested events and recommendation criteria. The system should generate updated recommendations whenever the user updates information in the cat's profile.
 
 4.7.2. Specification 2:
 Requirement ID: DF2
 Description: Calendar events and reminders.
-Requirement: The CATalog system shall allow the signed-in user to create and save custom calendar events by entering in event information. Alternatively, the user can enter in cat profile information and on the recommendations screen accept or deny suggested events. Accepted suggested events create a matching event in the calendar. Users can also manage the reminder settings to their preferences by choosing which events or series of events will send reminders and how long before the event time reminders will be sent.
+Requirement: The CATalog system shall allow the signed-in user to create and save custom calendar events by entering in event information. Alternatively, the user can create/update cat profiles and the system will direct them to the recommendations screen where they can accept or deny suggested events. Accepted suggested events are added to the calendar. Users can also manage the reminder settings of events to their preferences by choosing which events or series of events will send reminders and how long before the event time reminders will be sent.
 
-4.7.3. Data Flow Diagram (DFD)
-
-
-4.7.4. Specification 3
+4.7.3. Specification 3
 Requirement ID: DF3
 Description: System states and transitions.
 Requirement: The CATalog system shall have the following states and transitions:
-•	Logged Out: the user has not logged in. When the user logs in with valid credentials (and 2FA when required), the system moves to Logged In. If the credentials or 2FA code are wrong, the system stays Logged Out.
-•	Logged In – Online: the app is connected to the Internet. The system moves to Synchronizing to upload local database updates and download cloud database updates. When the connection is lost, the system moves to Logged In – Offline.
-•	Logged In – Offline: the app uses the local database, and changes are saved in it. When the app connects to the Internet again, the system moves to Synchronizing.
-•	Synchronizing: local database updates are uploaded to the cloud database and cloud database updates are downloaded to the local database. When they finish, the system returns to Logged In – Online. If the Internet connection is lost before they finish, the upload/download does not complete, the progress is thrown away, and the system moves to Logged In – Offline. When the app connects to the Internet again, the system moves back to Synchronizing and restarts the upload/download from the beginning.
+•	Logged Out: The user has not logged in. When the user logs in with valid credentials (and 2FA when required), the system moves to Logged In. If the credentials or 2FA code are wrong, the system stays Logged Out.
+•	Logged In – Online: The app is connected to the Internet. The system moves to Synchronizing to upload local database updates and download cloud database updates. When the connection is lost, the system moves to Logged In – Offline.
+•	Logged In – Offline: The app uses the local database, and changes are saved in it. When the app connects to the Internet again, the system moves to Synchronizing.
+•	Synchronizing: Local database updates are uploaded to the cloud database and cloud database updates are downloaded to the local database. When they finish, the system returns to Logged In – Online. If the Internet connection is lost before they finish, the upload/download does not complete, the progress is thrown away, and the system moves to Logged In – Offline. When the app connects to the Internet again, the system moves back to Synchronizing and restarts the upload/download from the beginning.
  
-4.7.5. Specification 4
+4.7.4. Specification 4
 Requirement ID: DF4
-Description: Offline synchronization and failures data flow.
+Description: Objects, ORM, and database synchronization.
 Requirement: Application code modules create and modify objects made from the top-level classes (section 4.6) when the user performs actions in the app. The Object-Relational Mapping (ORM) tool translates these object changes to the local database tables. Local database updates are uploaded to the cloud database when the app is connected to the Internet. Cloud database updates are downloaded to the local database when the app is connected to the Internet. If the app loses its connection to the Internet during database synchronization (uploads and downloads), the upload/download does not complete and is restarted from the beginning when the app connects to the Internet again.
+
+4.7.5. Data Flow Diagram (DFD)
 
 
 4.8.	Reports (Required)
@@ -742,7 +741,6 @@ Report Contents:
 * Dietary information 
 * Vaccination history 
 * Veterinary appointment history
-* Other profile information entered by the user
 
 Generation Conditions: 
 
@@ -773,14 +771,12 @@ Report Contents:
 
 * Current care recommendations generated from cat profile information
 * Suggested events generated for the cat
-* Event descriptions
-* Event dates and times, when applicable
 
 Generation Conditions:
 
 * Generated when the user opens the Recommendations page ("Care for Your Cat").
 
-* Regenerated whenever relevant cat profile information is modified.
+* Regenerated whenever cat profile information is modified.
 
 Display Format:
 
@@ -828,10 +824,9 @@ Display Format:
 
 Historical Information Display:
 
-* Users shall be able to scroll backward through calendar months to the month in which their account was first created.
+* Users shall be able to scroll backward through calendar months all the way back to the month in which their CATalog account was first created.
 * Historical events shall remain viewable and retain their completion status.
 * Users shall be able to scroll forward and view planned events up to three years beyond the current month.
-* Event history shall remain available unless deleted by the user.
 
 4.9.	Internal Interfaces (Optional)
 Requirement ID: INT1
