@@ -850,18 +850,11 @@ Description: Authentication service.
 Requirement: The system shall use an authentication service to verify user credentials and to support two-factor authentication through the email or phone verification option the user selects.
 Requirement ID: EXT3
 Description: Cloud hosting.
-Requirement: The system shall store user account, cat profile, and calendar data in  a secure cloud hosted database, and shall download Care Guidance Templates data to the device after the first online session so the app can be used offline.
+Requirement: The system shall store data in a secure cloud hosted database which it keeps synchronized with a local version of the same database so that the app can be used offline.
 
 
 4.11.	Other Outputs (Optional)
-The CATalog application generates several outputs to assist users in managing their cats' care:
-
-•	Personalized cat care recommendations displayed within the application based on the cat's profile information.
-•	Suggested cat care events that users may add to their calendar.
-•	Calendar views displaying upcoming and past cat care events.
-•	Event history displays showing whether past events were completed.
-iOS notification reminders containing the event name, cat name, and scheduled event time.
-•	Cat profile screens displaying stored cat information and health records.
+N/A
 
 4.12.	Configuration Data (Optional)
 The following information can be configured by users:
@@ -869,19 +862,18 @@ The following information can be configured by users:
 •	Cat profile information, including name, age, breed, weight, and health information.
 •	Account information, including username, password, email address, and phone number.
 •	Two-factor authentication (2FA) preference, allowing users to select either email or phone verification.
-•	Calendar event information, including event names, descriptions, dates, times, locations, recurrence settings, and completion status.
-•	Notification settings, including whether reminders are enabled and how long before an event a notification is sent.
-•	User-created custom events and recurring event schedules.
+•	Calendar event information, including event names, descriptions, dates, times, recurrence settings, and completion status.
+•	Notification settings, including whether reminders are enabled and how long before an event a reminder notification is sent.
 
 
 4.13.	Training (Optional)
-The CATalog application is designed to be intuitive and easy to use with minimal training requirements. To support end users, the following training resources will be provided in the app and are accesible offline:
+The CATalog application is designed to be intuitive and easy to use with minimal training requirements. To support end users, the following training resources will be provided in the app and are accessible offline:
 
 •	User documentation explaining account creation, profile management, event management, reminders, and recommendations.
 •	A quick-start guide that walks new users through creating an account and adding their first cat profile.
 •	Instructional video tutorials demonstrating common tasks such as creating events, enabling reminders, updating cat information, and viewing recommendations.
-•	User-friendly user interface design to assist users when navigating application features easily.
-•	Frequently Asked Questions (FAQ) documentation addressing common user questions and troubleshooting issues.
+•	User-friendly user interface design to assist users with navigating application features easily.
+•	Frequently Asked Questions (FAQ) documentation addressing common user questions and issues.
 
 5.	Appendixes (Optional)
 	
