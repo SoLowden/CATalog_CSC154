@@ -654,22 +654,22 @@ Database synchronization is performed only when a secure network connection is a
 4.6.1. Specification 1
 Requirement ID: CLASS 1
 Description: User Account 
-Requirement: The UserAccount class shall include attributes for the userID, username, password hash, email, phone number, [[photo, account creation date, and]] a two-factor authentication, with methods for creating accounts, logging in, using the same two-factor authentication, and managing account details. 
+Requirement: The UserAccount class shall include attributes for the userID, username, password hash, email, phone number, photo, account creation date, and two-factor authentication, with methods for creating accounts, logging in, authenticating via two-factor authentication, and updating account details. 
 
 4.6.2. Specification 2
 Requirement ID: CLASS 2
 Description: Cat Profile 
-Requirement: The CatProfile class shall include attributes for catID, name, date of birth, photo, breed, weight, vaccines, and vet_appointments (lists of the cat’s vaccines and vet appointments, each with a date), with methods for adding any details, deleting, simply viewing the cat profiles, and generating recommendations with the generate_recommendations() method.
+Requirement: The CatProfile class shall include attributes for catID, name, date of birth, photo, breed, weight, vaccines, and vet appointments (lists of the cat’s vaccines and vet appointments), with methods for adding a cat profile (AKA initializing a CatProfile object), updating a cat profile, deleting a cat profile, viewing a cat profile, and generating recommendations based on a cat profile's data.
 
 4.6.3. Specification 3
 Requirement ID: CLASS 3
-Description: Cat-Care Recommendations
-Requirement: The Recommendation class shall include attributes for recommendationID, cat_id, recommendation text, creation date, database version, and associatedCat (the CatProfile object the recommendation was created for). Generating and refreshing recommendations is not specific to one recommendation, so it is handled by the recommendation module instead of by this class.
+Description: Cat Care Recommendations
+Requirement: The Recommendation class shall include attributes for recommendationID, catID, recommendation text, creation date, database version, and associatedCat (the CatProfile object the recommendation was created for). Generating and refreshing recommendations is not specific to one recommendation, so it is handled by the recommendation module instead of by this class.
 
 4.6.4. Specification 4
 Requirement ID: CLASS 4
 Description: Calendar
-Requirement: The Calendar class shall include attributes for days (a list of all the CalendarDay objects associated with the Calendar) and startMonth (the month the user created their CATalog account), with methods for adding events (addEvent()) and deleting events (deleteEvent()). An instance of the Calendar class represents the whole calendar window, not specific events.
+Requirement: The Calendar class shall include attributes for days (a list of all the CalendarDay objects associated with the Calendar) and startMonth (the month the user created their CATalog account), with methods for adding events (addEvent()) and deleting events (deleteEvent()). An instance of the Calendar class represents the whole calendar window, not a specific month, day, or event.
 
 4.6.5. Specification 5
 Requirement ID: CLASS 5
@@ -679,19 +679,19 @@ Requirement: The CalendarDay class shall include attributes for date, events (a 
 4.6.6. Specification 6
 Requirement ID: CLASS 6
 Description: Calendar Event
-Requirement: The CalendarEvent class shall include attributes for eventID, event name, description, event [[date, event time, event type (a general vet appointment, a vaccine event, or another type of event), recurring frequency (if it is recurring), completion status, whether it is a suggested event (isSuggestedEvent), the Calendar it is associated with (associatedCalendar), and the Reminder object associated with it (associatedReminder), with methods for editing events and marking events as completed. Adding and deleting events is handled by the Calendar class.]]
+Requirement: The CalendarEvent class shall include attributes for eventID, event name, description, event date, event time, event type (a general vet appointment, a vaccine event, or another type of event), recurrence frequency (this attribute is only not null if the CalendarEvent is a recurring event), completion status, whether it is a suggested event (isSuggestedEvent), the Calendar it is associated with (associatedCalendar), and the Reminder object associated with it (associatedReminder), with methods for editing events and marking events as completed. (Adding and deleting events is handled by the Calendar class.)
 
 4.6.7. Specification 7
 Requirement ID: CLASS 7
 Description: Reminder and Notification
-Requirement: The Reminder class shall include attributes for reminderID, enabled status, and the amount of time before an event to send a reminder, with methods for setting reminders, disabling reminders, and sending notifications to users successfully.
+Requirement: The Reminder class shall include attributes for reminderID, enabled status, and the amount of time before an event to send a reminder, with methods for setting the reminder information, disabling the reminder, and sending an iOS notification to the user's lock screen.
 
 4.6.8. Specification 8
 Requirement ID: CLASS 8
 Description: Database Synchronization
-Requirement: The DatabaseSync class shall include attributes for cloud database version, local database version, and download status, with methods for checking for updates, downloading updates, completing synchronization, and keeping the previous database version.
+Requirement: The DatabaseSync class shall include attributes for cloud database version, local database version, and sync status, with methods for checking for updates, downloading updates from the cloud database, uploading updates from the local to the cloud database, and reverting to the previous database version in the event of an interrupted synchronization.
 
-4.6.7. Class Diagram
+4.6.9. Class Diagram
 
  
 
