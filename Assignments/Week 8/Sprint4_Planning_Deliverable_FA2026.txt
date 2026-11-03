@@ -1,0 +1,34 @@
+CSC154 Group Project  
+Sprint 4 Planning Deliverable 
+
+Project Name:
+Team Number:
+Project Manager:
+Team Members:
+Sprint 4 Dates:
+
+
+
+-------------------------------------------------------------------------------------------------------------------
+•	Sprint 4 Goal
+<Describe the goal of Sprint 4:>
+
+
+
+•	Product Backlog (Updated Version)
+<Insert a screenshot of your group’s updated prioritized Product Backlog from Jira or Trello below, or paste a table listing your group’s updated backlog items.>
+[Insert screenshot or backlog table here]
+
+
+
+
+•	Sprint 4 Backlog
+<List the tasks for Sprint 4 selected from the Product Backlog.>
+[Insert Sprint 4 backlog screenshot or task list here]
+
+
+
+•	Project Board Setup
+<Insert a screenshot of your Jira or Trello board showing Sprint 4 columns (e.g., To Do, In Progress, Done).>
+[Insert board screenshot here]
+
