@@ -11,7 +11,8 @@ Sprint 4 Dates:
 
 -------------------------------------------------------------------------------------------------------------------
 •	Sprint 4 Goal
-<Describe the goal of Sprint 4:>
+
+Complete the CATalog high-level system design and create the presentation slideshow. Ensure the presentation is clear, concise, and explains the multiple features of the application including  the software requirements, project objectives, and system architecture. Effective collaboration will be used in order to assemble the presentation successfully and complete all required deliverables in a timely manner.
 
 
 
