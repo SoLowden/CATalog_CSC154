@@ -12,7 +12,7 @@ Sprint 4 Dates: 11/2 - 11/29
 -------------------------------------------------------------------------------------------------------------------
 •	Sprint 4 Goal
 
-Complete the CATalog high-level system design and create the presentation slideshow. Ensure the presentation is clear, concise, and explains the multiple features of the application including  the software requirements, project objectives, and system architecture. Effective collaboration will be used in order to assemble the presentation successfully and complete all required deliverables in a timely manner.
+The goal of Sprint 4 is to complete the CATalog high-level system design presentation slideshow and present the project. Team members must work together to ensure the presentation is clear and concise and explains the application features, software requirements, project objectives, and system architecture. Effective collaboration will be used in order to assemble the presentation successfully and complete all required deliverables in a timely manner.
 
 
 
