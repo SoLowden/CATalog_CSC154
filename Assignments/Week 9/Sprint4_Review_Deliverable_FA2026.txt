@@ -1,0 +1,39 @@
+CSC154 Group Project 
+Sprint 4 Review Deliverable 
+
+Project Name:
+Team Number:
+Project Manager:
+Team Members:
+Sprint 4 Dates:
+
+
+
+-------------------------------------------------------------------------------------------------------------------
+•	Sprint 4 Goal Review
+<Restate the Sprint 4 goal and indicate whether it was achieved:>
+Sprint Goal
+
+
+Goal Status (Completed / Partially Completed / Not Completed):
+
+
+Explanation:
+
+
+•	Work Completed in Sprint 4
+<List the backlog items and tasks completed during Sprint 4.>
+| Backlog Item | Task Description | Status | Team Member |
+
+
+
+
+•	Work Not Completed (if applicable)
+<Describe any planned tasks that were not completed and explain why.>
+
+
+
+
+•	Project Board Update
+<Insert a screenshot of the project board showing Sprint 4 tasks moved to Done.>
+[Insert board screenshot here]
