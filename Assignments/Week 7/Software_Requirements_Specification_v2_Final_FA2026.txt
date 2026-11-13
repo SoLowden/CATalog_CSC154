@@ -648,6 +648,12 @@ Database synchronization is performed only when a secure network connection is a
                                           +--------------------------+
 
 
+4.5.4  Specification 4
+Requirement ID: DB4
+Description: Updates for done events
+Requirement: When an event is done the database gets rid of it from the calendar without the user doing so and moves it to the completed events section. Events marked done while connected to the cloud database are automatically taken off the local databases calendar. When on the local database and an event is marked done the event is shone done but might have delay when connecting to the cloud database before proper synchronization.
+
+
 
  
 4.6.	Top-level Classes 
