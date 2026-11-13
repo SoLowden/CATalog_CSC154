@@ -11,14 +11,15 @@ Sprint 4 Dates:
 
 -------------------------------------------------------------------------------------------------------------------
 •	Sprint 4 Goal Review
-<Restate the Sprint 4 goal and indicate whether it was achieved:>
-Sprint Goal
-
+Sprint Goal:
+The goal of Sprint 4 is to complete the CATalog high-level system design presentation slideshow and present the project. Team members must work together to ensure the presentation is clear and concise and explains the application features, software requirements, project objectives, and system architecture. Effective collaboration will be used in order to assemble the presentation successfully and complete all required deliverables in a timely manner.
 
 Goal Status (Completed / Partially Completed / Not Completed):
+Partially Completed
 
 
 Explanation:
+As of the end of Week 2 of Sprint 4, the goal is partially completed. The live presentation has not yet been delivered, and the final version of the high-level design presentation is still being finalized. The slide content is mostly in place: the Title, Team Intro, Team Collaboration, Market Overview, Requirements Specification, Project Intro and Overview, and High Level Design (part 2) slides are drafted and only need a final review. The Key Features, User Stories, and Use Cases slides are still being revised, and our team is working on a consistent presentation style, choosing who presents each section, and choosing a time for the live presentation. The remaining work (revising the conclusions, achievements, challenges, and future development plan; the Q&A slides; the remaining High Level Design slides; and the final presentation version) has not been started but is scheduled to be finished on 11/14/2026. The Sprint 4 Review Deliverable and Week 9 Weekly Progress Status Report can only be fully completed after the presentation tasks are finished, so they will be updated at that time. The goal will be considered fully achieved once the final presentation is complete and has been presented live.
 
 
 •	Work Completed in Sprint 4
