@@ -29,7 +29,31 @@ Explanation:
 
 
 •	Work Not Completed (if applicable)
-<Describe any planned tasks that were not completed and explain why.>
+These tasks have not been started but still have time to be finished on 11/14/2026, at 12:30pm
+* Revise Conclusions, Achievements, Challenges, Future Development Plan
+* Q&A slides, Revise High Level Design slides - part 1
+* Add basic info to week 9 deliverables
+* Project High Level Design Presentation Final Version
+* Work Completed in Sprint 4
+* Sprint 4 Review Deliverable
+* Week 9 Weekly Progress Status Report
+
+
+These tasks are in progress.
+* Choose who will present each section
+* Choose who will present each section
+* Choose time for live presentation
+* Consistent presentation style
+* Revise Key features, user stories, use cases slides
+* Sprint 4 Goal Review
+
+And these tasks just need to be reviewed before they can be finished.
+* Work Not Completed
+* Finish not complete task from sprint 3: Add database specification - table updates when mark event done
+* Revise Title, Team Intro, Team Collab., and Market Overview slides
+* Revise High Level Design slides - part 2
+* Revise Requirements specification slides
+* Revise Project intro and overview slides
 
 
 
