@@ -1,11 +1,11 @@
 CSC154 Group Project 
 Sprint 4 Review Deliverable 
 
-Project Name:
-Team Number:
-Project Manager:
-Team Members:
-Sprint 4 Dates:
+Project Name: CATalog
+Team Number: 4
+Project Manager:Sophia Lowden
+Team Members: Mariah Wilkins, Ash Lucas Lima Cowne, Itza Arrassaenz, Joanna Scott and Dani Joseph
+Sprint 4 Dates: November 2 to November 29, 2026. 
 
 
 
