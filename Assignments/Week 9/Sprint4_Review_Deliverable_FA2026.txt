@@ -24,8 +24,29 @@ As of the end of Week 2 of Sprint 4, the goal is partially completed. The live p
 
 •	Work Completed in Sprint 4
 <List the backlog items and tasks completed during Sprint 4.>
-| Backlog Item | Task Description | Status | Team Member |
 
+| Backlog Item | Task Description | Status | Team Member |
+CAT-61 – Project High Level Design Presentation Final Version (In Progress) – SL
+CAT-207 – Revise Project Intro and Overview Slides (Done) – SL
+CAT-208 – Revise Title, Team Intro, Team Collaboration, and Market Overview Slides (Done) – SL
+CAT-211 – Revise Key Features, User Stories, and Use Cases Slides (Done) – SL
+CAT-213 – Revise High Level Design Slides, Part 1 (Done) – JS
+CAT-214 – Revise High Level Design Slides, Part 2 (Done) – AC
+CAT-215 – Choose Who Will Present Each Section (Done) – SL
+CAT-216 – Sprint 4 Goal Review (In Review) – DJ
+CAT-217 – Work Completed in Sprint 4 (To Do) – JS
+CAT-218 – Work Not Completed (Done) – JA
+CAT-219 – Project Board Update (Done) – DJ
+CAT-226 – Revise Project Overview and Introduction Slides According to Teacher Feedback (Done) – SL
+CAT-227 – Revise Requirements Specifications Slides According to Teacher Feedback (Done) – SL
+CAT-228 – Revise Conclusions, Achievements, and Challenges According to Teacher Feedback (Done) – SL
+CAT-229 – Revise Future Development Plan and Q&A Slide According to Teacher Feedback (In Progress) – JS
+CAT-230 – Revise High Level Design Slides 14–17 According to Teacher Feedback (Done) – AC
+CAT-231 – Revise High Level Design Second Set of Four According to Teacher Feedback (Done) – DJ
+CAT-232 – Remove Architectural Images from Presentation (Done) – MW
+CAT-233 – Revise Presentation Grammar, Spelling, and Formatting Issues (Done) – SL
+CAT-235 – Revise Title, Team Intro, Team Collaboration and Project Management, and Market Overview Slides According to Teacher Feedback (Done) – SL
+CAT-70 – Sprint 4 Review Deliverable (To Do) – SL
 
 
 
