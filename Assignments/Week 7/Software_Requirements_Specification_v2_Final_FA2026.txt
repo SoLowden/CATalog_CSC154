@@ -651,9 +651,9 @@ Database synchronization is performed only when a secure network connection is a
 4.5.4  Specification 4
 Requirement ID: DB4
 Description: Updates for done events
-Requirement: When an event is done the database gets rid of it from the calendar without the user doing so and moves it to the completed events section. Events marked done while connected to the cloud database are automatically taken off the local databases calendar. When on the local database and an event is marked done the event is shone done but might have delay when connecting to the cloud database before proper synchronization.
+Requirement: When an event is completed, the database removes it from the calendar without user involvement, and moves it to the completed events section. Events marked done while connected to the cloud database are automatically taken off the local databases calendar. When on the local database and an event is marked done, the event is shown as done but might have a delay when connecting to the cloud database before proper synchronization.
 
-When a vaccine is a part of an event such as a check up the CAT_VACCINES is updated to show that the cat got said vaccine with vaccine details, duration, and date. The CAT_VET_APPOINTMENTS is also updated to show the vets details and date the appointment happened when it was finished.
+When a vaccine is a part of an event such as a check up, the CAT_VACCINES is updated to show that the cat got the specific vaccine with vaccine details, effect duration, and date it was received. The CAT_VET_APPOINTMENTS is also updated to show the vet details and the date of the appointment completion.
 
 
 
